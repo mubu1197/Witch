@@ -23,8 +23,8 @@
   --lamp:#f3b45a;      /* 등대의 불 */
   --paper:#ebe2cd;     /* 서류 */
   --ink:#2a231c;
-  --ink2:#574a3b;
-  --faint:#8b7a62;
+  --ink2:#45392c;
+  --faint:#7a6a53;
   --rule:#c9b993;
   --red:#a3352f;       /* 인주 */
   --pen:#2d3c6e;       /* 잉크로 쓴 글씨 */
@@ -36,12 +36,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--sea);color:var(--sea-text);font-family:var(--serif);font-size:16px;line-height:1.85;word-break:keep-all;overflow-x:hidden}
+body{margin:0;background:var(--sea);color:var(--sea-text);font-family:var(--serif);font-size:16px;line-height:1.85;word-break:keep-all;-webkit-text-stroke:.3px currentColor;overflow-x:hidden}
 body.locked{overflow:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
 ::selection{background:var(--lamp);color:var(--ink)}
+b,strong,h1,h2,h3,h4,.stamp,.seal{-webkit-text-stroke:0}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
 section,header{scroll-margin-top:58px}
 
@@ -161,11 +162,13 @@ section{padding:110px 22px}
 .pact .title{text-align:center;margin-bottom:6px}
 .pact .title small{display:block;font-family:var(--fell);font-style:italic;font-size:15px;color:var(--faint);letter-spacing:.06em;margin-top:2px}
 .pact .pre{text-align:center;max-width:580px;margin:20px auto 30px;color:var(--ink2);font-size:15.5px;line-height:2}
-.arts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-.arts li{padding:12px 0;font-size:15px;line-height:1.8;border-top:1px dotted var(--rule)}
-.arts li:nth-child(-n+2){border-top:0}
-.arts b{display:block;font-weight:800;font-size:14.5px;color:var(--ink)}
-.arts b span{font-family:var(--type);font-weight:400;color:var(--red);margin-right:6px}
+.arts{list-style:none;margin:0 auto;padding:0;max-width:660px}
+.arts li{display:grid;grid-template-columns:64px 1fr;column-gap:14px;padding:16px 0;border-top:1px dotted var(--rule)}
+.arts li:first-child{border-top:0}
+.arts .n{font-family:var(--type);font-size:14px;color:var(--red);padding-top:3px;white-space:nowrap}
+.arts .h{margin-bottom:4px}
+.arts b{font-weight:800;font-size:17px;color:var(--ink)}
+.arts p{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
 .sigs{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:34px;padding-top:26px;border-top:3px double var(--rule)}
 .sig label{display:block;font-family:var(--type);font-size:12px;letter-spacing:.08em;color:var(--faint)}
 .sig .line{position:relative;height:58px;border-bottom:1px solid var(--ink2);display:flex;align-items:flex-end}
@@ -415,8 +418,8 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
   .shead{grid-template-columns:1fr}
   .shead .no{grid-row:auto;font-size:40px}
   .shead p{grid-column:1}
-  .arts,.report ol{grid-template-columns:1fr}
-  .arts li:nth-child(2),.report li:nth-child(2){border-top:1px dotted var(--rule)}
+  .report ol{grid-template-columns:1fr}
+  .report li:nth-child(2){border-top:1px dotted var(--rule)}
   .sigs{grid-template-columns:1fr;gap:26px}
   .pact .seal{width:56px;height:56px;font-size:22px;top:18px;right:14px}
   .cards,.profile{grid-template-columns:1fr}
@@ -512,7 +515,7 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
       <figure class="slot" data-img="barrier" data-cap="조금씩 흔들리는 대결계"></figure>
       <ol>
         <li><b>서열 1위 공석</b><p>아스포델이 사라진 뒤 정점이 비었다. 협약 3조와 11조 때문에 관리인이 없는 동안 서열 다툼은 막혀 있었다. 관리인이 서명한 순간, 멈춰 있던 서열 싸움이 다시 움직이기 시작한다.</p></li>
-        <li><b>흔들리는 결계</b><p>대결계가 조금씩 약해지고 있다. 마녀들은 관리인이 없어 결계석이 갱신되지 않은 탓이라 여긴다. 그래서 떠내려온 인간을 그렇게 급하게 건져 서명시켰다. 진짜 이유를 아는 마녀는 없다.</p></li>
+        <li><b>흔들리는 결계</b><p>대결계가 조금씩 약해지고 있다. 마녀들은 관리인이 없어 결계석에 힘이 채워지지 않은 탓이라 여긴다. 그래서 떠내려온 인간을 그렇게 급하게 건져 서명시켰다. 진짜 이유를 아는 마녀는 없다.</p></li>
         <li><b>관리인 공석</b><p>마지막 관리인이 사표를 내고 떠난 뒤로 자리가 비어 있었다. 관리 사무소에는 밀린 판결 요청서가 쌓여 있고, 몇몇 결계석은 몇 년째 봉해지지 않았다.</p></li>
         <li><b>이송 중단</b><p>대결계 이후 이송선이 들어오지 못한다. 마녀들 말로는 자기들이 아는 마녀는 거의 다 들어왔다고 한다. 바꿔 말하면, 아직 밖에 남은 마녀가 있다.</p></li>
       </ol>
@@ -539,7 +542,7 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
           <div class="row"><span>전문 지식</span><b>없음. 결계석도 등대도 모른다.</b></div>
           <div class="row"><span>귀환</span><b>불가. 돌아가 봐야 죄인이다.</b></div>
         </div>
-        <p class="note">관리인을 만드는 것은 물건이 아니라 협약서의 서명이다. 서명한 순간부터 관리인의 허가는 말 한마디로도 효력을 갖는다. 협약이 관리인에게 주는 힘은 단 하나, 결계석을 갱신하는 능력뿐이다.</p>
+        <p class="note">관리인을 만드는 것은 물건이 아니라 협약서의 서명이다. 서명한 순간부터 관리인의 허가는 말 한마디로도 효력을 갖는다. 협약이 관리인에게 주는 능력은 단 하나, 결계석에 힘을 채우는 것뿐이다.</p>
         <figure class="slot" data-img="office" data-cap="관리 사무소. 밀린 판결 요청서가 산더미다."></figure>
       </div>
       <div class="doc todo">
@@ -653,7 +656,7 @@ var ARTICLES=[
   ['제도의 경계','마녀는 관리인의 허가 없이 제도를 떠나지 아니한다.'],
   ['문양','이 협약은 마녀의 몸에 문양으로 새겨진다. 문양은 관리인의 허가로만 느슨해진다.'],
   ['협조의 의무','관리인은 마녀의 합당한 요구에 협조하여야 한다.'],
-  ['관리인의 직무','관리인은 샹델 섬의 등대와 항구를 돌보고, 제도의 결계석을 때마다 새롭게 한다. 이 직무는 마녀가 대신할 수 없다.'],
+  ['관리인의 직무','관리인은 샹델 섬의 등대와 항구를 돌보고, 제도의 결계석에 때마다 힘을 채운다. 이 직무는 마녀가 대신할 수 없다.'],
   ['거처의 존중','관리인은 마녀의 거처에 청함 없이 들어가지 아니한다.'],
   ['대륙의 의무','대륙은 무장한 자를 제도에 보내지 아니하며, 제도에 보낸 마녀를 다시 데려가지 아니한다.'],
   ['사임','관리인은 스스로 그 직을 내려놓을 수 있다. 마녀는 관리인을 물릴 수 없다.'],
@@ -673,7 +676,7 @@ var HISTORY=[
 
 /* 관리인 업무: [이름, 근거, 내용, 마녀와 엮이는 지점(손글씨 메모)] */
 var DUTIES=[
-  ['결계석 갱신','제7조','섬마다 흩어진 결계석을 돌며 새롭게 한다. 마녀가 대신할 수 없다.','여러 섬을 돌아다닐 이유. 누가 손댄 흔적이 있으면 단서다.'],
+  ['결계석 충전','제7조','섬마다 흩어진 결계석을 돌며 힘을 채운다. 마녀가 대신할 수 없다.','여러 섬을 돌아다닐 이유. 누가 손댄 흔적이 있으면 단서다.'],
   ['등대와 항구','제7조','샹델 섬의 등대 불을 지키고 항구를 보수한다.','아무것도 모른다. 배우려면 누군가를 찾아가야 한다.'],
   ['다툼 허가','제3조','마녀끼리 겨루거나 서열을 다투려면 허가를 내린다. 무엇이 다툼인지도 가린다.','“이건 다툼이 아니라 친선이에요.” — 매번 듣는 말'],
   ['문양 완화','제5조','마녀가 힘을 쓰려는 일에 따라 문양을 느슨하게 해 준다.','사소한 부탁부터 각성까지. 풀수록 본모습이 드러난다.'],
@@ -816,7 +819,7 @@ var GLOSSARY=[
   ['관리인','협약서에 이름을 적은 인간. 한 시기에 한 명뿐이며, 지금은 당신이다.'],
   ['샹타네트 협약','아스포델이 마녀들을 대표해 대륙과 맺은 열두 조의 약속. 맺은 자도 깰 수 없다.'],
   ['대결계','아스포델이 제도 전체에 친 결계. 무장한 자는 넘을 수 없다. 지금 조금씩 흔들리고 있다.'],
-  ['결계석','작은 암초섬마다 하나씩 박힌 돌. 관리인만이 갱신할 수 있다.'],
+  ['결계석','작은 암초섬마다 하나씩 박힌 돌. 관리인만이 힘을 채울 수 있다.'],
   ['각인','마녀의 몸에 새겨진 협약의 문양. 인간들은 죄의 낙인이라 부른다.'],
   ['칭호','인간이 마녀의 이름 앞에 붙인 꽃말. 이름과 함께 본명이 아닌 일종의 예명이다. 마녀들끼리는 쓰지 않는다.'],
   ['숨은 꽃말','기록에 적히지 않은 다른 꽃말. 마녀의 진짜 모습은 그쪽에 있다.'],
@@ -884,7 +887,7 @@ var GLOSSARY=[
   })();
 
   /* 협약 */
-  $('#articles').innerHTML=ARTICLES.map(function(a,i){return '<li><b><span>제'+(i+1)+'조</span>'+esc(a[0])+'</b>'+esc(a[1])+'</li>'}).join('');
+  $('#articles').innerHTML=ARTICLES.map(function(a,i){return '<li><span class="n">제'+(i+1)+'조</span><div><div class="h"><b>'+esc(a[0])+'</b></div><p>'+esc(a[1])+'</p></div></li>'}).join('');
 
   /* 서명 */
   var keeper=store('chantKeeper')||'';
