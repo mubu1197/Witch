@@ -100,11 +100,15 @@ section,header{scroll-margin-top:58px}
 .slot .ph b{font-family:var(--type);font-weight:400;font-size:11.5px;letter-spacing:.2em}
 .slot .ph span{font-size:15px;color:var(--ink2)}
 .slot .ph em{font-family:var(--type);font-style:normal;font-size:11.5px}
-.slot.has{border:0;background:#111}
+/* 이미지가 들어간 칸: 인화지 테두리 */
+.slot.has{--fr:9px;border:0;background:#f7f1e3;box-shadow:0 0 0 1px rgba(120,95,55,.22),0 2px 3px rgba(60,40,15,.18),0 10px 22px rgba(60,40,15,.22)}
+.slot.has::after{content:"";position:absolute;inset:var(--fr);border:1px solid rgba(30,22,14,.55);box-shadow:0 0 0 3px #f7f1e3,0 0 0 4px rgba(139,122,98,.45);pointer-events:none}
 .slot.has .ph{display:none}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.has img{inset:var(--fr);width:calc(100% - var(--fr)*2);height:calc(100% - var(--fr)*2)}
 .slot figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 8px;font-size:13px;color:#f3ecdc;background:linear-gradient(transparent,rgba(10,10,10,.72));text-align:left}
 .slot:not(.has) figcaption{display:none}
+.slot.has figcaption{left:var(--fr);right:var(--fr);bottom:var(--fr)}
 .slot.dark{background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px),var(--sea2);border-color:var(--sea-line)}
 .slot.dark .ph,.slot.dark .ph span{color:var(--sea-mute)}
 
@@ -213,6 +217,10 @@ section{padding:110px 22px}
 .idcard .row span{font-family:var(--type);font-size:12.5px;color:var(--faint)}
 .idcard .row b{font-weight:700}
 .idcard .row .hand{font-size:20px;font-weight:400}
+.crime{width:100%;min-width:0;border:1px dashed var(--faint);background:rgba(255,255,255,.35);padding:2px 10px;font-family:var(--hand);font-size:19px;line-height:1.4;color:var(--pen);outline:none}
+.crime::placeholder{color:var(--faint);opacity:.8}
+.crime:focus{border-style:solid;border-color:var(--pen);background:rgba(255,255,255,.55)}
+.crime.filled:not(:focus){border-color:transparent;background:none;padding-left:0}
 .idcard .note{margin:18px 0 20px;font-size:14.5px;color:var(--ink2)}
 .idcard .slot{flex:1;aspect-ratio:auto;min-height:200px}
 .task{display:grid;grid-template-columns:28px 1fr;gap:6px 12px;padding:15px 0;border-bottom:1px solid var(--rule);cursor:pointer}
@@ -345,9 +353,10 @@ dialog.rec[open] .doc{animation:slide .4s ease}
 .folder{position:relative;display:flex;flex-direction:column;background:#c9a96c var(--grain);padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);color:var(--ink);margin-top:22px}
 .folder::before{content:"";position:absolute;left:24px;top:-22px;width:140px;height:24px;background:#c9a96c var(--grain);border-radius:6px 6px 0 0}
 .folder .lbl{display:flex;justify-content:space-between;font-family:var(--type);font-size:12.5px;color:#4b3a1f;margin-bottom:12px}
-.void{position:relative;flex:1;min-height:380px;background:#fff;padding:8px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-.void img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;object-position:50% 18%}
-.void .stamp{position:absolute;right:18px;bottom:18px;z-index:2;font-size:17px;background:rgba(235,226,205,.92)}
+.void{position:relative;background:#fff;padding:9px;box-shadow:0 8px 18px rgba(0,0,0,.32);transform:rotate(-1.2deg)}
+.void img{width:100%;aspect-ratio:1;object-fit:cover}
+.void .stamp{position:absolute;right:20px;bottom:22px;z-index:2;font-size:17px;background:rgba(235,226,205,.92)}
+.dep-h{margin:26px 0 10px;font-family:var(--type);font-size:12.5px;letter-spacing:.06em;color:#4b3a1f;border-bottom:1px solid rgba(75,58,31,.35);padding-bottom:6px}
 .case .doc{margin-top:22px;display:flex;flex-direction:column}
 .case .doc .ep{font-weight:800;font-size:clamp(28px,4vw,38px);margin:0;line-height:1.25}
 .case .doc .ep em{font-family:var(--fell);font-weight:400;font-size:.55em;color:var(--ink2);margin-left:10px}
@@ -355,12 +364,14 @@ dialog.rec[open] .doc{animation:slide .4s ease}
 .case .f{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
 .case .f span{font-family:var(--type);font-size:12.5px;color:var(--faint);padding-top:3px}
 .case .doc .slot{--r:auto;aspect-ratio:auto;flex:1;min-height:180px;margin-top:22px}
-.depos{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
-.depos .depo{flex:1 1 170px}
-.depo{display:flex;flex-direction:column;background:#f3ecdc var(--grain);color:var(--ink);padding:16px 18px 12px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
-.depo .lbl{font-family:var(--type);font-size:11.5px;color:var(--faint)}
-.depo p{flex:1;margin:6px 0 10px;font-size:15px}
-.depo .by{display:flex;justify-content:flex-end;border-top:1px solid var(--rule);padding-top:6px}
+.case .doc .slot img{object-position:50% 22%}
+.depos{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.depo{display:flex;align-items:baseline;gap:12px;background:#f3ecdc var(--grain);color:var(--ink);padding:10px 14px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.depo:nth-child(odd){transform:rotate(-.6deg)}
+.depo:nth-child(even){transform:rotate(.5deg)}
+.depo .lbl{flex:none;font-family:var(--type);font-size:11.5px;color:var(--red)}
+.depo p{flex:1;margin:0;font-size:14.5px;line-height:1.6}
+.depo .by{flex:none}
 .depo .by button,.depo .by b{all:unset;font-family:var(--hand);font-size:18px;color:var(--pen);cursor:pointer}
 .depo .by b{cursor:default}
 .depo .by button:hover{text-decoration:underline}
@@ -391,7 +402,7 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
   .isle .txt{padding:10px 6px 6px}
   .pin span{display:none}
   .pin.on span{display:block}
-  .void{min-height:0;aspect-ratio:1}
+
   .index{grid-template-columns:1fr}
 }
 @media(max-width:640px){
@@ -468,13 +479,6 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
       <p class="say tw">“네가 해.”</p>
       <p class="tw">오래 비어 있던 관리인 자리에, 당신은 그렇게 대충 앉혀졌다.</p>
     </div>
-    <div class="profile rv">
-      <div><span>Genre</span><p>정통 중세 판타지, 검과 마법. 마녀 스무 명과의 다인원 시뮬레이션.</p></div>
-      <div><span>Tone</span><p>세미 다크. 미학은 고딕과 낙인, 일상은 로코, 서사는 어둡다. 섬마다 농도가 다르다.</p></div>
-      <div><span>Conflict</span><p>사라진 대마녀, 비어 버린 서열 1위, 흔들리는 대결계. 그리고 다툼을 허가할 수 있는 유일한 인간.</p></div>
-      <div><span>Indifference</span><p>마녀들은 관리인에게 관심이 없다. 역대 관리인 중 1년을 버틴 사람은 없다.</p></div>
-    </div>
-    <div class="go rv"><a href="#pact">협약서에 서명하기 →</a><a href="#registry">수용 기록부 열람</a></div>
   </div>
 </section>
 
@@ -509,12 +513,10 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
         <li><b>흔들리는 결계</b><p>대결계가 조금씩 약해지고 있다. 마녀들은 관리인이 없어 결계석이 갱신되지 않은 탓이라 여긴다. 그래서 떠내려온 인간을 그렇게 급하게 건져 서명시켰다. 진짜 이유를 아는 마녀는 없다.</p></li>
         <li><b>관리인 공석</b><p>마지막 관리인이 사표를 내고 떠난 뒤로 자리가 비어 있었다. 관리 사무소에는 밀린 판결 요청서가 쌓여 있고, 몇몇 결계석은 몇 년째 봉해지지 않았다.</p></li>
         <li><b>이송 중단</b><p>대결계 이후 이송선이 들어오지 못한다. 마녀들 말로는 자기들이 아는 마녀는 거의 다 들어왔다고 한다. 바꿔 말하면, 아직 밖에 남은 마녀가 있다.</p></li>
-        <li class="wide"><b>사자 우리 안의 다과회</b><p>나라 하나쯤 날려 버릴 수 있는 마녀들이 협약에 묶인 채 다과회를 열고, 관리인에게 허가를 구하러 온다. 결계와 각인이 흔들리면 이 일상도 언제든 깨질 수 있다.</p></li>
       </ol>
     </div>
     <div class="hist-h rv"><h3>샹타네트의 연혁</h3><span>HISTORY · 6 CARDS</span></div>
     <div class="cards rv" id="history"></div>
-    <div class="secret rv"><b>※ 기록에 없는 사실</b>샹타네트는 인간에게는 마녀를 가두는 감옥이지만, 실제로는 아스포델이 마녀들을 위해 만든 피난처다. 그 사실을 인간 세계는 모른다.</div>
   </div>
 </section>
 
@@ -530,7 +532,7 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
           <div class="row"><span>직위</span><b>샹타네트 제도 관리인</b></div>
           <div class="row"><span>도착 경위</span><b>표류</b></div>
           <div class="row"><span>형벌</span><b>수장형</b></div>
-          <div class="row"><span>죄목</span><b class="hand">본인이 정한다</b></div>
+          <div class="row"><span>죄목</span><input class="crime" id="crime" maxlength="40" placeholder="직접 적어 넣으세요" aria-label="관리인의 죄목"></div>
           <div class="row"><span>무장 여부</span><b>비무장 — 대결계 통과 (제9조)</b></div>
           <div class="row"><span>전문 지식</span><b>없음. 결계석도 등대도 모른다.</b></div>
           <div class="row"><span>귀환</span><b>불가. 돌아가 봐야 죄인이다.</b></div>
@@ -602,6 +604,8 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
       <div class="folder">
         <div class="lbl"><span>수용 기록부 제 00 호</span><span>미결</span></div>
         <div class="void"><img src="img/witch/asphodel.webp" alt="종언의 아스포델" width="640" height="640" loading="lazy"><span class="stamp">소재 불명</span></div>
+        <p class="dep-h">아스포델의 행방에 대한 진술</p>
+        <div class="depos" id="depos"></div>
       </div>
       <div class="doc">
         <div class="dh"><span>SH-006 · 미결 사건</span><span>상태: 소재 불명</span></div>
@@ -614,7 +618,6 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
         <figure class="slot" data-img="star-tower" data-cap="안에서 봉인된 별의 탑"></figure>
       </div>
     </div>
-    <div class="depos rv" id="depos"></div>
   </div>
 </section>
 
@@ -636,9 +639,9 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
    ============================================================ */
 
 /* 이미지 칸: img/ 폴더에 넣은 파일 이름(.webp 앞부분)을 적으면 그 칸이 채워집니다.
-   칸 이름 — barrier(현황), history-1 ~ history-6(연혁), office(관리인), star-tower(미결)
+   칸 이름 — barrier(현황), office(관리인), star-tower(미결)
    예) var IMAGES=['barrier','office']; */
-var IMAGES=[];
+var IMAGES=['barrier','office','star-tower'];
 
 /* 협약 조항: [제목, 본문] */
 var ARTICLES=[
@@ -659,7 +662,7 @@ var ARTICLES=[
 /* 연혁: [시기, 제목, 내용] */
 var HISTORY=[
   ['i. 결성','마녀회','인간 사회에 섞여 살던 아스포델은 마녀를 배척하는 인간들에게 질렸다. 인간 세계를 날려 버리면 문명을 누릴 수 없고, 나라를 잠식하는 건 귀찮았다. 그래서 이름난 마녀들을 엮어 점조직 「마녀회」를 만들었다.'],
-  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 사고 친 마녀들에게 서신을 보냈다. 소문이 정책이 되자 인간들은 잡은 마녀를 누구든 보내기 시작했고, 초대받지 못한 약한 마녀들에게 피난처는 진짜 감옥이 되었다.'],
+  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 사고 친 마녀들에게 서신을 보냈다. 인간들이 감옥이라 믿은 그 섬은, 사실 그녀가 마녀들을 위해 마련한 피난처였다. 소문이 정책이 되자 인간들은 잡은 마녀를 누구든 보내기 시작했고, 초대받지 못한 약한 마녀들에게 피난처는 진짜 감옥이 되었다.'],
   ['iii. 협약','관리인 파견','아스포델은 인간들과 협약을 맺었고, 대륙은 담력과 지식과 기술을 갖춘 관리인을 꾸준히 보냈다. 그러나 누구도 1년을 버티지 못하고 사직했다.'],
   ['iv. 불안','샹타네트 위험론','대륙에서 가장 위험한 마녀 수십 명이 한곳에 모였다. 그들이 손을 잡으면 어떻게 되느냐는 불안이 퍼졌고, 샹타네트를 쳐야 한다는 목소리가 커졌다.'],
   ['v. 결계','대결계','아스포델은 사력을 다해 제도 전체에 결계를 쳤다. 무장한 세력은 넘을 수 없지만, 마녀들의 바깥 활동까지 막는 양날의 검이었다. 이송선도 끊겼다.'],
@@ -910,8 +913,16 @@ var GLOSSARY=[
   });
   paintKeeper(false);
 
+  /* 죄목: 관리인이 직접 적는다 */
+  var crime=$('#crime');
+  crime.value=store('chantCrime')||'';
+  function crimeState(){crime.classList.toggle('filled',!!crime.value.trim())}
+  crime.addEventListener('input',function(){var v=crime.value.trim();store('chantCrime',v?crime.value:null);crimeState()});
+  crime.addEventListener('keydown',function(e){if(e.key==='Enter')crime.blur()});
+  crimeState();
+
   /* 연혁 */
-  $('#history').innerHTML=HISTORY.map(function(h,i){return '<div class="icard'+(i===HISTORY.length-1?' now':'')+'">'+slot('history-'+(i+1),h[1])+'<div class="tx"><span class="yr">'+esc(h[0])+'</span><b>'+esc(h[1])+'</b><p>'+esc(h[2])+'</p></div></div>'}).join('');
+  $('#history').innerHTML=HISTORY.map(function(h,i){return '<div class="icard'+(i===HISTORY.length-1?' now':'')+'"><div class="tx"><span class="yr">'+esc(h[0])+'</span><b>'+esc(h[1])+'</b><p>'+esc(h[2])+'</p></div></div>'}).join('');
 
   /* 이미지 칸 채우기 */
   $$('figure.slot').forEach(function(f){
@@ -945,7 +956,6 @@ var GLOSSARY=[
     isle.innerHTML='<div class="doc"><div class="photo"><img src="img/'+k+'.webp" alt="'+esc(d.ko)+' 섬의 풍경" width="1344" height="896"><span>'+esc(d.fr.toUpperCase())+'</span></div>'+
       '<div class="txt"><div class="dh"><span>해도 부록 · 제'+n+'도</span><span>'+esc(d.role)+'</span></div>'+
       '<h3>'+esc(d.ko)+' 섬<em>'+esc(d.fr)+'</em></h3>'+
-      '<div class="tags"><span>뜻 · '+esc(d.mean)+'</span><span>'+esc(d.tone)+'</span></div>'+
       '<p class="lead">'+esc(d.lead)+'</p><ul>'+d.places.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>'+
       '<p class="ter"><b>지형</b> — '+esc(d.terrain)+'</p>'+
       '<div class="who"><span>거주</span>'+(who.length?who.map(function(w){return '<button type="button" data-w="'+w.k+'">'+esc(w.nm)+'</button>'}).join(''):'<i class="none">없음. 관리인 혼자.</i>')+'</div></div></div>';
@@ -1005,7 +1015,7 @@ var GLOSSARY=[
 
   /* 진술 */
   $('#depos').innerHTML=VOICES.map(function(v,i){var w=byK[v[0]];
-    return '<div class="depo"><span class="lbl">진술 '+(i+1)+' · 아스포델의 행방</span><p>'+esc(v[1])+'</p><div class="by">'+(w?'<button type="button" data-w="'+w.k+'">'+esc(w.nm)+'</button>':'<b>'+esc(v[0])+'</b>')+'</div></div>'}).join('');
+    return '<div class="depo"><span class="lbl">0'+(i+1)+'</span><p>'+esc(v[1])+'</p><div class="by">'+(w?'<button type="button" data-w="'+w.k+'">'+esc(w.nm)+'</button>':'<b>'+esc(v[0])+'</b>')+'</div></div>'}).join('');
   $('#depos').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(b)openRec(b.dataset.w)});
 
   /* 색인 */
