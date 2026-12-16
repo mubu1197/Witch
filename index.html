@@ -435,7 +435,7 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
 .pl button:hover{color:var(--sea-title);background:rgba(255,255,255,.06)}
 .pl button.on{color:var(--lamp)}
 .pl svg{width:20px;height:20px;fill:currentColor}
-.pl .bar{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;height:72px;padding:0 18px;background:rgba(10,17,29,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--sea-line);transition:transform .35s ease}
+.pl .bar{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;height:72px;padding:0 18px;background:#0b1220;border-top:1px solid var(--sea-line);transition:transform .35s ease}
 .pl.min .bar{transform:translateY(110%)}
 .pl .bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:min(520px,70%);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 140% at 0% 50%,var(--glow,transparent),transparent 70%);opacity:.32;transition:background .8s}
 .pl.playing .bar::before{opacity:.42}
@@ -497,16 +497,17 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
 .pl ol .cur{background:rgba(255,255,255,.07)}
 .pl ol .cur b,.pl ol .cur .n{color:var(--lamp)}
 .pl .eq{display:none;align-items:flex-end;justify-content:center;gap:2px;height:12px}
-.pl .eq i{width:3px;background:var(--lamp);animation:eq .9s ease-in-out infinite}
+.pl .eq i{width:3px;height:12px;background:var(--lamp);transform-origin:bottom;transform:scaleY(.3)}
+.pl.open.playing .eq i{animation:eq .9s ease-in-out infinite}
 .pl .eq i:nth-child(2){animation-delay:-.3s}.pl .eq i:nth-child(3){animation-delay:-.6s}
-@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 .pl.playing ol .cur .eq{display:flex}
 .pl.playing ol .cur .num{display:none}
 .pl .disc{position:absolute;right:18px;bottom:18px;width:56px;height:56px;padding:0;border:1px solid var(--sea-line);border-radius:50%;overflow:hidden;background:#05080f;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 4px rgba(10,17,29,.6);cursor:pointer;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .3s,transform .3s,visibility .3s}
 .pl.min .disc{opacity:1;visibility:visible;transform:none}
 .pl .disc img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .pl .disc::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 2px rgba(238,241,247,.35)}
-.pl.playing .disc img{animation:spin 9s linear infinite}
+.pl.min.playing .disc img{animation:spin 9s linear infinite;will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .pl .disc:hover{box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 4px rgba(243,180,90,.35)}
 body.has-pl footer{padding-bottom:150px}
@@ -1210,7 +1211,7 @@ var GLOSSARY=[
     if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.song,artist:t.who,album:'마녀 테마곡',artwork:[{src:jk(t.k),sizes:'480x480',type:'image/webp'}]})}catch(e){}}
     tm();
   }
-  function tm(){var d=au.duration||DUR[T[cur].k]||0,c=au.currentTime||0;$('plTm').textContent=fmt(c)+' / '+fmt(d);if(!seeking){seek.value=d?Math.round(c/d*1000):0}seek.style.setProperty('--p',(seek.value/10)+'%')}
+  var lastSec=-1;function tm(e){var d=au.duration||DUR[T[cur].k]||0,c=au.currentTime||0;if(e&&e.type==='timeupdate'&&!seeking){var sec=Math.floor(c);if(sec===lastSec)return;lastSec=sec}$('plTm').textContent=fmt(c)+' / '+fmt(d);if(!seeking){seek.value=d?Math.round(c/d*1000):0}seek.style.setProperty('--p',(seek.value/10)+'%')}
   function load(i,play){cur=(i+T.length)%T.length;au.src='audio/'+T[cur].k+'.mp3';ui();save();if(play)au.play().catch(function(){})}
   function step(d){var p=order.indexOf(cur);load(order[(p+d+order.length)%order.length],true)}
   function toggle(){if(!au.src||au.src===location.href)load(cur,true);else if(au.paused)au.play().catch(function(){});else au.pause()}
