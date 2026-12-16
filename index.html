@@ -753,7 +753,7 @@ body.has-pl footer{padding-bottom:150px}
         <p class="ep">종언의 아스포델<em>Asphodel</em></p>
         <p class="flower">신화에서 죽은 자들의 들판에 피는 꽃.</p>
         <button type="button" class="theme" data-play="asphodel" style="--d:#6d5aa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>
-        <div class="f"><span>본명</span><div><b style="font-family:var(--serif);letter-spacing:.04em">오르솔리안테마리스</b><small style="margin-left:8px;font-style:italic;font-size:13px;color:var(--faint)">Orsolianthemaris</small></div></div>
+        <div class="f"><span>마녀명</span><div><b style="font-family:var(--serif);letter-spacing:.04em">오르솔리안테마리스</b><small style="margin-left:8px;font-style:italic;font-size:13px;color:var(--faint)">Orsolianthemaris</small></div></div>
         <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 최초의 마녀.</div></div>
         <div class="f"><span>마녀들이 아는 것</span><div>마녀회를 만들고 서신을 보내 마녀들을 이 섬으로 불러 모은 장본인. 샹타네트는 그녀가 만든 피난처이고, 인간들과 협약을 맺은 것도 그녀다.</div></div>
         <div class="f"><span>섬에서의 모습</span><div>에투알 섬 별의 탑에서 오랫동안 제도를 사실상 다스렸다. 서열을 세우고 분쟁을 잠재웠다. 마녀들에게 그녀는 여왕이자 어머니이고, 몇몇에게는 원수다.</div></div>
@@ -1162,7 +1162,7 @@ var GLOSSARY=[
     rec.innerHTML='<button class="x" type="button" aria-label="닫기">×</button><div class="doc">'+
       '<div class="dh"><span>수용 기록부 제 '+no(w.i)+' 호</span><span>'+esc(d.ko)+' 섬</span><span>'+stampOf(w)+'</span></div>'+
       '<div class="top"><div class="who2"><small>'+esc(epithet(w))+'</small><h3 id="recName">'+esc(w.nm)+'</h3><p class="la">'+esc(w.la)+'</p>'+'<button type="button" class="theme" data-play="'+w.k+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>'+
-        '<div class="fields">'+(TRUENAME[w.k]?'<div class="f tn"><span>본명</span><div><b>'+TRUENAME[w.k][0]+'</b><small>'+TRUENAME[w.k][1]+'</small></div></div>':'')+'<div class="f"><span>거주</span><div>'+esc(d.ko)+' 섬 · '+esc(d.role)+'</div></div><div class="f"><span>이송 경위</span><div>'+esc(w.arr)+'</div></div>'+
+        '<div class="fields">'+(TRUENAME[w.k]?'<div class="f tn"><span>마녀명</span><div><b>'+TRUENAME[w.k][0]+'</b><small>'+TRUENAME[w.k][1]+'</small></div></div>':'')+'<div class="f"><span>거주</span><div>'+esc(d.ko)+' 섬 · '+esc(d.role)+'</div></div><div class="f"><span>이송 경위</span><div>'+esc(w.arr)+'</div></div>'+
         '<div class="f"><span>성격</span><div>'+esc(w.good)+'</div></div><div class="f"><span>단점</span><div>'+esc(w.bad)+'</div></div>'+
         (w.art?'<div class="f art"><span>마녀술</span><div><b>'+esc(w.art)+'</b>'+(w.aside?'<small>'+esc(w.aside)+'</small>':'')+'</div></div>':'')+'</div></div>'+
         '<figure class="clip" style="margin:0"><div class="ph">'+(p?'<img src="'+p+'" alt="'+esc(w.nm)+'의 초상" width="640" height="640">':'<div class="noimg">'+w.la.charAt(0)+'</div>')+'<span class="cap">'+esc(w.nm)+'</span></div></figure></div>'+
