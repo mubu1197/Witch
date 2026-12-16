@@ -427,6 +427,120 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
   .rv{opacity:1;transform:none}
   .sig .name.write{clip-path:none}
 }
+
+/* ── 테마곡 플레이어 ── */
+.pl{position:fixed;left:0;right:0;bottom:0;z-index:45;color:var(--sea-text);font-size:14px;pointer-events:none}
+.pl>*{pointer-events:auto}
+.pl button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sea-mute);cursor:pointer;transition:color .2s,background .2s}
+.pl button:hover{color:var(--sea-title);background:rgba(255,255,255,.06)}
+.pl button.on{color:var(--lamp)}
+.pl svg{width:20px;height:20px;fill:currentColor}
+.pl .bar{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;height:72px;padding:0 18px;background:rgba(10,17,29,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--sea-line);transition:transform .35s ease}
+.pl.min .bar{transform:translateY(110%)}
+.pl .bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:min(520px,70%);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 140% at 0% 50%,var(--glow,transparent),transparent 70%);opacity:.32;transition:background .8s}
+.pl.playing .bar::before{opacity:.42}
+.pl .seek{position:absolute;left:0;right:0;top:-7px;height:14px;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.pl .seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--lamp) var(--p,0%),var(--sea-line) var(--p,0%))}
+.pl .seek::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--lamp) var(--p,0%),var(--sea-line) var(--p,0%))}
+.pl .seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:var(--lamp);box-shadow:0 0 8px var(--lamp);opacity:0;transition:opacity .2s}
+.pl .seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--lamp);opacity:0}
+.pl .bar:hover .seek::-webkit-slider-thumb{opacity:1}
+.pl .bar:hover .seek::-moz-range-thumb{opacity:1}
+.pl .now{display:flex;align-items:center;gap:12px;width:auto;height:auto;max-width:100%;min-width:0;justify-self:start;border-radius:0;text-align:left;cursor:pointer;background:none;border:0;padding:0;color:inherit}
+.pl .now:hover{background:none}
+.pl .now:hover b{color:var(--lamp)}
+.pl .jk{flex:none;width:48px;height:48px;border-radius:3px;object-fit:cover;background:#05080f;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pl .tt{min-width:0}
+.pl .tt small{display:block;font-size:12px;color:var(--sea-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .tt b{display:block;font-size:15px;font-weight:800;color:var(--sea-title);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .ctl{display:flex;align-items:center;gap:6px}
+.pl .ctl .pp{width:44px;height:44px;background:var(--sea-title);color:var(--sea)}
+.pl .ctl .pp:hover{background:#fff;color:var(--sea)}
+.pl .ctl .pp svg{width:24px;height:24px}
+.pl .rt{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.pl .tm{font-family:var(--type);font-size:12px;color:var(--sea-mute);margin-right:8px;white-space:nowrap}
+.pl .vol{width:84px;margin:0 6px 0 0;accent-color:var(--lamp);cursor:pointer}
+.pl .rp{position:relative}
+.pl .rp i{position:absolute;right:5px;bottom:4px;font-style:normal;font-family:var(--type);font-size:9px;font-weight:700;line-height:1}
+.pl .list{position:absolute;right:14px;bottom:84px;width:min(780px,calc(100vw - 28px));height:min(70vh,520px);display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);background:#070c16;isolation:isolate;border:1px solid var(--sea-line);border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.pl.open .list{opacity:1;visibility:visible;transform:none}
+.pl.min .list{opacity:0;visibility:hidden}
+.pl .lh{grid-column:2;display:flex;align-items:center;justify-content:space-between;padding:12px 10px 10px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.pl .list>.bg{position:absolute;inset:-40px;z-index:-2;background:center/cover no-repeat;filter:blur(46px) saturate(1.4) brightness(.5);transform:scale(1.15);transition:background-image .6s}
+.pl .list::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,12,22,.25),rgba(7,12,22,.55) 52%,rgba(7,12,22,.86) 60%)}
+.pl .np{grid-column:1;grid-row:1/3;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:14px;padding:26px 26px 22px;min-height:0}
+.pl .np img{width:auto;height:100%;max-width:100%;max-height:440px;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+.pl .np .cap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px;text-align:left}
+.pl .np .ti{order:2}
+.pl .np q{order:1}
+.pl .np small{display:block;font-size:12.5px;color:var(--sea-text);opacity:.75;margin-bottom:2px}
+.pl .np b{display:block;font-size:22px;font-weight:800;letter-spacing:.04em;line-height:1.3;color:var(--sea-title);word-break:keep-all}
+.pl .np q{flex:1;min-width:0;font-family:var(--hand);font-size:16px;line-height:1.55;color:var(--sea-text);text-align:right;word-break:keep-all;quotes:none;opacity:.9;white-space:pre-line}
+.pl .lh .hd{display:flex;align-items:center;gap:6px}
+.pl .lh .fold{width:30px;height:30px}
+.pl .lh .fold svg{transition:transform .3s}
+.pl.slim .lh .fold svg{transform:rotate(180deg)}
+.pl.slim .list{width:min(360px,calc(100vw - 28px));grid-template-columns:minmax(0,1fr)}
+.pl.slim .np{display:none}
+.pl.slim .lh,.pl.slim ol{grid-column:1}
+.pl.slim .list::before{background:rgba(7,12,22,.82)}
+.pl .lh h4{margin:0;font-family:var(--type);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--lamp)}
+.pl .lh h4 span{color:var(--sea-mute);margin-left:6px}
+.pl ol{grid-column:2;list-style:none;margin:0;padding:6px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--sea-line) transparent}
+.pl ol button{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;align-items:center;justify-items:start;gap:10px;width:100%;height:auto;padding:6px 8px;border-radius:4px;text-align:left;color:var(--sea-text)}
+.pl ol button:hover{background:rgba(255,255,255,.05);color:var(--sea-title)}
+.pl ol .n{justify-self:center;font-family:var(--type);font-size:11px;color:var(--sea-mute);text-align:center}
+.pl ol img{width:40px;height:40px;border-radius:2px;object-fit:cover}
+.pl ol .t small{display:block;font-size:11.5px;color:var(--sea-mute)}
+.pl ol .t b{display:block;font-size:14px;font-weight:700}
+.pl ol .d{font-family:var(--type);font-size:11px;color:var(--sea-mute)}
+.pl ol .cur{background:rgba(255,255,255,.07)}
+.pl ol .cur b,.pl ol .cur .n{color:var(--lamp)}
+.pl .eq{display:none;align-items:flex-end;justify-content:center;gap:2px;height:12px}
+.pl .eq i{width:3px;background:var(--lamp);animation:eq .9s ease-in-out infinite}
+.pl .eq i:nth-child(2){animation-delay:-.3s}.pl .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.pl.playing ol .cur .eq{display:flex}
+.pl.playing ol .cur .num{display:none}
+.pl .disc{position:absolute;right:18px;bottom:18px;width:56px;height:56px;padding:0;border:1px solid var(--sea-line);border-radius:50%;overflow:hidden;background:#05080f;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 4px rgba(10,17,29,.6);cursor:pointer;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .3s,transform .3s,visibility .3s}
+.pl.min .disc{opacity:1;visibility:visible;transform:none}
+.pl .disc img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pl .disc::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 2px rgba(238,241,247,.35)}
+.pl.playing .disc img{animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pl .disc:hover{box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 4px rgba(243,180,90,.35)}
+body.has-pl footer{padding-bottom:150px}
+.theme{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:5px 12px 5px 9px;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.35);font-family:var(--serif);font-size:13px;color:var(--ink2);cursor:pointer;transition:border-color .2s,color .2s}
+.theme:hover,.theme.on{border-color:var(--d,var(--red));color:var(--d,var(--red))}
+.theme svg{width:14px;height:14px;fill:currentColor}
+@media (max-width:720px){
+  .pl .bar{grid-template-columns:minmax(0,1fr) auto;gap:8px;height:66px;padding:0 8px 0 12px}
+  .pl .rt .tm,.pl .rt .vol,.pl .rt .mu,.pl .ctl .sh,.pl .ctl .rp{display:none}
+  .pl .rt{position:absolute;right:8px;top:-46px;display:none}
+  .pl .ctl{gap:0}
+  .pl .ctl .pp{width:40px;height:40px}
+  .pl .jk{width:42px;height:42px}
+  .pl .list{bottom:76px;right:8px;width:calc(100vw - 16px);height:calc(100svh - 150px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .pl .lh{grid-column:1;grid-row:1}
+  .pl .np{grid-column:1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:14px 16px;text-align:left}
+  .pl .np img{width:min(38vw,150px);height:auto;max-height:none;flex:none}
+  .pl .np .cap{gap:8px}
+  .pl .np .ti{order:1}
+  .pl .np q{order:2}
+  .pl .np b{font-size:18px}
+  .pl .np q{font-size:14px;text-align:left}
+  .pl.slim .list{width:calc(100vw - 16px)}
+  .pl ol{grid-column:1;grid-row:3}
+  .pl .list::before{background:linear-gradient(180deg,rgba(7,12,22,.3),rgba(7,12,22,.55) 40%,rgba(7,12,22,.88) 55%)}
+  .pl .ctl .lt,.pl .ctl .mn{display:grid}
+}
+@media (min-width:721px){.pl .ctl .lt,.pl .ctl .mn{display:none}}
+.pl .lh .tools{display:flex;gap:2px}
+@media (min-width:721px){.pl .lh .tools .mob{display:none}}
+.pl .ic-pause,.pl.playing .ic-play{display:none}
+.pl.playing .ic-pause{display:inline}
+.pl .voff,.pl.muted .von{display:none}
+.pl.muted .voff{display:inline}
 </style>
 </head>
 <body class="locked">
@@ -468,9 +582,10 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
   <div class="wrap">
     <div class="intake" id="intake">
       <p class="tw">대륙에서 멀리 떨어진 남방 바다 한가운데, 마녀들이 유배되는 다섯 개의 섬이 있다.</p>
-      <p class="tw">수장형을 받고 바다를 떠돌던 당신은 이곳에 떠밀려 왔다. 마녀들은 당신을 건져 올려 등대로 끌고 갔고, 비몽사몽인 손에 펜을 쥐여 주었다.</p>
-      <p class="say tw">“네가 해.”</p>
-      <p class="tw">오래 비어 있던 관리인 자리에, 당신은 그렇게 대충 앉혀졌다.</p>
+      <p class="tw">수장형을 받고 바다를 떠돌던 당신은 이곳에 떠밀려 왔다. 숨이 붙어 있는지도 알 수 없는 몸을, 마녀들이 건져 올려 등대로 끌고 갔다.</p>
+      <p class="tw">이름은 젖은 외투 안감에 수놓여 있었다. 누군가 그것을 협약서에 옮겨 적었고, 누군가는 축 늘어진 당신의 검지를 잉크병에 담가 서명란 위로 끌고 갔다.</p>
+      <p class="say tw">“이 정도면 본인 서명이지.”</p>
+      <p class="tw">당신이 눈을 뜬 것은 잉크가 다 마른 뒤였다. 오래 비어 있던 관리인 자리에는 이미 당신의 이름이 적혀 있었다.</p>
     </div>
   </div>
 </section>
@@ -603,6 +718,7 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
         <div class="dh"><span>SH-006 · 미결 사건</span><span>상태: 소재 불명</span></div>
         <p class="ep">종언의 아스포델<em>Asphodel</em></p>
         <p class="flower">신화에서 죽은 자들의 들판에 피는 꽃.</p>
+        <button type="button" class="theme" data-play="asphodel" style="--d:#6d5aa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>
         <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 최초의 마녀.</div></div>
         <div class="f"><span>마녀들이 아는 것</span><div>마녀회를 만들고 서신을 보내 마녀들을 이 섬으로 불러 모은 장본인. 샹타네트는 그녀가 만든 피난처이고, 인간들과 협약을 맺은 것도 그녀다.</div></div>
         <div class="f"><span>섬에서의 모습</span><div>에투알 섬 별의 탑에서 오랫동안 제도를 사실상 다스렸다. 서열을 세우고 분쟁을 잠재웠다. 마녀들에게 그녀는 여왕이자 어머니이고, 몇몇에게는 원수다.</div></div>
@@ -624,6 +740,42 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
 <footer><b>CHANDELLE · ARCHIVES DU GARDIEN</b>샹타네트 제도 · 챗봇 세계관 설정집 · 초안</footer>
 
 <dialog class="rec" id="rec" aria-labelledby="recName"></dialog>
+
+<div class="pl min" id="pl" hidden>
+  <div class="list" id="plList" role="dialog" aria-label="지금 재생 중">
+    <div class="bg" id="plBg"></div>
+    <div class="np"><img id="plBig" alt="" width="480" height="480"><div class="cap"><span class="ti"><small id="plBigEp"></small><b id="plBigNm"></b></span><q id="plLine"></q></div></div>
+    <div class="lh"><div class="hd"><h4>THEMES<span id="plCount"></span></h4><button type="button" class="fold" data-act="fold" aria-label="큰 재킷 접기"><svg viewBox="0 0 24 24"><path d="M9.4 6 8 7.4l4.6 4.6L8 16.6 9.4 18l6-6-6-6Z"/></svg></button></div><div class="tools">
+      <button type="button" class="mob sh" data-act="shuffle" aria-label="무작위 재생"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1Z"/></svg></button>
+      <button type="button" class="mob rp" data-act="repeat" aria-label="반복"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7Zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4Z"/></svg><i></i></button>
+      <button type="button" class="mob mu" data-act="mute" aria-label="음소거"><svg viewBox="0 0 24 24"><path class="von" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/><path class="voff" d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5V12ZM19 12c0 .9-.2 1.8-.5 2.6l1.5 1.5A9 9 0 0 0 14 3.2v2.1a7 7 0 0 1 5 6.7ZM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.2c-.7.5-1.4.9-2.3 1.2v2.1a9 9 0 0 0 3.7-1.8l2 2 1.3-1.3L4.3 3ZM12 4 9.9 6.1 12 8.2V4Z"/></svg></button>
+      <button type="button" data-act="list" aria-label="목록 닫기"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z"/></svg></button>
+    </div></div>
+    <ol id="plOl"></ol>
+  </div>
+  <div class="bar">
+    <input class="seek" id="plSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
+    <button type="button" class="now" data-act="list" aria-label="재생 목록 열기"><img class="jk" id="plJk" alt="" width="48" height="48"><span class="tt"><small id="plEp"></small><b id="plNm"></b></span></button>
+    <div class="ctl">
+      <button type="button" class="sh" data-act="shuffle" aria-label="무작위 재생"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1Z"/></svg></button>
+      <button type="button" data-act="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6V6Zm3.5 6 8.5 6V6l-8.5 6Z"/></svg></button>
+      <button type="button" class="pp" data-act="play" aria-label="재생"><svg viewBox="0 0 24 24"><path class="ic-play" d="M8 5v14l11-7L8 5Z"/><path class="ic-pause" d="M6 5h4v14H6V5Zm8 0h4v14h-4V5Z"/></svg></button>
+      <button type="button" data-act="next" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2V6ZM6 18l8.5-6L6 6v12Z"/></svg></button>
+      <button type="button" class="rp" data-act="repeat" aria-label="반복"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7Zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4Z"/></svg><i></i></button>
+      <button type="button" class="lt" data-act="list" aria-label="재생 목록"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3V6Zm0 5h12v2H3v-2Zm0 5h8v2H3v-2Zm14-6v6.2A3 3 0 1 0 19 19v-7h3v-2h-5Z"/></svg></button>
+      <button type="button" class="mn" data-act="min" aria-label="플레이어 접기"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6 1.4-1.4Z"/></svg></button>
+    </div>
+    <div class="rt">
+      <span class="tm" id="plTm">0:00 / 0:00</span>
+      <button type="button" class="mu" data-act="mute" aria-label="음소거"><svg viewBox="0 0 24 24"><path class="von" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/><path class="voff" d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5V12ZM19 12c0 .9-.2 1.8-.5 2.6l1.5 1.5A9 9 0 0 0 14 3.2v2.1a7 7 0 0 1 5 6.7ZM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.2c-.7.5-1.4.9-2.3 1.2v2.1a9 9 0 0 0 3.7-1.8l2 2 1.3-1.3L4.3 3ZM12 4 9.9 6.1 12 8.2V4Z"/></svg></button>
+      <input class="vol" id="plVol" type="range" min="0" max="100" value="70" aria-label="볼륨">
+      <button type="button" data-act="list" aria-label="재생 목록"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3V6Zm0 5h12v2H3v-2Zm0 5h8v2H3v-2Zm14-6v6.2A3 3 0 1 0 19 19v-7h3v-2h-5Z"/></svg></button>
+      <button type="button" data-act="min" aria-label="플레이어 접기"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6 1.4-1.4Z"/></svg></button>
+    </div>
+  </div>
+  <button type="button" class="disc" data-act="max" aria-label="테마곡 플레이어 펼치기"><img id="plDisc" alt="" width="56" height="56"></button>
+  <audio id="plAu" preload="none"></audio>
+</div>
 
 <script>
 /* ============================================================
@@ -972,7 +1124,7 @@ var GLOSSARY=[
     rec.style.cssText='--d:'+d.d;
     rec.innerHTML='<button class="x" type="button" aria-label="닫기">×</button><div class="doc">'+
       '<div class="dh"><span>수용 기록부 제 '+no(w.i)+' 호</span><span>'+esc(d.ko)+' 섬</span><span>'+stampOf(w)+'</span></div>'+
-      '<div class="top"><div class="who2"><small>'+esc(epithet(w))+'</small><h3 id="recName">'+esc(w.nm)+'</h3><p class="la">'+esc(w.la)+'</p>'+
+      '<div class="top"><div class="who2"><small>'+esc(epithet(w))+'</small><h3 id="recName">'+esc(w.nm)+'</h3><p class="la">'+esc(w.la)+'</p>'+'<button type="button" class="theme" data-play="'+w.k+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>'+
         '<div class="fields"><div class="f"><span>거주</span><div>'+esc(d.ko)+' 섬 · '+esc(d.role)+'</div></div><div class="f"><span>이송 경위</span><div>'+esc(w.arr)+'</div></div>'+
         '<div class="f"><span>성격</span><div>'+esc(w.good)+'</div></div><div class="f"><span>단점</span><div>'+esc(w.bad)+'</div></div>'+
         (w.art?'<div class="f art"><span>마녀술</span><div><b>'+esc(w.art)+'</b>'+(w.aside?'<small>'+esc(w.aside)+'</small>':'')+'</div></div>':'')+'</div></div>'+
@@ -981,7 +1133,7 @@ var GLOSSARY=[
       '<h4>사고</h4><p>'+esc(w.deed)+'</p><h4>잡힌 방식</h4><p>'+esc(w.caught)+'</p>'+
       '<div class="redact"><span>숨은<br>꽃말</span><button type="button" aria-label="가려진 숨은 꽃말 보기">'+esc(w.hid)+'</button><em>기록 담당자가 먹으로 지운 칸. 눌러서 긁어 보세요.</em></div>'+
       '<div class="foot"><button type="button" data-w="'+prev.k+'">← '+esc(prev.nm)+'</button><button type="button" data-w="'+next.k+'">'+esc(next.nm)+' →</button></div></div>';
-    if(!rec.open)rec.showModal();
+    if(window.WitchPlayer)WitchPlayer.refresh();if(!rec.open)rec.showModal();
     rec.querySelector('.doc').scrollTop=0;
   }
   rec.addEventListener('click',function(e){
@@ -1001,6 +1153,115 @@ var GLOSSARY=[
   /* 등장 효과 */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.06});
   $$('.rv').forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+/* ── 테마곡 플레이어 ── 곡 파일은 audio/{키}.mp3, 재킷은 img/jacket/{키}.webp */
+(function(){
+  var DUR={aconite:278,amaryllis:249,anemone:255,asphodel:288,azalea:252,belladonna:238,camellia:284,chamomile:273,cineraria:218,dahlia:244,digitalis:206,edelweiss:269,gloxinia:227,hellebore:283,iris:229,lavender:253,lisianthus:224,mandragora:252,marigold:258,nymphaea:290,ranunculus:253};
+  var GLOW={aconite:'#bf5c56',amaryllis:'#8bd3be',anemone:'#cb9457',asphodel:'#4696b9',azalea:'#b9465d',belladonna:'#6cb946',camellia:'#ea7115',chamomile:'#466cb9',cineraria:'#b95146',dahlia:'#b2b946',digitalis:'#4695b9',edelweiss:'#d99f7e',gloxinia:'#d5862a',hellebore:'#96c86e',iris:'#c2503d',lavender:'#c7a16c',lisianthus:'#9a6aa6',mandragora:'#c58766',marigold:'#628fc3',nymphaea:'#55adbf',ranunculus:'#cb9476'};
+  /* 곡 제목과 대사: 키:['제목','대사'] — 대사 안의 \n은 줄바꿈 */
+  var SONG={
+    anemone:['되돌아온 불길','제게 겨눈 것은 무엇이든 돌려드려요.\n그게 예의니까요.'],
+    aconite:['보랏빛 교구','교단이 내 스승을 화형대에 올렸어.\n그래서 교구 가득 숨이 멎는 꽃을 피웠지.'],
+    amaryllis:['일곱 번의 반론','반박해 보세요. 얼마든지 기다려 드릴게요.\n…꽤 오래 걸리겠지만요.'],
+    belladonna:['발코니의 포도주','다들 나를 위해 싸웠어.\n나는 그냥 웃었을 뿐인데.'],
+    digitalis:['세 개의 충성','다들 자기만 특별한 대접을 받는 줄 알더라고.\n귀엽기도 하지.'],
+    edelweiss:['첫 장 첫 줄','소녀는 기록보다 먼저 여기 있었다네.\n그리 놀랄 것 있는가?'],
+    marigold:['해가 뜨지 않는 아침','먼저 약속을 어긴 건 그 사람인걸요.\n공작 따님이 햇볕을 못 본 것도 그 사람 탓이에요.'],
+    dahlia:['하룻밤의 꽃밭','마음에 안 들어. 다시 그릴래.\n이번엔 도시째로.'],
+    chamomile:['이레의 낮잠','시끄러웠어… 그래서 다 같이 재웠지.\n조용하니 좋잖아.'],
+    iris:['여섯 장의 선전포고','심심했단 말이야!\n편지 몇 장 보낸 게 뭐 어때서?'],
+    mandragora:['숨죽인 들판','…쉿.\n크게 말하면 안 돼요.'],
+    ranunculus:['금 사슬의 개구리','늙은 마녀 얼굴이 술맛을 버린다더군.\n그래서 술 대신 파리 맛을 알려 줬지.'],
+    azalea:['불타는 성벽의 춤','같이 춰 줄래?\n끝까지 추는 사람이 없어서 늘 혼자였거든.'],
+    lisianthus:['문구 그대로','약속은 지켜집니다.\n어느 쪽이 대가를 치르든.'],
+    gloxinia:['빈 제단의 꽃 한 송이','갖고 싶으면 가지러 가는 거지.\n문이 몇 개든.'],
+    cineraria:['잿빛 귀갓길','불 지른 건 그쪽이 먼저였는걸?\n난 그냥 걸어갔을 뿐이야!'],
+    nymphaea:['가라앉은 항구','…바다 밑은 조용해.\n거기선 아무도 끌어내지 않아.'],
+    lavender:['빈칸의 보고서','기억하지 못하는 편이 서로에게 이로워요.\n당신에게도.'],
+    camellia:['처형 불가','몇 번이든 괜찮아요.\n저는 다시 일어나 인사드릴 테니까요.'],
+    hellebore:['한 해의 배웅','그분들은 아직 하고 싶은 말이 남아 있었어요.\n그래서 한 해만 곁에 붙잡아 두었을 뿐이에요.'],
+    asphodel:['별의 장막','여기까지 오렴.\n바깥이 너희를 미워한다면 내가 품어 주마.']
+  };
+  function ept(e){return e+(/[한진]$/.test(e)?'':'의')}
+  var T=WITCHES.map(function(w){return {k:w.k,ep:ept(w.ep),nm:w.nm}}).concat([{k:'asphodel',ep:'종언의',nm:'아스포델'}]);
+  T.forEach(function(t){var g=SONG[t.k]||[t.ep+' '+t.nm,''];t.who=t.ep+' '+t.nm;t.song=g[0];t.line=g[1]});
+  var $=function(i){return document.getElementById(i)};
+  var pl=$('pl'),au=$('plAu'),seek=$('plSeek'),vol=$('plVol'),ol=$('plOl');
+  var LS='witch-pl',st={};try{st=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+  var cur=Math.max(0,T.findIndex(function(t){return t.k===st.k})),rep=st.rep||'all',shuf=!!st.shuf,order=[],seeking=false;
+  au.volume=st.vol!=null?st.vol:.7;au.muted=!!st.mu;vol.value=Math.round(au.volume*100);
+  function save(){try{localStorage.setItem(LS,JSON.stringify({k:T[cur].k,rep:rep,shuf:shuf,vol:au.volume,mu:au.muted,min:pl.classList.contains('min'),slim:pl.classList.contains('slim')}))}catch(e){}}
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  function jk(k){return 'img/jacket/'+k+'.webp'}
+  ol.innerHTML=T.map(function(t,i){return '<li><button type="button" data-i="'+i+'"><span class="n"><span class="num">'+(i+1)+'</span><span class="eq"><i></i><i></i><i></i></span></span><img src="'+jk(t.k)+'" alt="" width="40" height="40" loading="lazy"><span class="t"><small>'+t.who+'</small><b>'+t.song+'</b></span><span class="d">'+fmt(DUR[t.k])+'</span></button></li>'}).join('');
+  $('plCount').textContent=T.length+' TRACKS';
+  function mkOrder(){order=T.map(function(_,i){return i});if(shuf){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=order[i];order[i]=order[j];order[j]=x}}}
+  function ui(){
+    var t=T[cur];
+    $('plJk').src=$('plDisc').src=$('plBig').src=jk(t.k);$('plEp').textContent=$('plBigEp').textContent=t.who;$('plNm').textContent=$('plBigNm').textContent=t.song;$('plLine').textContent=t.line?'“'+t.line+'”':'';
+    $('plBg').style.backgroundImage='url('+jk(t.k)+')';pl.style.setProperty('--glow',GLOW[t.k]||'transparent');
+    [].forEach.call(ol.querySelectorAll('button'),function(b){b.classList.toggle('cur',+b.dataset.i===cur)});
+    [].forEach.call(pl.querySelectorAll('[data-act=shuffle]'),function(b){b.classList.toggle('on',shuf);b.setAttribute('aria-pressed',shuf)});
+    [].forEach.call(pl.querySelectorAll('[data-act=repeat]'),function(b){b.classList.toggle('on',rep!=='off');b.querySelector('i').textContent=rep==='one'?'1':'';b.setAttribute('aria-label',{off:'반복 끔',all:'전체 반복',one:'한 곡 반복'}[rep])});
+    pl.classList.toggle('muted',au.muted||au.volume===0);
+    [].forEach.call(document.querySelectorAll('[data-play]'),function(b){var on=b.dataset.play===t.k&&!au.paused;b.classList.toggle('on',on);b.lastChild.textContent=on?' 재생 중':' 테마곡 듣기'});
+    if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.song,artist:t.who,album:'마녀 테마곡',artwork:[{src:jk(t.k),sizes:'480x480',type:'image/webp'}]})}catch(e){}}
+    tm();
+  }
+  function tm(){var d=au.duration||DUR[T[cur].k]||0,c=au.currentTime||0;$('plTm').textContent=fmt(c)+' / '+fmt(d);if(!seeking){seek.value=d?Math.round(c/d*1000):0}seek.style.setProperty('--p',(seek.value/10)+'%')}
+  function load(i,play){cur=(i+T.length)%T.length;au.src='audio/'+T[cur].k+'.mp3';ui();save();if(play)au.play().catch(function(){})}
+  function step(d){var p=order.indexOf(cur);load(order[(p+d+order.length)%order.length],true)}
+  function toggle(){if(!au.src||au.src===location.href)load(cur,true);else if(au.paused)au.play().catch(function(){});else au.pause()}
+  function setMin(m){pl.classList.toggle('min',m);if(m)pl.classList.remove('open');save()}
+  pl.addEventListener('click',function(e){
+    var li=e.target.closest('ol button');if(li){var i=+li.dataset.i;if(i===cur&&au.src&&au.src!==location.href)toggle();else load(i,true);return}
+    var b=e.target.closest('[data-act]');if(!b)return;
+    switch(b.dataset.act){
+      case 'play':toggle();break;
+      case 'prev':if(au.currentTime>3)au.currentTime=0;else step(-1);break;
+      case 'next':step(1);break;
+      case 'shuffle':shuf=!shuf;mkOrder();ui();save();break;
+      case 'repeat':rep={off:'all',all:'one',one:'off'}[rep];ui();save();break;
+      case 'mute':au.muted=!au.muted;if(!au.muted&&au.volume===0){au.volume=.5;vol.value=50}break;
+      case 'fold':var sl=pl.classList.toggle('slim');b.setAttribute('aria-label',sl?'큰 재킷 펼치기':'큰 재킷 접기');save();break;
+      case 'list':pl.classList.toggle('open');if(pl.classList.contains('open')){var c=ol.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'})}break;
+      case 'min':setMin(true);break;
+      case 'max':setMin(false);break;
+    }
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-play]');
+    if(b){var i=T.findIndex(function(t){return t.k===b.dataset.play});if(i<0)return;if(i===cur&&!au.paused){au.pause()}else if(i===cur&&au.src&&au.src!==location.href){au.play().catch(function(){})}else load(i,true);return}
+    if(pl.classList.contains('open')&&!e.target.closest('#pl'))pl.classList.remove('open');
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')pl.classList.remove('open')});
+  vol.addEventListener('input',function(){au.volume=vol.value/100;au.muted=false});
+  seek.addEventListener('input',function(){seeking=true;var d=au.duration||DUR[T[cur].k];$('plTm').textContent=fmt(seek.value/1000*d)+' / '+fmt(d);seek.style.setProperty('--p',(seek.value/10)+'%')});
+  seek.addEventListener('change',function(){seeking=false;if(!au.src||au.src===location.href){load(cur,false)}var go=function(){au.currentTime=seek.value/1000*au.duration};if(au.readyState>0)go();else au.addEventListener('loadedmetadata',go,{once:true})});
+  au.addEventListener('timeupdate',tm);
+  au.addEventListener('loadedmetadata',tm);
+  au.addEventListener('volumechange',function(){ui();save()});
+  au.addEventListener('play',function(){pl.classList.add('playing');ui()});
+  au.addEventListener('pause',function(){pl.classList.remove('playing');ui()});
+  au.addEventListener('ended',function(){
+    if(rep==='one'){au.currentTime=0;au.play();return}
+    var p=order.indexOf(cur);if(rep==='off'&&p===order.length-1){pl.classList.remove('playing');ui();return}
+    step(1);
+  });
+  au.addEventListener('error',function(){if(au.src&&au.src!==location.href)setTimeout(function(){step(1)},800)});
+  if('mediaSession' in navigator){try{
+    navigator.mediaSession.setActionHandler('play',function(){au.play()});
+    navigator.mediaSession.setActionHandler('pause',function(){au.pause()});
+    navigator.mediaSession.setActionHandler('previoustrack',function(){step(-1)});
+    navigator.mediaSession.setActionHandler('nexttrack',function(){step(1)});
+  }catch(e){}}
+  mkOrder();
+  if(st.min===false)pl.classList.remove('min');
+  if(st.slim){pl.classList.add('slim');pl.querySelector('.fold').setAttribute('aria-label','큰 재킷 펼치기')}
+  pl.hidden=false;document.body.classList.add('has-pl');ui();
+  window.WitchPlayer={refresh:ui};
 })();
 </script>
 </body>
