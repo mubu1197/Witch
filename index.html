@@ -329,6 +329,8 @@ dialog.rec[open] .doc{animation:slide .4s ease}
 .rec .fields{display:grid;margin-top:10px}
 .rec .f{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;align-items:baseline}
 .rec .f span{font-family:var(--type);font-size:12.5px;color:var(--faint)}
+.rec .f.tn b{font-family:var(--serif);font-weight:700;letter-spacing:.04em}
+.rec .f.tn small{display:inline;margin:0 0 0 10px;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--faint);letter-spacing:.02em}
 .rec .f.art b{font-weight:inherit;color:inherit;-webkit-text-stroke:.3px currentColor}
 .rec .f.art small{display:block;margin-top:3px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
 .clip{position:relative;width:clamp(230px,34vw,330px);margin:4px 0 0;transform:rotate(1.5deg)}
@@ -708,10 +710,10 @@ body.has-pl footer{padding-bottom:150px}
       <div class="doc">
         <div class="dh"><span>기록부를 읽는 법</span><span>이름</span></div>
         <div class="sample" aria-label="칭호와 이름의 예">
-          <div class="part ep"><b>배신의</b><span>칭호</span></div>
-          <div class="part"><b>아네모네</b><span>이름 · 꽃</span></div>
+          <div class="part ep"><b>광란의</b><span>칭호</span></div>
+          <div class="part"><b>아잘레아</b><span>이름 · 꽃</span></div>
           <div class="x">/</div>
-          <div class="part hid"><b>기대</b><span>숨은 꽃말</span></div>
+          <div class="part hid"><b>절제</b><span>숨은 꽃말</span></div>
         </div>
         <div class="rule">
           <p>기록부의 이름은 마녀의 본명이 아니다. 인간들이 마녀를 기록하면서 그 마녀를 상징하는 <b>꽃의 이름</b>을 붙이고, 그 꽃의 <b>꽃말</b> 가운데 죄목에 맞는 것을 골라 칭호로 삼았다. 고를 만한 나쁜 꽃말이 없으면 좋은 꽃말을 뒤집거나, 꽃에 얽힌 전설과 이름에서 가져다 붙였다. 일종의 예명이다.</p>
@@ -751,6 +753,7 @@ body.has-pl footer{padding-bottom:150px}
         <p class="ep">종언의 아스포델<em>Asphodel</em></p>
         <p class="flower">신화에서 죽은 자들의 들판에 피는 꽃.</p>
         <button type="button" class="theme" data-play="asphodel" style="--d:#6d5aa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>
+        <div class="f"><span>본명</span><div><b style="font-family:var(--serif);letter-spacing:.04em">오르솔리안테마리스</b><small style="margin-left:8px;font-style:italic;font-size:13px;color:var(--faint)">Orsolianthemaris</small></div></div>
         <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 최초의 마녀.</div></div>
         <div class="f"><span>마녀들이 아는 것</span><div>마녀회를 만들고 서신을 보내 마녀들을 이 섬으로 불러 모은 장본인. 샹타네트는 그녀가 만든 피난처이고, 인간들과 협약을 맺은 것도 그녀다.</div></div>
         <div class="f"><span>섬에서의 모습</span><div>에투알 섬 별의 탑에서 오랫동안 제도를 사실상 다스렸다. 서열을 세우고 분쟁을 잠재웠다. 마녀들에게 그녀는 여왕이자 어머니이고, 몇몇에게는 원수다.</div></div>
@@ -1150,6 +1153,8 @@ var GLOSSARY=[
 
   /* 기록지 */
   var rec=$('#rec'),cur=0,N=WITCHES.length;
+  /* 마녀명: 마녀로 거듭날 때 얻은 본래 이름 */
+  var TRUENAME={anemone:['발레시린테','Valessirinthe'],aconite:['도르바스켈린','Dorvaskelline'],amaryllis:['퀼라메스트린','Quillamestrine'],belladonna:['셀바로셴','Selvaroshenne'],digitalis:['루네트리벨','Lunetrivelle'],edelweiss:['아우렐리멘나타','Aurelimennatha'],marigold:['엘로드리사미르','Elodrissamir'],dahlia:['카시베론델','Cassiverondelle'],chamomile:['몰렌하비라','Mollenhavira'],iris:['제르비나베트','Zerbinavette'],mandragora:['히살로리엔','Hyssalaurienne'],ranunculus:['그리멜다스라','Grimmeldathra'],azalea:['키라벤네타','Kiravennetta'],lisianthus:['프로세베란테','Prosseveranthe'],gloxinia:['오스트라바니젤','Ostravanigelle'],cineraria:['탐베를리네트','Tamberlinette'],nymphaea:['온데시마레인','Ondessimaraine'],lavender:['네리타벨린','Nerithaveline'],camellia:['소렐리안테아','Sorelianthea'],hellebore:['테살리베론','Thessaliveronne']};
   function openRec(k){
     var w=byK[k];if(!w)return;cur=w.i;var d=ISLES[w.isle],p=pic(w.k);
     var prev=WITCHES[(w.i+N-1)%N],next=WITCHES[(w.i+1)%N];
@@ -1157,7 +1162,7 @@ var GLOSSARY=[
     rec.innerHTML='<button class="x" type="button" aria-label="닫기">×</button><div class="doc">'+
       '<div class="dh"><span>수용 기록부 제 '+no(w.i)+' 호</span><span>'+esc(d.ko)+' 섬</span><span>'+stampOf(w)+'</span></div>'+
       '<div class="top"><div class="who2"><small>'+esc(epithet(w))+'</small><h3 id="recName">'+esc(w.nm)+'</h3><p class="la">'+esc(w.la)+'</p>'+'<button type="button" class="theme" data-play="'+w.k+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>'+
-        '<div class="fields"><div class="f"><span>거주</span><div>'+esc(d.ko)+' 섬 · '+esc(d.role)+'</div></div><div class="f"><span>이송 경위</span><div>'+esc(w.arr)+'</div></div>'+
+        '<div class="fields">'+(TRUENAME[w.k]?'<div class="f tn"><span>본명</span><div><b>'+TRUENAME[w.k][0]+'</b><small>'+TRUENAME[w.k][1]+'</small></div></div>':'')+'<div class="f"><span>거주</span><div>'+esc(d.ko)+' 섬 · '+esc(d.role)+'</div></div><div class="f"><span>이송 경위</span><div>'+esc(w.arr)+'</div></div>'+
         '<div class="f"><span>성격</span><div>'+esc(w.good)+'</div></div><div class="f"><span>단점</span><div>'+esc(w.bad)+'</div></div>'+
         (w.art?'<div class="f art"><span>마녀술</span><div><b>'+esc(w.art)+'</b>'+(w.aside?'<small>'+esc(w.aside)+'</small>':'')+'</div></div>':'')+'</div></div>'+
         '<figure class="clip" style="margin:0"><div class="ph">'+(p?'<img src="'+p+'" alt="'+esc(w.nm)+'의 초상" width="640" height="640">':'<div class="noimg">'+w.la.charAt(0)+'</div>')+'<span class="cap">'+esc(w.nm)+'</span></div></figure></div>'+
