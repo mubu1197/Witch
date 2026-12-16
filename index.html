@@ -469,7 +469,22 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
 .pl .list>.bg{position:absolute;inset:-40px;z-index:-2;background:center/cover no-repeat;filter:blur(46px) saturate(1.4) brightness(.5);transform:scale(1.15);transition:background-image .6s}
 .pl .list::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,12,22,.25),rgba(7,12,22,.55) 52%,rgba(7,12,22,.86) 60%)}
 .pl .np{grid-column:1;grid-row:1/3;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:14px;padding:26px 26px 22px;min-height:0}
-.pl .np img{width:auto;height:100%;max-width:100%;max-height:440px;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+.pl .np .card{position:relative;display:block;width:auto;height:100%;max-width:100%;max-height:440px;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:none;color:inherit;perspective:1400px;cursor:pointer}
+.pl .np .card:hover{background:none}
+.pl .np .face{position:absolute;inset:0;border-radius:4px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1);box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+.pl .np .fr img{width:100%;height:100%;object-fit:cover;display:block}
+.pl .np .fr .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(5,8,15,.6);font-style:normal;font-size:12px;color:var(--sea-title);white-space:nowrap;opacity:0;transition:opacity .25s}
+.pl .np .card:hover .hint,.pl .np .card:focus-visible .hint{opacity:1}
+.pl .np .bk{display:flex;flex-direction:column;padding:20px 20px 12px;background:radial-gradient(ellipse 90% 70% at 50% 25%,rgba(255,255,255,.045),transparent 70%),var(--bkbg,#12161e);color:#ece6da;text-align:left;box-shadow:inset 0 0 60px rgba(0,0,0,.45),0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
+.pl .np .bh{display:flex;justify-content:space-between;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--glow,#c9b993) 40%,transparent);font-family:var(--type);font-size:11.5px;letter-spacing:.06em;color:rgba(236,230,218,.55)}
+.pl .np .bh span:last-child{font-family:var(--serif);font-weight:800;letter-spacing:.2em;color:var(--glow,var(--lamp))}
+.pl .np .bt{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.4em;padding:2px;text-align:center;font-family:var(--serif);font-size:13.5px;line-height:1.7;color:#ece6da;word-break:keep-all;scrollbar-width:thin;scrollbar-color:rgba(236,230,218,.25) transparent}
+.pl .np .bt span{display:block}
+.pl .np .bt span:first-child{margin-top:auto}
+.pl .np .bt span:last-child{margin-bottom:auto}
+.pl .np .bf{margin-top:8px;font-size:11.5px;color:rgba(236,230,218,.45);text-align:right}
+.pl .np .fr{transform:rotateY(var(--ang,0deg))}
+.pl .np .bk{transform:rotateY(calc(var(--ang,0deg) + 180deg))}
 .pl .np .cap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px;text-align:left}
 .pl .np .ti{order:2}
 .pl .np q{order:1}
@@ -524,7 +539,11 @@ body.has-pl footer{padding-bottom:150px}
   .pl .list{bottom:76px;right:8px;width:calc(100vw - 16px);height:calc(100svh - 150px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
   .pl .lh{grid-column:1;grid-row:1}
   .pl .np{grid-column:1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:14px 16px;text-align:left}
-  .pl .np img{width:min(38vw,150px);height:auto;max-height:none;flex:none}
+  .pl .np .card{width:min(38vw,150px);height:auto;max-height:none;flex:none;transition:width .4s}
+  .pl .np.on{flex-direction:column;align-items:stretch}
+  .pl .np.on .card{width:100%;aspect-ratio:auto;height:min(52svh,380px)}
+  .pl .np.on .cap{display:none}
+  .pl .np .fr .hint{display:none}
   .pl .np .cap{gap:8px}
   .pl .np .ti{order:1}
   .pl .np q{order:2}
@@ -542,6 +561,18 @@ body.has-pl footer{padding-bottom:150px}
 .pl.playing .ic-pause{display:inline}
 .pl .voff,.pl.muted .von{display:none}
 .pl.muted .voff{display:inline}
+.pl .lbtn{display:inline-flex;align-items:center;gap:6px;width:auto;height:32px;padding:0 12px 0 9px;border:1px solid var(--sea-line);border-radius:999px;font-size:13px;color:var(--sea-text);white-space:nowrap}
+.pl .lbtn svg{width:17px;height:17px}
+.pl .lbtn:hover{border-color:var(--lamp);color:var(--sea-title);background:rgba(243,180,90,.08)}
+.pl.open .lbtn{border-color:var(--lamp);color:var(--lamp)}
+.pl .rt .lbtn{margin:0 4px}
+.pl .jkw{position:relative;flex:none;display:block}
+.pl .jkw .up{position:absolute;inset:0;display:grid;place-items:center;border-radius:3px;background:rgba(5,8,15,.55);opacity:0;transition:opacity .2s}
+.pl .jkw .up svg{width:24px;height:24px;fill:#fff}
+.pl .now:hover .up,.pl .now:focus-visible .up{opacity:1}
+.pl.open .jkw .up svg{transform:rotate(180deg)}
+@media (max-width:1000px) and (min-width:721px){.pl .rt .tm{display:none}.pl .vol{width:64px}}
+@media (max-width:720px){.pl .ctl .lt.lbtn{display:inline-flex;height:30px;padding:0 9px 0 7px;margin-left:2px;font-size:12px;gap:4px}.pl .ctl .lt.lbtn svg{width:15px;height:15px}}
 </style>
 </head>
 <body class="locked">
@@ -745,7 +776,7 @@ body.has-pl footer{padding-bottom:150px}
 <div class="pl min" id="pl" hidden>
   <div class="list" id="plList" role="dialog" aria-label="지금 재생 중">
     <div class="bg" id="plBg"></div>
-    <div class="np"><img id="plBig" alt="" width="480" height="480"><div class="cap"><span class="ti"><small id="plBigEp"></small><b id="plBigNm"></b></span><q id="plLine"></q></div></div>
+    <div class="np" id="plNp"><button type="button" class="card" data-act="flip" aria-label="재킷을 뒤집어 사고 기록 보기"><span class="face fr"><img id="plBig" alt="" width="480" height="480"><i class="hint">눌러서 기록 보기</i></span><span class="face bk"><span class="bt" id="plDeed"></span><span class="bf">눌러서 되돌리기</span></span></button><div class="cap"><span class="ti"><small id="plBigEp"></small><b id="plBigNm"></b></span><q id="plLine"></q></div></div>
     <div class="lh"><div class="hd"><h4>THEMES<span id="plCount"></span></h4><button type="button" class="fold" data-act="fold" aria-label="큰 재킷 접기"><svg viewBox="0 0 24 24"><path d="M9.4 6 8 7.4l4.6 4.6L8 16.6 9.4 18l6-6-6-6Z"/></svg></button></div><div class="tools">
       <button type="button" class="mob sh" data-act="shuffle" aria-label="무작위 재생"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1Z"/></svg></button>
       <button type="button" class="mob rp" data-act="repeat" aria-label="반복"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7Zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4Z"/></svg><i></i></button>
@@ -756,21 +787,21 @@ body.has-pl footer{padding-bottom:150px}
   </div>
   <div class="bar">
     <input class="seek" id="plSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
-    <button type="button" class="now" data-act="list" aria-label="재생 목록 열기"><img class="jk" id="plJk" alt="" width="48" height="48"><span class="tt"><small id="plEp"></small><b id="plNm"></b></span></button>
+    <button type="button" class="now" data-act="list" aria-label="전체 곡 목록 열기" title="전체 목록 보기"><span class="jkw"><img class="jk" id="plJk" alt="" width="48" height="48"><i class="up" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6 1.4 1.4Z"/></svg></i></span><span class="tt"><small id="plEp"></small><b id="plNm"></b></span></button>
     <div class="ctl">
       <button type="button" class="sh" data-act="shuffle" aria-label="무작위 재생"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1Z"/></svg></button>
       <button type="button" data-act="prev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6V6Zm3.5 6 8.5 6V6l-8.5 6Z"/></svg></button>
       <button type="button" class="pp" data-act="play" aria-label="재생"><svg viewBox="0 0 24 24"><path class="ic-play" d="M8 5v14l11-7L8 5Z"/><path class="ic-pause" d="M6 5h4v14H6V5Zm8 0h4v14h-4V5Z"/></svg></button>
       <button type="button" data-act="next" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2V6ZM6 18l8.5-6L6 6v12Z"/></svg></button>
       <button type="button" class="rp" data-act="repeat" aria-label="반복"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7Zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4Z"/></svg><i></i></button>
-      <button type="button" class="lt" data-act="list" aria-label="재생 목록"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3V6Zm0 5h12v2H3v-2Zm0 5h8v2H3v-2Zm14-6v6.2A3 3 0 1 0 19 19v-7h3v-2h-5Z"/></svg></button>
+      <button type="button" class="lt lbtn" data-act="list" aria-label="전체 곡 목록 열기"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3V6Zm0 5h12v2H3v-2Zm0 5h8v2H3v-2Zm14-6v6.2A3 3 0 1 0 19 19v-7h3v-2h-5Z"/></svg><span>목록</span></button>
       <button type="button" class="mn" data-act="min" aria-label="플레이어 접기"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6 1.4-1.4Z"/></svg></button>
     </div>
     <div class="rt">
       <span class="tm" id="plTm">0:00 / 0:00</span>
       <button type="button" class="mu" data-act="mute" aria-label="음소거"><svg viewBox="0 0 24 24"><path class="von" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/><path class="voff" d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5V12ZM19 12c0 .9-.2 1.8-.5 2.6l1.5 1.5A9 9 0 0 0 14 3.2v2.1a7 7 0 0 1 5 6.7ZM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.2c-.7.5-1.4.9-2.3 1.2v2.1a9 9 0 0 0 3.7-1.8l2 2 1.3-1.3L4.3 3ZM12 4 9.9 6.1 12 8.2V4Z"/></svg></button>
       <input class="vol" id="plVol" type="range" min="0" max="100" value="70" aria-label="볼륨">
-      <button type="button" data-act="list" aria-label="재생 목록"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3V6Zm0 5h12v2H3v-2Zm0 5h8v2H3v-2Zm14-6v6.2A3 3 0 1 0 19 19v-7h3v-2h-5Z"/></svg></button>
+      <button type="button" class="lbtn" data-act="list" aria-label="전체 곡 목록 열기"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3V6Zm0 5h12v2H3v-2Zm0 5h8v2H3v-2Zm14-6v6.2A3 3 0 1 0 19 19v-7h3v-2h-5Z"/></svg><span>전체 목록</span></button>
       <button type="button" data-act="min" aria-label="플레이어 접기"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6 1.4-1.4Z"/></svg></button>
     </div>
   </div>
@@ -1185,9 +1216,12 @@ var GLOSSARY=[
     hellebore:['한 해의 배웅','그분들은 아직 하고 싶은 말이 남아 있었어요.\n그래서 한 해만 곁에 붙잡아 두었을 뿐이에요.'],
     asphodel:['별의 장막','여기까지 오렴.\n바깥이 너희를 미워한다면 내가 품어 주마.']
   };
+  var ASPH_DEED='인간 사회에 섞여 살다가, 마녀를 배척하는 인간들에게 질려 이름난 마녀들을 엮어 마녀회를 만들었다. 서신을 보내 마녀들을 이 섬으로 불러 모았고, 대륙과 협약을 맺었다. 사력을 다해 대결계를 친 뒤 모습을 감췄다. 별의 탑은 안에서 봉인되어 있다.';
+  /* 뒷면 색: 재킷 테두리 배경의 평균 */
+  var BKBG={aconite:'#1e1616',amaryllis:'#101d1d',anemone:'#221d1a',asphodel:'#1f2a2c',azalea:'#160c0f',belladonna:'#121614',camellia:'#0a0a07',chamomile:'#1d212d',cineraria:'#151011',dahlia:'#151e16',digitalis:'#131d20',edelweiss:'#110c0b',gloxinia:'#100e0a',hellebore:'#15211b',iris:'#1c1618',lavender:'#151211',lisianthus:'#1f1a18',mandragora:'#0f0f0e',marigold:'#0f1220',nymphaea:'#141a21',ranunculus:'#110c0b'};
   function ept(e){return e+(/[한진]$/.test(e)?'':'의')}
   var T=WITCHES.map(function(w){return {k:w.k,ep:ept(w.ep),nm:w.nm}}).concat([{k:'asphodel',ep:'종언의',nm:'아스포델'}]);
-  T.forEach(function(t){var g=SONG[t.k]||[t.ep+' '+t.nm,''];t.who=t.ep+' '+t.nm;t.song=g[0];t.line=g[1]});
+  T.forEach(function(t,i){var g=SONG[t.k]||[t.ep+' '+t.nm,''];t.who=t.ep+' '+t.nm;t.song=g[0];t.line=g[1];var w=WITCHES[i];t.deed=w&&w.k===t.k?w.deed:ASPH_DEED});
   var $=function(i){return document.getElementById(i)};
   var pl=$('pl'),au=$('plAu'),seek=$('plSeek'),vol=$('plVol'),ol=$('plOl');
   var LS='witch-pl',st={};try{st=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
@@ -1202,7 +1236,7 @@ var GLOSSARY=[
   function ui(){
     var t=T[cur];
     $('plJk').src=$('plDisc').src=$('plBig').src=jk(t.k);$('plEp').textContent=$('plBigEp').textContent=t.who;$('plNm').textContent=$('plBigNm').textContent=t.song;$('plLine').textContent=t.line?'“'+t.line+'”':'';
-    $('plBg').style.backgroundImage='url('+jk(t.k)+')';pl.style.setProperty('--glow',GLOW[t.k]||'transparent');
+    $('plNp').style.setProperty('--bkbg',BKBG[t.k]||'#12161e');var dd=$('plDeed');dd.textContent='';t.deed.split(/(?<=다\.|다\.’|\.)\s+/).forEach(function(x){var q=document.createElement('span');q.textContent=x;dd.appendChild(q)});$('plBg').style.backgroundImage='url('+jk(t.k)+')';pl.style.setProperty('--glow',GLOW[t.k]||'transparent');
     [].forEach.call(ol.querySelectorAll('button'),function(b){b.classList.toggle('cur',+b.dataset.i===cur)});
     [].forEach.call(pl.querySelectorAll('[data-act=shuffle]'),function(b){b.classList.toggle('on',shuf);b.setAttribute('aria-pressed',shuf)});
     [].forEach.call(pl.querySelectorAll('[data-act=repeat]'),function(b){b.classList.toggle('on',rep!=='off');b.querySelector('i').textContent=rep==='one'?'1':'';b.setAttribute('aria-label',{off:'반복 끔',all:'전체 반복',one:'한 곡 반복'}[rep])});
@@ -1212,7 +1246,10 @@ var GLOSSARY=[
     tm();
   }
   var lastSec=-1;function tm(e){var d=au.duration||DUR[T[cur].k]||0,c=au.currentTime||0;if(e&&e.type==='timeupdate'&&!seeking){var sec=Math.floor(c);if(sec===lastSec)return;lastSec=sec}$('plTm').textContent=fmt(c)+' / '+fmt(d);if(!seeking){seek.value=d?Math.round(c/d*1000):0}seek.style.setProperty('--p',(seek.value/10)+'%')}
-  function load(i,play){cur=(i+T.length)%T.length;au.src='audio/'+T[cur].k+'.mp3';ui();save();if(play)au.play().catch(function(){})}
+  /* 누른 쪽이 안으로 밀려 들어가듯 돌기: 오른쪽 +180, 왼쪽 -180 */
+  var ang=0;
+  function flip(d){var np=$('plNp'),on;ang+=180*d;on=Math.abs(ang/180)%2===1;np.style.setProperty('--ang',ang+'deg');np.classList.toggle('on',on);np.querySelector('.card').setAttribute('aria-label',on?'재킷 앞면으로 되돌리기':'재킷을 뒤집어 사고 기록 보기')}
+  function load(i,play){cur=(i+T.length)%T.length;if($('plNp').classList.contains('on'))flip(-1);$('plDeed').scrollTop=0;au.src='audio/'+T[cur].k+'.mp3';ui();save();if(play)au.play().catch(function(){})}
   function step(d){var p=order.indexOf(cur);load(order[(p+d+order.length)%order.length],true)}
   function toggle(){if(!au.src||au.src===location.href)load(cur,true);else if(au.paused)au.play().catch(function(){});else au.pause()}
   function setMin(m){pl.classList.toggle('min',m);if(m)pl.classList.remove('open');save()}
@@ -1226,8 +1263,9 @@ var GLOSSARY=[
       case 'shuffle':shuf=!shuf;mkOrder();ui();save();break;
       case 'repeat':rep={off:'all',all:'one',one:'off'}[rep];ui();save();break;
       case 'mute':au.muted=!au.muted;if(!au.muted&&au.volume===0){au.volume=.5;vol.value=50}break;
+      case 'flip':var r=b.getBoundingClientRect();flip(e.detail&&e.clientX<r.left+r.width/2?-1:1);break;
       case 'fold':var sl=pl.classList.toggle('slim');b.setAttribute('aria-label',sl?'큰 재킷 펼치기':'큰 재킷 접기');save();break;
-      case 'list':pl.classList.toggle('open');if(pl.classList.contains('open')){var c=ol.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'})}break;
+      case 'list':pl.classList.toggle('open');[].forEach.call(pl.querySelectorAll('.lbtn'),function(x){x.setAttribute('aria-label',pl.classList.contains('open')?'전체 곡 목록 닫기':'전체 곡 목록 열기')});if(pl.classList.contains('open')){var c=ol.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'})}break;
       case 'min':setMin(true);break;
       case 'max':setMin(false);break;
     }
