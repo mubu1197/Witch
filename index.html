@@ -313,6 +313,16 @@ section{padding:110px 22px}
 .wc .is{margin:2px 0 0;font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
 .wc .is i{width:8px;height:8px;border-radius:50%;background:var(--d)}
 .wc .is em{font-family:var(--fell);color:var(--d);margin-left:auto}
+.wc.ax{grid-column:span 2;grid-row:span 2;text-decoration:none}
+.wc.ax .pic{background:#1b2233;padding:9px 9px 0;box-shadow:0 0 0 1px rgba(201,169,108,.55),0 10px 26px rgba(0,0,0,.4)}
+.wc.ax .pic img{filter:grayscale(.55) sepia(.12) brightness(.95);transition:filter .5s}
+.wc.ax:hover .pic img,.wc.ax:focus-visible .pic img{filter:none}
+.wc.ax .meta{color:#c9a96c;padding:9px 1px 10px}
+.wc.ax .meta .mi{font-size:11px;opacity:.75}
+.wc.ax .miss{position:absolute;right:20px;bottom:50px;font-style:normal;font-size:15px;background:rgba(235,226,205,.92);transform:rotate(4deg)}
+.wc.ax .ep{font-size:14px}
+.wc.ax .nm{font-size:24px}
+
 .book-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:16px;border-top:3px double var(--rule);font-size:14px;color:var(--ink2)}
 .book-foot a{color:var(--red)}
 
@@ -357,11 +367,13 @@ dialog.rec[open] .doc{animation:slide .4s ease}
 
 /* ── 미결 ── */
 .case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:stretch}
+.case .folder .slot{--r:auto;aspect-ratio:auto;flex:1;min-height:180px;margin-top:22px;border:0;box-shadow:0 8px 18px rgba(0,0,0,.32);transform:rotate(.8deg)}
+.case .folder .slot img{object-position:50% 22%}
 .folder{position:relative;display:flex;flex-direction:column;background:#c9a96c var(--grain);padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);color:var(--ink);margin-top:22px}
 .folder::before{content:"";position:absolute;left:24px;top:-22px;width:140px;height:24px;background:#c9a96c var(--grain);border-radius:6px 6px 0 0}
 .folder .lbl{display:flex;justify-content:space-between;font-family:var(--type);font-size:12.5px;color:#4b3a1f;margin-bottom:12px}
-.void{position:relative;flex:1;display:flex;background:#fff;padding:9px;box-shadow:0 8px 18px rgba(0,0,0,.32);transform:rotate(-1.2deg)}
-.void img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:50% 18%}
+.void{position:relative;flex:none;display:flex;background:#fff;padding:9px;box-shadow:0 8px 18px rgba(0,0,0,.32);transform:rotate(-1.2deg)}
+.void img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .void .stamp{position:absolute;right:20px;bottom:22px;z-index:2;font-size:17px;background:rgba(235,226,205,.92)}
 .case .doc{margin-top:22px;display:flex;flex-direction:column}
 .case .doc .ep{font-weight:800;font-size:clamp(28px,4vw,38px);margin:0;line-height:1.25}
@@ -369,8 +381,7 @@ dialog.rec[open] .doc{animation:slide .4s ease}
 .case .doc .flower{color:var(--ink2);margin:4px 0 18px}
 .case .f{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
 .case .f span{font-family:var(--type);font-size:12.5px;color:var(--faint);padding-top:3px}
-.case .doc .slot{--r:auto;aspect-ratio:auto;flex:1;min-height:180px;margin-top:22px}
-.case .doc .slot img{object-position:50% 22%}
+.case .memo{margin:auto 0 0;padding-top:22px;font-size:17px;color:var(--red);line-height:1.6;text-align:right}
 
 /* ── 색인 ── */
 .index{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;max-width:980px;margin:0 auto}
@@ -731,9 +742,9 @@ body.has-pl footer{padding-bottom:150px}
     <div class="book rv">
       <div class="tabs" id="tabs" role="group" aria-label="섬별 보기"></div>
       <div class="doc">
-        <div class="dh"><span>SH-005 · 수용 기록부</span><span>현 수용 인원 20</span><span>소재 불명 1</span></div>
+        <div class="dh"><span>SH-005 · 수용 기록부</span><span>현 수용 인원 20 · 소재 불명 1</span></div>
         <div class="album" id="album"></div>
-        <div class="book-foot"><span>제 00 호 · 종언의 아스포델 — <a href="#case">미결 파일로 이관</a></span><span class="hand">기록과 마녀의 말이 다를 때가 있다.</span></div>
+        <div class="book-foot"><span>제 00 호는 미결 파일로 이관. 원본 기록부에는 그녀의 칸만 비어 있다.</span><span class="hand">기록과 마녀의 말이 다를 때가 있다.</span></div>
       </div>
     </div>
   </div>
@@ -746,19 +757,20 @@ body.has-pl footer{padding-bottom:150px}
     <div class="case rv">
       <div class="folder">
         <div class="lbl"><span>수용 기록부 제 00 호</span><span>미결</span></div>
-        <div class="void"><img src="img/witch/asphodel.webp?v=2" alt="종언의 아스포델" width="640" height="935" loading="lazy"><span class="stamp">소재 불명</span></div>
+        <div class="void"><img src="img/witch/asphodel.webp?v=3" alt="종언의 아스포델" width="720" height="720" loading="lazy"><span class="stamp">소재 불명</span></div>
+        <figure class="slot" data-img="star-tower" data-cap="안에서 봉인된 별의 탑"></figure>
       </div>
       <div class="doc">
         <div class="dh"><span>SH-006 · 미결 사건</span><span>상태: 소재 불명</span></div>
         <p class="ep">종언의 아스포델<em>Asphodel</em></p>
-        <p class="flower">신화에서 죽은 자들의 들판에 피는 꽃.</p>
+        <p class="flower">죽은 자들의 들판에 피는 꽃. 마녀들이 마지막에 닿는 들판의 주인에게 인간들이 붙인 이름.</p>
         <button type="button" class="theme" data-play="asphodel" style="--d:#6d5aa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>
         <div class="f"><span>마녀명</span><div><b style="font-family:var(--serif);letter-spacing:.04em">오르솔리안테마리스</b><small style="margin-left:8px;font-style:italic;font-size:13px;color:var(--faint)">Orsolianthemaris</small></div></div>
-        <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 최초의 마녀.</div></div>
+        <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 최초의 마녀. 인간들에게 이 섬은 마녀들이 최후를 맞는 곳이고, 그녀는 그 끝에서 마녀들을 기다리는 자다. 그래서 종언이라는 칭호가 붙었다.</div></div>
         <div class="f"><span>마녀들이 아는 것</span><div>마녀회를 만들고 서신을 보내 마녀들을 이 섬으로 불러 모은 장본인. 샹타네트는 그녀가 만든 피난처이고, 인간들과 협약을 맺은 것도 그녀다.</div></div>
         <div class="f"><span>섬에서의 모습</span><div>에투알 섬 별의 탑에서 오랫동안 제도를 사실상 다스렸다. 서열을 세우고 분쟁을 잠재웠다. 마녀들에게 그녀는 여왕이자 어머니이고, 몇몇에게는 원수다.</div></div>
         <div class="f"><span>현재</span><div>대결계 이후 모습을 감췄다. 별의 탑은 안에서 봉인되어 있다. 대부분의 마녀는 그녀가 떠났거나 죽었다고 생각한다.</div></div>
-        <figure class="slot" data-img="star-tower" data-cap="안에서 봉인된 별의 탑"></figure>
+        <p class="hand memo">봉인이 안에서 걸려 있다면… 그녀는 아직 탑 안에 있다는 뜻 아닐까? — 전임 관리인의 메모</p>
       </div>
     </div>
   </div>
@@ -1010,7 +1022,7 @@ var GLOSSARY=[
   function stampOf(w){var t=w.by==='club'?'마 녀 회':'기 록 없 음';return '<span class="stamp '+(w.by==='club'?'':'blue')+'">'+esc(t)+'</span>'}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
   var byK={};WITCHES.forEach(function(w,i){w.i=i;byK[w.k]=w});
-  function pic(k){return PORTRAITS.indexOf(k)>=0?'img/witch/'+k+'.webp':null}
+  function pic(k){return PORTRAITS.indexOf(k)>=0?'img/witch/'+k+'.webp?v=3':null}
   function slot(key,label,cap,cls){return '<figure class="slot'+(cls?' '+cls:'')+'" data-img="'+key+'" data-cap="'+esc(cap||'')+'"><div class="ph"><b>IMAGE</b><span>'+esc(label)+'</span><em>img/'+key+'.webp</em></div></figure>'}
 
   /* 입장 화면: 한 번 들어오면 같은 창에서는 다시 묻지 않음 */
@@ -1143,12 +1155,17 @@ var GLOSSARY=[
       '<div class="pic">'+(p?'<img src="'+p+'" alt="" width="640" height="640" loading="lazy">':'<div class="noimg">'+w.la.charAt(0)+'</div>')+
       '<div class="meta"><span>No. '+no(i)+'</span>'+stampOf(w)+'</div></div>'+
       '<p class="ep">'+esc(epithet(w))+'</p><p class="nm">'+esc(w.nm)+'</p><p class="is"><i></i>'+esc(d.ko)+'<em>'+esc(w.la)+'</em></p></button>'}).join('');
+  /* 제 00 호: 기록부 맨 앞, 두 칸 크기. 누르면 미결 파일로 */
+  album.insertAdjacentHTML('afterbegin','<a class="wc ax" href="#case" data-isle="etoile" style="--d:'+ISLES.etoile.d+'">'+
+    '<div class="pic"><img src="img/witch/asphodel.webp?v=3" alt="" width="720" height="720" loading="lazy"><i class="stamp miss">소재 불명</i>'+
+    '<div class="meta"><span>No. 00</span><span class="mi">미결 파일로 이관 →</span></div></div>'+
+    '<p class="ep">종언의</p><p class="nm">아스포델</p><p class="is"><i></i>에투알 · 별의 탑<em>Asphodel</em></p></a>');
   function setTab(f){
     $$('#tabs button').forEach(function(b){var on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
     $$('#album .wc').forEach(function(r){r.hidden=!(f==='all'||r.dataset.isle===f)});
   }
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTab(b.dataset.f)});
-  album.addEventListener('click',function(e){var r=e.target.closest('.wc');if(r)openRec(r.dataset.w)});
+  album.addEventListener('click',function(e){var r=e.target.closest('.wc');if(r&&r.dataset.w)openRec(r.dataset.w)});
   setTab('all');
 
   /* 기록지 */
