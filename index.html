@@ -1103,7 +1103,7 @@ var GLOSSARY=[
 
   /* 업무 목록 */
   var done={};try{done=JSON.parse(store('chantDuties')||'{}')}catch(e){}
-  $('#duties').innerHTML=DUTIES.map(function(d,i){return '<label class="task"><input type="checkbox" data-i="'+i+'"'+(done[i]?' checked':'')+'><div><b>'+esc(d[0])+'<small>'+esc(d[1])+'</small></b><p>'+esc(d[2])+'</p><p class="hand">'+esc(d[3])+'</p></div></label>'}).join('');
+  $('#duties').innerHTML=DUTIES.map(function(d,i){return '<label class="task"><input type="checkbox" data-i="'+i+'"'+(done[i]?' checked':'')+'><div><b>'+esc(d[0])+'<small>'+esc(d[1])+'</small></b><p>'+esc(d[2])+'</p></div></label>'}).join('');
   function cnt(){var n=$$('#duties input:checked').length;$('#todoCnt').textContent=n+' / '+DUTIES.length+(n===DUTIES.length?' · 완료':'')}
   $('#duties').addEventListener('change',function(e){var c=e.target;done[c.dataset.i]=c.checked;store('chantDuties',JSON.stringify(done));cnt()});
   cnt();
