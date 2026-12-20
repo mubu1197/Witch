@@ -718,7 +718,7 @@ body.has-pl footer{padding-bottom:150px}
 <!-- 05 수용 기록부 -->
 <section id="registry">
   <div class="wrap">
-    <div class="shead rv"><span class="no">05</span><span class="kind">Register · 마녀</span><h2>수용 기록부</h2><p>나라 하나를 흔들 만한 사고를 치고 이곳에 온 스무 명. 사진을 눌러 기록지를 꺼내 보세요.</p></div>
+    <div class="shead rv"><span class="no">05</span><span class="kind">Register · 마녀</span><h2>수용 기록부</h2><p>나라 하나를 흔들 만한 사고를 치고 이곳에 온 스물두 명. 사진을 눌러 기록지를 꺼내 보세요.</p></div>
     <div class="names rv">
       <div class="doc">
         <div class="dh"><span>기록부를 읽는 법</span><span>이름</span></div>
@@ -744,7 +744,7 @@ body.has-pl footer{padding-bottom:150px}
     <div class="book rv">
       <div class="tabs" id="tabs" role="group" aria-label="섬별 보기"></div>
       <div class="doc">
-        <div class="dh"><span>SH-005 · 수용 기록부</span><span>현 수용 인원 20 · 소재 불명 1</span></div>
+        <div class="dh"><span>SH-005 · 수용 기록부</span><span>현 수용 인원 22 · 소재 불명 1</span></div>
         <div class="album" id="album"></div>
         <div class="book-foot"><span>제 00 호는 미결 파일로 이관. 원본 기록부에는 그녀의 칸만 비어 있다.</span><span class="hand">기록과 마녀의 말이 다를 때가 있다.</span></div>
       </div>
@@ -899,7 +899,7 @@ var ISLES={
 var ISLE_ORDER=['chandelle','etoile','lierre','salicorne','chouette'];
 
 /* 초상 사진이 있는 마녀: img/witch/키.webp (정사각형). 사진이 없는 마녀는 키를 빼면 됩니다. */
-var PORTRAITS=['anemone','aconite','amaryllis','belladonna','digitalis','edelweiss','marigold','dahlia','chamomile','iris','mandragora','ranunculus','azalea','lisianthus','gloxinia','cineraria','nymphaea','lavender','camellia','hellebore'];
+var PORTRAITS=['anemone','aconite','amaryllis','belladonna','digitalis','edelweiss','marigold','dahlia','chamomile','iris','mandragora','ranunculus','azalea','lisianthus','gloxinia','cineraria','nymphaea','lavender','camellia','hellebore','impatiens','aster'];
 
 /* 마녀 명단
    k: 영문 키 (초상 파일 이름)
@@ -971,6 +971,10 @@ var WITCHES=[
    aside:'닿는 것을 태워 재로 만든다. 그 재 속에는 그녀가 꺼 주기 전까지 불씨가 남는다.',
    deed:'성채 도시의 영주가 그녀를 마녀로 고발했다. 그녀는 숲 가장자리에서 약초를 팔며 조용히 살았을 뿐이었다. 영주의 병사들이 그녀의 오두막에 불을 지른 밤, 그녀는 불길 속에서 걸어 나와 도시로 향했다. 성벽은 그녀가 지나간 길을 따라 차례로 무너졌다. 새벽이 오기 전에 성채 도시는 잿빛 들판이 되었다.',
    caught:'다 타 버린 성문 앞 돌계단에 앉아 해가 뜨기를 기다리고 있었다. 토벌대가 도착한 것은 사흘 뒤였다. 그녀는 그동안 한 번도 자리를 뜨지 않았고, 병사들이 다가오자 오랜 친구를 만난 듯 반갑게 손을 흔들었다. 토벌대장은 보고서에 그녀가 웃고 있었다고 적었다.'},
+  {k:'impatiens',ep:'불가침',nm:'임파티엔스',la:'Impatiens',isle:'salicorne',by:'club',arr:'마녀회 · 압송',good:'기품 · 결단 · 다정',bad:'앙칼짐',hid:'첫눈이 올 때까지',art:'여문 꼬투리',
+   aside:'눈에 담은 것을 안에서부터 터뜨린다. 그녀가 손가락을 한 번 튕기면 바위든 성벽이든 산산이 부서져 무너진다.',
+   deed:'변두리 마을에 머물며 열병에 걸린 아이들을 몰래 고쳐 주었다. 고맙다는 말에는 지나가다 들른 것뿐이라고 쏘아붙였다. 소문을 들은 영주는 마녀를 숨겨 준 죄로 마을에 세금을 매기고 그녀의 약초밭을 불태웠다. 그날 밤 그녀가 손가락을 튕길 때마다 성문과 성벽과 탑이 차례로 터져 무너졌다. 갈라진 곳간에서 쏟아진 곡식은 마을까지 흘러내렸다.',
+   caught:'마을 사람들은 그녀가 다시는 오지 않을 거라고 했다. 기사단은 그래도 마을에 진을 치고 기다렸다. 석 달 뒤 열이 오른 아이 하나 때문에 그녀가 돌아왔다. 그녀는 약을 다 먹이고 나서야 손목을 내주었다. 끌려가는 내내 그 약은 하루 세 번이라고 몇 번이나 소리쳤다.'},
   {k:'nymphaea',ep:'익사한',nm:'님페아',la:'Nymphaea',isle:'chouette',by:'club',arr:'마녀회 · 압송',good:'고요 · 신비 · 순정',bad:'폐쇄적',hid:'청순한 마음',art:'심해의 품',
    aside:'주변의 공기를 깊은 바닷물처럼 무겁게 바꾼다. 그 안에 든 자는 숨을 쉬지 못한다.',
    deed:'항구 도시 하나가 하룻밤 사이에 바다 밑으로 가라앉았다. 그 전날, 도시의 어부들이 바닷가 동굴에 살던 마녀를 그물로 끌어냈다는 소문이 있다. 그녀도 도시와 함께 가라앉았고, 사흘 뒤 홀로 해변에 떠올랐다. 가라앉기 직전, 도시의 종이 밤새 울렸다는 증언이 남아 있다. 물이 맑은 날이면 그 바다 밑으로 종탑 꼭대기가 보인다.',
@@ -986,7 +990,11 @@ var WITCHES=[
   {k:'hellebore',ep:'모독',nm:'헬레보루스',la:'Hellebore',isle:'chouette',by:'club',arr:'마녀회 · 압송',good:'자애 · 공감 · 경건',bad:'불안',hid:'나의 불안을 달래주오',art:'망자의 부름',
    aside:'죽은 자를 무덤에서 불러내 이야기를 나누고, 한동안 산 사람처럼 곁에 머물게 한다.',
    deed:'역병이 지나간 도시에 산 사람은 하나도 남지 않았다. 그녀는 그 도시의 죽은 이들을 모두 불러 깨웠다. 망자들은 한 해 동안 살아 있을 때처럼 지냈다. 빵집에는 아침마다 불이 들어왔고, 저녁이면 종탑의 종이 울렸다. 성문은 늘 열려 있었지만 들어가려는 산 사람은 없었다. 교단은 그 도시를 두고 신에 대한 모독이라 했다.',
-   caught:'한 해가 다 되자 망자들을 한 사람씩 배웅했다. 마지막 사람을 보낸 뒤 그녀는 텅 빈 광장에 앉아 울고 있었고, 병사들은 그곳에서 그녀를 데려갔다. 압송하는 동안 병사들은 그녀 곁에서 낮은 목소리 여럿이 소곤거리는 것을 들었다.'}
+   caught:'한 해가 다 되자 망자들을 한 사람씩 배웅했다. 마지막 사람을 보낸 뒤 그녀는 텅 빈 광장에 앉아 울고 있었고, 병사들은 그곳에서 그녀를 데려갔다. 압송하는 동안 병사들은 그녀 곁에서 낮은 목소리 여럿이 소곤거리는 것을 들었다.'},
+  {k:'aster',ep:'이별',nm:'아스터',la:'Aster',isle:'chouette',by:'club',arr:'마녀회 · 자진 출두',good:'엉뚱 · 몽환 · 예감',bad:'종잡을 수 없음',hid:'믿음직한 사랑',art:'별의 귓속말',
+   aside:'별이 속삭이는 말을 듣는다. 무엇이 언제 들릴지는 그녀도 고를 수 없지만, 들린 말은 틀린 적이 없다.',
+   deed:'언덕 위 오두막에 살며 별에게서 들은 말을 마을에 전했다. 소문을 들은 왕은 그녀에게 광대 옷을 입혀 연회 때마다 예언을 시키고 웃음거리로 삼았다. 그녀는 무표정한 얼굴로 재상에게는 금고가 빌 거라고, 왕비에게는 정원사를 조심하라고 일러 주었다. 왕에게는 다음 봄을 왕좌에서 맞지 못할 거라고 했다. 그 말들은 한 해 안에 모두 맞았다.',
+   caught:'기사단이 성문을 나서기도 전에 그녀가 먼저 성문 앞에 나와 앉아 있었다. 오늘이 잡혀가는 날이라고 별이 그랬다는 것이다. 이송선에 오르기 전 그녀는 기사단장에게 남쪽 섬의 날씨를 물었다. 아무도 대답하지 못하자 괜찮다고, 가서 별에게 물어보면 된다고 했다.'}
 ];
 
 
@@ -1173,7 +1181,7 @@ var GLOSSARY=[
   /* 기록지 */
   var rec=$('#rec'),cur=0,N=WITCHES.length;
   /* 마녀명: 마녀로 거듭날 때 얻은 본래 이름 */
-  var TRUENAME={anemone:['발레시린테','Valessirinthe'],aconite:['도르바스켈린','Dorvaskelline'],amaryllis:['퀼라메스트린','Quillamestrine'],belladonna:['셀바로셴','Selvaroshenne'],digitalis:['루네트리벨','Lunetrivelle'],edelweiss:['아우렐리멘나타','Aurelimennatha'],marigold:['엘로드리사미르','Elodrissamir'],dahlia:['카시베론델','Cassiverondelle'],chamomile:['몰렌하비라','Mollenhavira'],iris:['제르비나베트','Zerbinavette'],mandragora:['히살로리엔','Hyssalaurienne'],ranunculus:['그리멜다스라','Grimmeldathra'],azalea:['키라벤네타','Kiravennetta'],lisianthus:['프로세베란테','Prosseveranthe'],gloxinia:['오스트라바니젤','Ostravanigelle'],cineraria:['탐베를리네트','Tamberlinette'],nymphaea:['온데시마레인','Ondessimaraine'],lavender:['네리타벨린','Nerithaveline'],camellia:['소렐리안테아','Sorelianthea'],hellebore:['테살리베론','Thessaliveronne']};
+  var TRUENAME={anemone:['발레시린테','Valessirinthe'],aconite:['도르바스켈린','Dorvaskelline'],amaryllis:['퀼라메스트린','Quillamestrine'],belladonna:['셀바로셴','Selvaroshenne'],digitalis:['루네트리벨','Lunetrivelle'],edelweiss:['아우렐리멘나타','Aurelimennatha'],marigold:['엘로드리사미르','Elodrissamir'],dahlia:['카시베론델','Cassiverondelle'],chamomile:['몰렌하비라','Mollenhavira'],iris:['제르비나베트','Zerbinavette'],mandragora:['히살로리엔','Hyssalaurienne'],ranunculus:['그리멜다스라','Grimmeldathra'],azalea:['키라벤네타','Kiravennetta'],lisianthus:['프로세베란테','Prosseveranthe'],gloxinia:['오스트라바니젤','Ostravanigelle'],cineraria:['탐베를리네트','Tamberlinette'],nymphaea:['온데시마레인','Ondessimaraine'],lavender:['네리타벨린','Nerithaveline'],camellia:['소렐리안테아','Sorelianthea'],hellebore:['테살리베론','Thessaliveronne'],impatiens:['세레몬티사르','Seremontisarre'],aster:['일루비엔테','Illuvienthe']};
   function openRec(k){
     var w=byK[k];if(!w)return;cur=w.i;var d=ISLES[w.isle],p=pic(w.k);
     var prev=WITCHES[(w.i+N-1)%N],next=WITCHES[(w.i+1)%N];
@@ -1214,8 +1222,8 @@ var GLOSSARY=[
 <script>
 /* ── 테마곡 플레이어 ── 곡 파일은 audio/{키}.mp3, 재킷은 img/jacket/{키}.webp */
 (function(){
-  var DUR={aconite:278,amaryllis:249,anemone:255,asphodel:288,azalea:252,belladonna:238,camellia:284,chamomile:273,cineraria:218,dahlia:244,digitalis:206,edelweiss:269,gloxinia:227,hellebore:283,iris:229,lavender:253,lisianthus:224,mandragora:252,marigold:258,nymphaea:290,ranunculus:253};
-  var GLOW={aconite:'#bf5c56',amaryllis:'#8bd3be',anemone:'#cb9457',asphodel:'#4696b9',azalea:'#b9465d',belladonna:'#6cb946',camellia:'#ea7115',chamomile:'#466cb9',cineraria:'#b95146',dahlia:'#b2b946',digitalis:'#4695b9',edelweiss:'#d99f7e',gloxinia:'#d5862a',hellebore:'#96c86e',iris:'#c2503d',lavender:'#c7a16c',lisianthus:'#9a6aa6',mandragora:'#c58766',marigold:'#628fc3',nymphaea:'#55adbf',ranunculus:'#cb9476'};
+  var DUR={aconite:278,amaryllis:249,anemone:255,asphodel:288,azalea:252,belladonna:238,camellia:284,chamomile:273,cineraria:218,dahlia:244,digitalis:206,edelweiss:269,gloxinia:227,hellebore:283,iris:229,lavender:253,lisianthus:224,mandragora:252,marigold:258,nymphaea:290,ranunculus:253,impatiens:262,aster:257};
+  var GLOW={aconite:'#bf5c56',amaryllis:'#8bd3be',anemone:'#cb9457',asphodel:'#4696b9',azalea:'#b9465d',belladonna:'#6cb946',camellia:'#ea7115',chamomile:'#466cb9',cineraria:'#b95146',dahlia:'#b2b946',digitalis:'#4695b9',edelweiss:'#d99f7e',gloxinia:'#d5862a',hellebore:'#96c86e',iris:'#c2503d',lavender:'#c7a16c',lisianthus:'#9a6aa6',mandragora:'#c58766',marigold:'#628fc3',nymphaea:'#55adbf',ranunculus:'#cb9476',impatiens:'#c24252',aster:'#a08be0'};
   /* 곡 제목과 대사: 키:['제목','대사'] — 대사 안의 \n은 줄바꿈 */
   var SONG={
     anemone:['되돌아온 불길','제게 겨눈 것은 무엇이든 돌려드려요.\n그게 예의니까요.'],
@@ -1237,12 +1245,14 @@ var GLOSSARY=[
     nymphaea:['가라앉은 항구','…바다 밑은 조용해.\n거기선 아무도 끌어내지 않아.'],
     lavender:['빈 보고서','기억하지 못하는 편이 서로에게 이로워요.\n당신에게도.'],
     camellia:['처형 불가','몇 번이든 괜찮아요.\n저는 다시 일어나 인사드릴 테니까요.'],
+    impatiens:['무너진 성문','지나가다 들른 것뿐이야.\n…약은 하루 세 번이고.'],
+    aster:['마지막 문장','응, 들려.\n다음 봄엔 거기 없을 거래.'],
     hellebore:['한 해의 배웅','그분들은 아직 하고 싶은 말이 남아 있었어요.\n그래서 한 해만 곁에 붙잡아 두었을 뿐이에요.'],
     asphodel:['별의 장막','여기까지 오렴.\n바깥이 너희를 미워한다면 내가 품어 주마.']
   };
   var ASPH_DEED='인간 사회에 섞여 살다가, 마녀를 배척하는 인간들에게 질려 이름난 마녀들을 엮어 마녀회를 만들었다. 서신을 보내 마녀들을 이 섬으로 불러 모았고, 대륙과 협약을 맺었다. 사력을 다해 대결계를 친 뒤 모습을 감췄다. 별의 탑은 안에서 봉인되어 있다.';
   /* 뒷면 색: 재킷 테두리 배경의 평균 */
-  var BKBG={aconite:'#1e1616',amaryllis:'#101d1d',anemone:'#221d1a',asphodel:'#1f2a2c',azalea:'#160c0f',belladonna:'#121614',camellia:'#0a0a07',chamomile:'#1d212d',cineraria:'#151011',dahlia:'#151e16',digitalis:'#131d20',edelweiss:'#110c0b',gloxinia:'#100e0a',hellebore:'#15211b',iris:'#1c1618',lavender:'#151211',lisianthus:'#1f1a18',mandragora:'#0f0f0e',marigold:'#0f1220',nymphaea:'#141a21',ranunculus:'#110c0b'};
+  var BKBG={aconite:'#1e1616',amaryllis:'#101d1d',anemone:'#221d1a',asphodel:'#1f2a2c',azalea:'#160c0f',belladonna:'#121614',camellia:'#0a0a07',chamomile:'#1d212d',cineraria:'#151011',dahlia:'#151e16',digitalis:'#131d20',edelweiss:'#110c0b',gloxinia:'#100e0a',hellebore:'#15211b',iris:'#1c1618',lavender:'#151211',lisianthus:'#1f1a18',mandragora:'#0f0f0e',marigold:'#0f1220',nymphaea:'#141a21',ranunculus:'#110c0b',impatiens:'#1b2425',aster:'#181f1b'};
   function ept(e){return e+(/[한진]$/.test(e)?'':'의')}
   var T=WITCHES.map(function(w){return {k:w.k,ep:ept(w.ep),nm:w.nm}}).concat([{k:'asphodel',ep:'종언의',nm:'아스포델'}]);
   T.forEach(function(t,i){var g=SONG[t.k]||[t.ep+' '+t.nm,''];t.who=t.ep+' '+t.nm;t.song=g[0];t.line=g[1];var w=WITCHES[i];t.deed=w&&w.k===t.k?w.deed:ASPH_DEED});
