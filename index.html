@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>샹타네트 제도 — 마녀들의 유배지</title>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<meta name="description" content="남방 바다 한가운데, 마녀들이 유배되는 다섯 개의 섬. 표류한 인간이 관리인이 된다. 챗봇 「샹타네트 제도」 세계관 설정집.">
+<meta name="description" content="남방 바다 한가운데, 마녀들이 유배되는 다섯 개의 섬. 표류한 인간이 관리인이 된다. 챗봇 「샹타네트 제도」의 관리인 기록 보관함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IM+Fell+English:ital@0;1&family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&display=swap" rel="stylesheet">
@@ -338,7 +338,7 @@ dialog.rec[open] .doc{animation:slide .4s ease}
 .rec .who2 h3{font-size:clamp(30px,5vw,42px);margin:0;line-height:1.15}
 .rec .who2 .la{font-family:var(--fell);font-style:italic;font-size:19px;color:var(--d);margin:4px 0 12px}
 .rec .fields{display:grid;margin-top:10px}
-.rec .f{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;align-items:baseline}
+.rec .f{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;align-items:baseline}
 .rec .f span{font-family:var(--type);font-size:12.5px;color:var(--faint)}
 .rec .f.tn b{font-family:var(--serif);font-weight:700;letter-spacing:.04em}
 .rec .f.tn small{display:inline;margin:0 0 0 10px;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--faint);letter-spacing:.02em}
@@ -380,7 +380,7 @@ dialog.rec[open] .doc{animation:slide .4s ease}
 .case .doc .ep{font-weight:800;font-size:clamp(28px,4vw,38px);margin:0;line-height:1.25}
 .case .doc .ep em{font-family:var(--fell);font-weight:400;font-size:.55em;color:var(--ink2);margin-left:10px}
 .case .doc .flower{color:var(--ink2);margin:4px 0 18px}
-.case .f{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.case .f{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
 .case .f span{font-family:var(--type);font-size:12.5px;color:var(--faint);padding-top:3px}
 .case .memo{margin:auto 0 0;padding-top:22px;font-size:17px;color:var(--red);line-height:1.6;text-align:right}
 .case .memo small{display:block;margin-top:2px;font-size:14px;opacity:.75}
@@ -767,7 +767,7 @@ body.has-pl footer{padding-bottom:150px}
         <p class="ep">종언의 아스포델<em>Asphodel</em></p>
         <p class="flower">죽은 자들의 들판에 피는 꽃. 마녀들이 마지막에 닿는 들판의 주인에게 인간들이 붙인 이름.</p>
         <button type="button" class="theme" data-play="asphodel" style="--d:#6d5aa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>
-        <div class="f"><span>마녀명</span><div><b style="font-family:var(--serif);letter-spacing:.04em">오르솔리안테마리스</b><small style="margin-left:8px;font-style:italic;font-size:13px;color:var(--faint)">Orsolianthemaris</small></div></div>
+        <div class="f"><span>마녀명</span><div><b style="font-family:var(--serif);letter-spacing:.04em">오르솔리안테마리스</b> <small style="display:inline-block;margin-left:4px;font-style:italic;font-size:13px;color:var(--faint)">Orsolianthemaris</small></div></div>
         <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 최초의 마녀. 인간들에게 이 섬은 마녀들이 최후를 맞는 곳이고, 그녀는 그 끝에서 마녀들을 기다리는 자다. 그래서 종언이라는 칭호가 붙었다.</div></div>
         <div class="f"><span>마녀들이 아는 것</span><div>마녀회를 만들고 서신을 보내 마녀들을 이 섬으로 불러 모은 장본인. 샹타네트는 그녀가 만든 피난처이고, 인간들과 협약을 맺은 것도 그녀다.</div></div>
         <div class="f"><span>섬에서의 모습</span><div>에투알 섬 별의 탑에서 오랫동안 제도를 사실상 다스렸다. 서열을 세우고 분쟁을 잠재웠다. 마녀들에게 그녀는 여왕이자 어머니이고, 몇몇에게는 원수다.</div></div>
@@ -786,7 +786,7 @@ body.has-pl footer{padding-bottom:150px}
   </div>
 </section>
 
-<footer><b>CHANDELLE · ARCHIVES DU GARDIEN</b>샹타네트 제도 · 챗봇 세계관 설정집 · 초안</footer>
+<footer><b>CHANDELLE · ARCHIVES DU GARDIEN</b>샹타네트 제도 · 샹델 등대 관리인 기록 보관함</footer>
 
 <dialog class="rec" id="rec" aria-labelledby="recName"></dialog>
 
@@ -1024,7 +1024,7 @@ var GLOSSARY=[
   function stampOf(w){var t=w.by==='club'?'마 녀 회':'기 록 없 음';return '<span class="stamp '+(w.by==='club'?'':'blue')+'">'+esc(t)+'</span>'}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
   var byK={};WITCHES.forEach(function(w,i){w.i=i;byK[w.k]=w});
-  function pic(k){return PORTRAITS.indexOf(k)>=0?'img/witch/'+k+'.webp?v=3':null}
+  function pic(k){return PORTRAITS.indexOf(k)>=0?'img/witch/'+k+'.webp?v=4':null}
   function slot(key,label,cap,cls){return '<figure class="slot'+(cls?' '+cls:'')+'" data-img="'+key+'" data-cap="'+esc(cap||'')+'"><div class="ph"><b>IMAGE</b><span>'+esc(label)+'</span><em>img/'+key+'.webp</em></div></figure>'}
 
   /* 입장 화면: 한 번 들어오면 같은 창에서는 다시 묻지 않음 */
