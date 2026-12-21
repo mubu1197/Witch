@@ -185,10 +185,10 @@ html.toon-on,html.toon-on body{overflow:hidden}
 .toon-x{width:42px;height:42px;border:0;border-radius:50%;background:none;color:var(--sea-title);font-size:28px;line-height:1;cursor:pointer}
 .toon-x:hover{background:rgba(255,255,255,.08)}
 .toon-pg{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lamp);transform-origin:0 50%;transform:scaleX(0)}
-.toon-body{position:absolute;inset:52px 0 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.toon-strip{width:min(720px,100%);margin:0 auto;background:#fff;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.toon-body{position:absolute;inset:52px 0 0;overflow-y:auto;cursor:pointer;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.toon-strip{width:min(720px,100%);margin:0 auto;cursor:auto;background:#fff;box-shadow:0 0 60px rgba(0,0,0,.6)}
 .toon-strip img{display:block;width:100%;height:auto}
-.toon-end{width:min(720px,100%);margin:0 auto;padding:46px 20px 120px;text-align:center;color:var(--sea-text)}
+.toon-end{width:min(720px,100%);margin:0 auto;cursor:auto;padding:46px 20px 120px;text-align:center;color:var(--sea-text)}
 .toon-end p{margin:0 0 22px;font-size:16px;line-height:1.8}
 .toon-end button{padding:11px 26px;border:1px solid var(--lamp);border-radius:999px;background:var(--lamp);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
 .intake .say{font-family:var(--hand);font-size:clamp(28px,4vw,38px);line-height:1.3;color:var(--lamp);margin:18px 0}
@@ -1507,6 +1507,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   document.getElementById('toonX').addEventListener('click',close);
   document.getElementById('toonDone').addEventListener('click',close);
   body.addEventListener('scroll',prog,{passive:true});
+  body.addEventListener('click',function(e){if(e.target===body)close()});
   document.addEventListener('keydown',function(e){if(!box.hidden&&e.key==='Escape')close()});
   var sel=document.getElementById('lang');if(sel)sel.addEventListener('change',function(){setTimeout(function(){if(!box.hidden){cur='';build()}else cur=''},0)});
 })();
