@@ -79,6 +79,9 @@ section,header{scroll-margin-top:58px}
 .nav a.l b{font-family:var(--type);font-weight:400;font-size:11px;margin-right:5px;opacity:.6}
 .kchip{flex:none;display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid var(--sea-line);border-radius:3px;font-size:13px;color:var(--sea-mute);text-decoration:none;white-space:nowrap;transition:border-color .2s}
 .kchip:hover{border-color:var(--lamp)}
+.lang{flex:none;height:30px;padding:0 10px;border:1px solid var(--sea-line);border-radius:99px;background:transparent;color:var(--sea-mute);font:inherit;font-size:12px;cursor:pointer;transition:border-color .2s}
+.lang:hover,.lang:focus{border-color:var(--lamp);outline:0}
+.lang option{background:#0a111d;color:#d9cdb0}
 .kchip b{font-family:var(--hand);font-weight:400;font-size:16px;line-height:1;color:var(--lamp)}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--lamp);box-shadow:0 0 8px var(--lamp)}
 
@@ -418,6 +421,7 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
   .nav{padding:0 12px;gap:8px}
   .kchip{padding:0 8px}
   .kchip .t{display:none}
+  .lang{max-width:68px;padding:0 6px;font-size:11px}
   .shead{grid-template-columns:1fr}
   .shead .no{grid-row:auto;font-size:40px}
   .shead p{grid-column:1}
@@ -611,6 +615,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <nav class="nav" id="nav" aria-label="섹션 이동">
   <a class="brand" href="#top"><i></i>샹타네트</a>
   <ul id="links"></ul>
+  <select class="lang" id="lang" aria-label="언어"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="es">Español</option></select>
   <a class="kchip" href="#pact" title="협약서 서명"><span class="t">관리인</span><b id="kname">미서명</b></a>
   <div class="prog" id="prog"></div>
 </nav>
@@ -749,7 +754,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
       <div class="doc">
         <div class="dh"><span>SH-005 · 수용 기록부</span><span>현 수용 인원 22 · 소재 불명 1</span></div>
         <div class="album" id="album"></div>
-        <div class="book-foot"><span>제 00 호는 미결 파일로 이관. 원본 기록부에는 그녀의 칸만 비어 있다.</span><span class="hand">기록과 마녀의 말이 다를 때가 있다.</span></div>
+        <div class="book-foot"><span>제 00 호는 미결 파일로 이관. 원본 기록부에는 그녀의 칸만 비어 있다.</span></div>
       </div>
     </div>
   </div>
@@ -859,7 +864,7 @@ var ARTICLES=[
 /* 연혁: [시기, 제목, 내용] */
 var HISTORY=[
   ['i. 결성','마녀회','인간 사회에 섞여 살던 아스포델은 마녀를 배척하는 인간들에게 질렸다. 인간 세계를 날려 버리면 문명을 누릴 수 없고, 나라를 잠식하는 건 귀찮았다. 그래서 이름난 마녀들을 엮어 점조직 「마녀회」를 만들었다. 인간의 방해 없이 연구하며 편히 살자는 것이 그 취지였다.'],
-  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 마녀회 동료들에게 서신을 보냈다. 서신을 받은 마녀들은 일부러 잡혀 주거나 제 발로 이송선에 올랐다. 그들은 버려진 옛 마을들을 마법으로 고쳐 짓고 섬마다 살림을 차렸다. 인간들이 감옥이라 믿은 그 섬은, 사실 마녀들이 스스로 고른 피난처였다.'],
+  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 마녀회 동료들에게 서신을 보냈다. 서신을 받은 마녀들은 일부러 잡혀 주거나 제 발로 이송선에 올랐다. 그들은 버려진 옛 마을들을 마법으로 고쳐 짓고 섬마다 살림을 차렸다. 인간들이 감옥이라 믿은 그 섬은 사실 마녀들이 스스로 고른 피난처였다.'],
   ['iii. 협약','관리인 파견','대륙에서 샹타네트를 위험하게 보는 눈이 생기자, 아스포델은 인간들의 불안을 덜어 주는 선에서 협약을 맺었다. 대륙은 담력과 지식과 기술을 갖춘 관리인을 꾸준히 보냈다. 그러나 누구도 1년을 버티지 못하고 사직했다.'],
   ['iv. 불안','샹타네트 위험론','관리인이 줄줄이 떠나자 불안은 다시 커졌다. 대륙에서 가장 위험한 마녀들이 한곳에 모여 있는데 지켜보는 사람조차 없다는 것이다. 그들이 손을 잡으면 어떻게 되느냐는 말이 퍼졌고, 샹타네트를 쳐야 한다는 목소리가 커졌다.'],
   ['v. 결계','대결계','아스포델은 사력을 다해 제도 전체에 결계를 쳤다. 무장한 세력은 넘을 수 없지만, 마녀들의 바깥 활동까지 막는 양날의 검이었다. 이송선도 끊겼다.'],
@@ -903,7 +908,7 @@ var ISLES={
 var ISLE_ORDER=['chandelle','etoile','lierre','salicorne','chouette'];
 
 /* 초상 사진이 있는 마녀: img/witch/키.webp (정사각형). 사진이 없는 마녀는 키를 빼면 됩니다. */
-var PORTRAITS=['anemone','aconite','amaryllis','belladonna','digitalis','edelweiss','marigold','dahlia','chamomile','iris','mandragora','ranunculus','azalea','lisianthus','gloxinia','cineraria','nymphaea','lavender','camellia','hellebore','impatiens','aster'];
+var PORTRAITS=['edelweiss','anemone','aconite','amaryllis','belladonna','digitalis','marigold','dahlia','chamomile','iris','mandragora','ranunculus','azalea','lisianthus','gloxinia','cineraria','nymphaea','lavender','camellia','hellebore','impatiens','aster'];
 
 /* 마녀 명단
    k: 영문 키 (초상 파일 이름)
@@ -911,6 +916,10 @@ var PORTRAITS=['anemone','aconite','amaryllis','belladonna','digitalis','edelwei
    by: club(마녀회) · etc(기록 없음, 에델바이스)
    art: 마녀술 (있을 때만) · aside: 덧붙이는 한 줄 (있을 때만) */
 var WITCHES=[
+  {k:'edelweiss',ep:'영원',nm:'에델바이스',la:'Edelweiss',isle:'etoile',by:'etc',arr:'기록 없음',good:'지혜 · 천진 · 관조',age:3684,hid:'소중한 추억',art:'지난날의 정경',
+   aside:'자신이 겪은 한때를 눈앞에 되살려 펼친다. 그날의 바람과 소리와 냄새까지 고스란히 돌아오지만, 그 안의 무엇 하나도 바꿀 수는 없다.',
+   deed:'남은 기록이 없다. 가장 오래된 수용 기록부를 펼치면 첫 장 첫 줄에 이미 그녀의 이름이 적혀 있고, 죄목 칸은 비어 있다. 대륙의 옛 연대기 몇 권에 같은 생김새의 마녀가 등장하지만, 연대기마다 시대가 수백 년씩 어긋난다. 어떤 기록에서는 왕을 세웠고, 어떤 기록에서는 왕조 하나를 끝냈다.',
+   caught:'불명. 이송 기록도 체포 기록도 남아 있지 않다. 초대 관리인의 일지에는 부임 첫날 이미 섬에 젊은 여자 하나가 살고 있었다고 적혀 있다. 섬이 생기기 전부터 그녀가 거기 있었다는 소문은 그 일지에서 시작되었다. 같은 장에는 그 여자가 관리인보다 섬의 길을 더 잘 알았다는 메모도 남아 있다.'},
   {k:'anemone',ep:'배신',nm:'아네모네',la:'Anemone',isle:'etoile',by:'club',arr:'마녀회 · 자진 승선',good:'우아 · 노련 · 사교',age:2217,hid:'제 곁에 있어 줘서 고마웠어요',art:'배반의 바람',
    aside:'자신을 겨눈 주문과 칼날을 바람에 실어, 그 힘을 쓴 자에게 그대로 되돌려 보낸다.',
    deed:'서른 해 동안 한 왕실의 궁정 마법사로 지냈다. 새 왕은 대관식에서 즉위 첫 칙령으로 마녀 사냥을 선포하고, 그 첫 불을 무릎 꿇고 있던 그녀에게 겨눴다. 그녀는 고개를 들지도 않았다. 불길은 바람을 타고 방향을 틀어 옥좌로 돌아갔다. 식이 끝났을 때 옥좌 위에는 녹아내린 금관과 재 한 줌이 남아 있었다.',
@@ -931,10 +940,6 @@ var WITCHES=[
    aside:'말투와 기억까지 똑같은 분신을 여럿 만든다. 분신은 저마다 생각하고 따로 움직인다.',
    deed:'심심풀이로 분신 셋을 만들어, 서로 원수인 세 왕국의 궁정 마법사가 되었다. 세 왕에게 세 번 충성을 맹세했다. 한 해쯤 지나자 세 왕이 약속이나 한 듯 그녀의 미모를 탐내며 정부 자리를 내밀었다. 그녀는 셋 모두에게 웃으며 정중히 거절했다. 그날부터 세 나라의 기밀이 조금씩 서로에게 흘러갔고, 칠 년 동안 전쟁이 두 번 났다.',
    caught:'네 번째 왕국의 궁정에 모습을 드러낸 날, 그곳에는 세 왕국의 사절이 먼저 와 있었다. 원수였던 세 나라가 처음으로 한자리에 선 것이다. 그녀는 그 광경을 한참 바라보다가 저항 없이 손목을 내주었다. 압송되는 내내 사절들에게는 한마디도 하지 않았다.'},
-  {k:'edelweiss',ep:'영원',nm:'에델바이스',la:'Edelweiss',isle:'etoile',by:'etc',arr:'기록 없음',good:'지혜 · 천진 · 관조',age:3684,hid:'소중한 추억',art:'지난날의 정경',
-   aside:'자신이 겪은 한때를 눈앞에 되살려 펼친다. 그날의 바람과 소리와 냄새까지 고스란히 돌아오지만, 그 안의 무엇 하나도 바꿀 수는 없다.',
-   deed:'남은 기록이 없다. 가장 오래된 수용 기록부를 펼치면 첫 장 첫 줄에 이미 그녀의 이름이 적혀 있고, 죄목 칸은 비어 있다. 대륙의 옛 연대기 몇 권에 같은 생김새의 마녀가 등장하지만, 연대기마다 시대가 수백 년씩 어긋난다. 어떤 기록에서는 왕을 세웠고, 어떤 기록에서는 왕조 하나를 끝냈다.',
-   caught:'불명. 이송 기록도 체포 기록도 남아 있지 않다. 초대 관리인의 일지에는 부임 첫날 이미 섬에 젊은 여자 하나가 살고 있었다고 적혀 있다. 섬이 생기기 전부터 그녀가 거기 있었다는 소문은 그 일지에서 시작되었다. 같은 장에는 그 여자가 관리인보다 섬의 길을 더 잘 알았다는 메모도 남아 있다.'},
   {k:'marigold',ep:'질투',nm:'메리골드',la:'Marigold',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'다정 · 헌신 · 성실',age:788,hid:'반드시 오고야 말 행복',art:'빼앗긴 해',
    aside:'한 땅의 하늘에서 해를 거두어 간다. 거둔 해는 그녀가 돌려주기 전까지 뜨지 않는다.',
    deed:'약혼자가 공작가의 딸과 새로 혼약했다는 소식을 들었다. 그녀가 받은 것은 마녀를 아내로 맞을 수는 없다는 짧은 편지 한 장이었다. 그날부터 한 해 동안 그 공작령에는 해가 뜨지 않았다. 해가 돌아온 뒤에도 그곳의 아침은 다른 땅보다 한참 늦게 온다. 공작가는 그해 혼례를 미뤘다.',
@@ -1346,6 +1351,21 @@ var GLOSSARY=[
 // 일반 방문자가 쉽게 저장하는 것을 막는 정도이며, 개발자 도구나 화면 캡처까지 막지는 못합니다.
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('img,canvas,picture'))e.preventDefault()});
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e.target.tagName==='CANVAS')e.preventDefault()});
+
+/* 사이트 언어 토글: 지금은 선택만 저장하고 html lang을 바꿉니다.
+   번역을 넣을 때는 I18N[언어][키]를 채우고, 바꿀 요소에 data-t="키"를 붙이면 됩니다. 없는 키는 한국어 그대로 둡니다. */
+(function(){
+  var I18N={ja:{},en:{},'zh-CN':{},'zh-TW':{},es:{}};
+  var sel=document.getElementById('lang');if(!sel)return;
+  var KO={};[].forEach.call(document.querySelectorAll('[data-t]'),function(e){KO[e.dataset.t]=e.textContent});
+  function setLang(l){
+    var d=I18N[l]||{};
+    [].forEach.call(document.querySelectorAll('[data-t]'),function(e){var k=e.dataset.t;e.textContent=d[k]||KO[k]||e.textContent});
+    document.documentElement.lang=l;try{localStorage.setItem('witch-lang',l)}catch(e){}
+  }
+  sel.addEventListener('change',function(){setLang(sel.value)});
+  try{var l=localStorage.getItem('witch-lang');if(l&&[].some.call(sel.options,function(o){return o.value===l})){sel.value=l;setLang(l)}}catch(e){}
+})();
 </script>
 </body>
 </html>
