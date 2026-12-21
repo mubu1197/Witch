@@ -1036,7 +1036,7 @@ var GLOSSARY=[
   function stampOf(w){var t=w.by==='club'?'마 녀 회':'기 록 없 음';return '<span class="stamp '+(w.by==='club'?'':'blue')+'">'+esc(t)+'</span>'}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
   var byK={};WITCHES.forEach(function(w,i){w.i=i;byK[w.k]=w});
-  function pic(k){return PORTRAITS.indexOf(k)>=0?'img/witch/'+k+'.webp?v=5':null}
+  function pic(k){return PORTRAITS.indexOf(k)>=0?'img/witch/'+k+'.webp?v=6':null}
   function slot(key,label,cap,cls){return '<figure class="slot'+(cls?' '+cls:'')+'" data-img="'+key+'" data-cap="'+esc(cap||'')+'"><div class="ph"><b>IMAGE</b><span>'+esc(label)+'</span><em>img/'+key+'.webp</em></div></figure>'}
 
   /* 입장 화면: 한 번 들어오면 같은 창에서는 다시 묻지 않음 */
