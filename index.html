@@ -705,7 +705,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
     <span class="cap"><b id="mugNo">No. 01</b><span id="mugNm">영원의 에델바이스</span></span>
   </a>
   </div>
-  <h1 class="logo"><img src="img/logo.webp" alt="마녀 섬의 관리인이 되었습니다?" width="1200" height="485"></h1>
+  <h1 class="logo"><img id="logoImg" src="img/logo.webp" alt="마녀 섬의 관리인이 되었습니다?" width="1200" height="485"></h1>
   <p class="sub">Archipel de Chantanette</p>
   <p class="tag">샹타네트 제도, 마녀들이 유배되는 다섯 개의 섬</p>
   <a class="cue" href="#drift">SCROLL<i></i></a>
@@ -1473,8 +1473,12 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var I18N={ja:{},en:{},'zh-TW':{},es:{}};
   var sel=document.getElementById('lang');if(!sel)return;
   var KO={};[].forEach.call(document.querySelectorAll('[data-t]'),function(e){KO[e.dataset.t]=e.textContent});
+  var LOGO={ko:['logo',485,'마녀 섬의 관리인이 되었습니다?'],ja:['logo-ja',488,'魔女の島の管理人になりました？'],en:['logo-en',487,"I Became the Keeper of the Witches' Isle?"],'zh-TW':['logo-zh',487,'成為了魔女島的管理人？'],es:['logo-es',487,'¿Me convertí en el guardián de la isla de las brujas?']};
+  var logo=document.getElementById('logoImg');
+  function setLogo(l){var g=LOGO[l]||LOGO.ko;if(!logo)return;var src='img/'+g[0]+'.webp';if(logo.getAttribute('src')===src)return;
+    var n=new Image();n.onload=function(){logo.src=src;logo.height=g[1];logo.alt=g[2]};n.src=src}
   function setLang(l){
-    var d=I18N[l]||{};
+    var d=I18N[l]||{};setLogo(l);
     [].forEach.call(document.querySelectorAll('[data-t]'),function(e){var k=e.dataset.t;e.textContent=d[k]||KO[k]||e.textContent});
     document.documentElement.lang=l;try{localStorage.setItem('witch-lang',l)}catch(e){}
   }
