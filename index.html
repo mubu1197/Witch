@@ -137,7 +137,7 @@ section{padding:110px 22px}
 .beam{position:absolute;left:15.8%;top:66%;width:320%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,216,150,0) 0deg,rgba(255,216,150,.42) 7deg,rgba(255,216,150,0) 15deg,transparent 360deg);-webkit-mask:radial-gradient(circle,#000 0,#000 8%,transparent 42%);mask:radial-gradient(circle,#000 0,#000 8%,transparent 42%);mix-blend-mode:screen;transform:translate(-50%,-50%);animation:sweep 11s linear infinite;pointer-events:none}
 @keyframes sweep{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 .lamp-pt{position:absolute;left:15.8%;top:66%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff2d6;box-shadow:0 0 12px 4px var(--lamp),0 0 40px 10px rgba(243,180,90,.5)}
-.hero-row{position:relative;width:min(600px,72vw,calc((100svh - 360px)*1.42));min-width:300px;margin:0 0 84px;left:-3%}
+.hero-row{position:relative;width:min(560px,72vw,calc((100svh - 470px)*1.42));min-width:300px;margin:0 0 84px;left:-3%}
 .hchart{position:relative;overflow:visible;margin:0;padding:12px;background:linear-gradient(135deg,#2a2015,#15100a 55%,#241b11);box-shadow:0 0 0 1px #7a5c33,0 0 0 5px #0a111d,0 0 0 6px rgba(122,92,51,.45),0 24px 60px rgba(0,0,0,.6),0 0 140px rgba(243,180,90,.10);transform:rotate(-.6deg)}
 .hchart .glass{position:relative;aspect-ratio:1495/1052;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(243,180,90,.35)}
 .hchart img{display:block;width:100%;height:100%;object-fit:cover}
@@ -145,7 +145,7 @@ section{padding:110px 22px}
 .hchart .beam{left:18.5%;width:225%}
 .hchart .lamp-pt{left:18.5%}
 .hchart .plate{position:absolute;left:28px;bottom:-13px;padding:4px 12px;background:linear-gradient(#b08a4e,#7d5e30);color:#1b140c;font-family:var(--fell);font-style:italic;font-size:13px;letter-spacing:.06em;box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.45)}
-.mug{--w:min(230px,27%);position:absolute;right:-7%;bottom:-11%;width:var(--w);padding:9px 9px 0;background:#efe6d2 var(--grain);color:var(--ink);text-decoration:none;transform:rotate(2.2deg);box-shadow:0 2px 4px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.55),0 0 80px rgba(243,180,90,.08);transition:transform .35s ease}
+.mug{--w:min(230px,30%);position:absolute;right:-7%;bottom:-11%;width:var(--w);padding:9px 9px 0;background:#efe6d2 var(--grain);color:var(--ink);text-decoration:none;transform:rotate(2.2deg);box-shadow:0 2px 4px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.55),0 0 80px rgba(243,180,90,.08);transition:transform .35s ease}
 .mug:hover,.mug:focus-visible{transform:rotate(0) translateY(-4px);outline:0}
 .mug .tape{position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(226,212,178,.78);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:2}
 .mug .ph{position:relative;display:block;overflow:hidden;background:#cfc6b4}
@@ -153,11 +153,13 @@ section{padding:110px 22px}
 .mug.flash .ph::after{animation:mugflash .32s ease-out}
 @keyframes mugflash{0%{opacity:.35}100%{opacity:0}}
 .mug img{display:block;width:100%;height:auto;aspect-ratio:416/608;filter:sepia(.1) contrast(1.02)}
-.mug .cap{display:block;padding:7px 3px 10px;font-size:12.5px;line-height:1.35;white-space:nowrap}
+.mug .cap{display:block;padding:7px 2px 10px;font-size:12px;letter-spacing:-.02em;line-height:1.35;white-space:nowrap}
 .mug .cap b{display:block;font-size:11px;font-family:var(--type);font-weight:400;letter-spacing:.06em;color:var(--red)}
 .mug .cap span{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .hero h1{margin:0;font-weight:800;font-size:clamp(42px,7vw,84px);line-height:1.1;color:var(--sea-title);letter-spacing:.06em}
-.hero .sub{margin:12px 0 0;font-family:var(--fell);font-style:italic;font-size:clamp(15px,1.8vw,20px);letter-spacing:.1em;color:var(--sea-mute)}
+.hero h1.logo{width:min(500px,84vw,calc((100svh - 330px)*1.1));line-height:0;margin-top:-18px}
+.hero h1.logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 22px rgba(120,100,220,.28))}
+.hero .sub{margin:6px 0 0;font-family:var(--fell);font-style:italic;font-size:clamp(15px,1.8vw,20px);letter-spacing:.1em;color:var(--sea-mute)}
 .hero .tag{margin:18px 0 0;font-size:clamp(15px,1.7vw,18px);color:var(--sea-text)}
 .cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--type);font-size:11.5px;letter-spacing:.3em;color:var(--sea-mute);text-decoration:none}
 .cue i{width:1px;height:34px;background:linear-gradient(var(--lamp),transparent);animation:cue 2.4s ease-in-out infinite}
@@ -167,6 +169,28 @@ section{padding:110px 22px}
 #drift{padding-top:70px}
 .intake{max-width:720px;margin:0 auto;text-align:center;font-size:clamp(16.5px,2vw,19px);line-height:2.1;color:var(--sea-title)}
 .intake p{margin:0 0 14px}
+.toon-cta{text-align:center;margin:34px 0 0}
+.toon-open{display:inline-flex;align-items:center;gap:14px;padding:12px 22px 12px 16px;border:1px solid rgba(243,180,90,.45);border-radius:999px;background:rgba(243,180,90,.07);color:var(--sea-title);font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.toon-open:hover{background:rgba(243,180,90,.16);border-color:var(--lamp);transform:translateY(-1px)}
+.toon-open .ic{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:var(--lamp)}
+.toon-open .ic::after{content:"";position:absolute;left:12px;top:9px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.toon-open b{display:block;font-size:15.5px;font-weight:800;letter-spacing:.02em}
+.toon-open small{display:block;margin-top:1px;font-size:12.5px;color:var(--sea-mute)}
+html.toon-on,html.toon-on body{overflow:hidden}
+.toon{position:fixed;inset:0;z-index:120;background:rgba(5,8,15,.96);opacity:0;transition:opacity .25s}
+.toon.in{opacity:1}
+.toon-bar{position:absolute;left:0;right:0;top:0;height:52px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 22px;background:rgba(10,17,29,.92);border-bottom:1px solid var(--sea-line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.toon-t{font-weight:800;font-size:15px;color:var(--sea-title)}
+.toon-t em{font-family:var(--fell);font-weight:400;color:var(--lamp);margin-left:8px}
+.toon-x{width:42px;height:42px;border:0;border-radius:50%;background:none;color:var(--sea-title);font-size:28px;line-height:1;cursor:pointer}
+.toon-x:hover{background:rgba(255,255,255,.08)}
+.toon-pg{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lamp);transform-origin:0 50%;transform:scaleX(0)}
+.toon-body{position:absolute;inset:52px 0 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.toon-strip{width:min(720px,100%);margin:0 auto;background:#fff;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.toon-strip img{display:block;width:100%;height:auto}
+.toon-end{width:min(720px,100%);margin:0 auto;padding:46px 20px 120px;text-align:center;color:var(--sea-text)}
+.toon-end p{margin:0 0 22px;font-size:16px;line-height:1.8}
+.toon-end button{padding:11px 26px;border:1px solid var(--lamp);border-radius:999px;background:var(--lamp);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
 .intake .say{font-family:var(--hand);font-size:clamp(28px,4vw,38px);line-height:1.3;color:var(--lamp);margin:18px 0}
 .tw.typing::after{content:"";display:inline-block;width:.5em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--lamp);animation:caret .8s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
@@ -681,9 +705,9 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
     <span class="cap"><b id="mugNo">No. 01</b><span id="mugNm">영원의 에델바이스</span></span>
   </a>
   </div>
-  <h1>샹타네트 제도</h1>
+  <h1 class="logo"><img src="img/logo.webp" alt="마녀 섬의 관리인이 되었습니다?" width="1200" height="485"></h1>
   <p class="sub">Archipel de Chantanette</p>
-  <p class="tag">마녀들이 유배되는 다섯 개의 섬</p>
+  <p class="tag">샹타네트 제도, 마녀들이 유배되는 다섯 개의 섬</p>
   <a class="cue" href="#drift">SCROLL<i></i></a>
 </header>
 
@@ -697,6 +721,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
       <p class="say tw">“이 정도면 본인 서명이지.”</p>
       <p class="tw">당신이 눈을 뜬 것은 잉크가 다 마른 뒤였다. 오래 비어 있던 관리인 자리에는 이미 당신의 이름이 적혀 있었다.</p>
     </div>
+    <div class="toon-cta rv"><button type="button" class="toon-open" id="toonOpen"><span class="ic" aria-hidden="true"></span><span><b>첫 이야기, 웹툰으로 보기</b><small>등대에서 눈을 뜨기까지</small></span></button></div>
   </div>
 </section>
 
@@ -1455,6 +1480,31 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   }
   sel.addEventListener('change',function(){setLang(sel.value)});
   try{var l=localStorage.getItem('witch-lang');if(l&&[].some.call(sel.options,function(o){return o.value===l})){sel.value=l;setLang(l)}}catch(e){}
+})();
+</script>
+<div class="toon" id="toon" role="dialog" aria-modal="true" aria-label="웹툰: 첫 이야기" hidden>
+  <div class="toon-bar"><span class="toon-t">첫 이야기</span><button type="button" class="toon-x" id="toonX" aria-label="웹툰 닫기">&times;</button><i class="toon-pg" id="toonPg"></i></div>
+  <div class="toon-body" id="toonBody"><div class="toon-strip" id="toonStrip"></div><div class="toon-end"><p>오래 비어 있던 관리인 자리에는, 이미 당신의 이름이 적혀 있었다.</p><button type="button" id="toonDone">닫고 계속 읽기</button></div></div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('toon'),body=document.getElementById('toonBody'),strip=document.getElementById('toonStrip'),pg=document.getElementById('toonPg');
+  var N=15,LAST={ko:1567,en:1553,es:1553,ja:1553,zh:1553},cur='',back=null;
+  function lang(){var l=document.documentElement.lang||'ko';if(/^zh/.test(l))return 'zh';return LAST[l]?l:'ko'}
+  function build(){
+    var l=lang();if(l===cur)return;cur=l;var h='';
+    for(var i=0;i<N;i++){var nn=(i<10?'0':'')+i;h+='<img src="img/toon/'+l+'/'+nn+'.webp" width="960" height="'+(i===N-1?LAST[l]:1600)+'" alt="" decoding="async"'+(i>1?' loading="lazy"':'')+'>'}
+    strip.innerHTML=h;strip.firstChild.alt='웹툰: 첫 이야기';
+  }
+  function open(){build();back=document.activeElement;box.hidden=false;document.documentElement.classList.add('toon-on');body.scrollTop=0;prog();setTimeout(function(){box.classList.add('in');document.getElementById('toonX').focus()},10)}
+  function close(){box.classList.remove('in');document.documentElement.classList.remove('toon-on');setTimeout(function(){box.hidden=true},250);if(back)back.focus()}
+  function prog(){var m=body.scrollHeight-body.clientHeight;pg.style.transform='scaleX('+(m>0?body.scrollTop/m:0)+')'}
+  document.getElementById('toonOpen').addEventListener('click',open);
+  document.getElementById('toonX').addEventListener('click',close);
+  document.getElementById('toonDone').addEventListener('click',close);
+  body.addEventListener('scroll',prog,{passive:true});
+  document.addEventListener('keydown',function(e){if(!box.hidden&&e.key==='Escape')close()});
+  var sel=document.getElementById('lang');if(sel)sel.addEventListener('change',function(){setTimeout(function(){if(!box.hidden){cur='';build()}else cur=''},0)});
 })();
 </script>
 </body>
