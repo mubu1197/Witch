@@ -137,6 +137,25 @@ section{padding:110px 22px}
 .beam{position:absolute;left:15.8%;top:66%;width:320%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,216,150,0) 0deg,rgba(255,216,150,.42) 7deg,rgba(255,216,150,0) 15deg,transparent 360deg);-webkit-mask:radial-gradient(circle,#000 0,#000 8%,transparent 42%);mask:radial-gradient(circle,#000 0,#000 8%,transparent 42%);mix-blend-mode:screen;transform:translate(-50%,-50%);animation:sweep 11s linear infinite;pointer-events:none}
 @keyframes sweep{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 .lamp-pt{position:absolute;left:15.8%;top:66%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff2d6;box-shadow:0 0 12px 4px var(--lamp),0 0 40px 10px rgba(243,180,90,.5)}
+.hero-row{position:relative;width:min(600px,72vw,calc((100svh - 360px)*1.42));min-width:300px;margin:0 0 84px;left:-3%}
+.hchart{position:relative;overflow:visible;margin:0;padding:12px;background:linear-gradient(135deg,#2a2015,#15100a 55%,#241b11);box-shadow:0 0 0 1px #7a5c33,0 0 0 5px #0a111d,0 0 0 6px rgba(122,92,51,.45),0 24px 60px rgba(0,0,0,.6),0 0 140px rgba(243,180,90,.10);transform:rotate(-.6deg)}
+.hchart .glass{position:relative;aspect-ratio:1495/1052;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(243,180,90,.35)}
+.hchart img{display:block;width:100%;height:100%;object-fit:cover}
+.hchart .glass::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.10),transparent 45%),radial-gradient(ellipse,transparent 55%,rgba(5,9,16,.6) 100%);pointer-events:none}
+.hchart .beam{left:18.5%;width:225%}
+.hchart .lamp-pt{left:18.5%}
+.hchart .plate{position:absolute;left:28px;bottom:-13px;padding:4px 12px;background:linear-gradient(#b08a4e,#7d5e30);color:#1b140c;font-family:var(--fell);font-style:italic;font-size:13px;letter-spacing:.06em;box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.45)}
+.mug{--w:min(230px,27%);position:absolute;right:-7%;bottom:-11%;width:var(--w);padding:9px 9px 0;background:#efe6d2 var(--grain);color:var(--ink);text-decoration:none;transform:rotate(2.2deg);box-shadow:0 2px 4px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.55),0 0 80px rgba(243,180,90,.08);transition:transform .35s ease}
+.mug:hover,.mug:focus-visible{transform:rotate(0) translateY(-4px);outline:0}
+.mug .tape{position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(226,212,178,.78);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:2}
+.mug .ph{position:relative;display:block;overflow:hidden;background:#cfc6b4}
+.mug .ph::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.mug.flash .ph::after{animation:mugflash .32s ease-out}
+@keyframes mugflash{0%{opacity:.35}100%{opacity:0}}
+.mug img{display:block;width:100%;height:auto;aspect-ratio:416/608;filter:sepia(.1) contrast(1.02)}
+.mug .cap{display:block;padding:7px 3px 10px;font-size:12.5px;line-height:1.35;white-space:nowrap}
+.mug .cap b{display:block;font-size:11px;font-family:var(--type);font-weight:400;letter-spacing:.06em;color:var(--red)}
+.mug .cap span{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .hero h1{margin:0;font-weight:800;font-size:clamp(42px,7vw,84px);line-height:1.1;color:var(--sea-title);letter-spacing:.06em}
 .hero .sub{margin:12px 0 0;font-family:var(--fell);font-style:italic;font-size:clamp(15px,1.8vw,20px);letter-spacing:.1em;color:var(--sea-mute)}
 .hero .tag{margin:18px 0 0;font-size:clamp(15px,1.7vw,18px);color:var(--sea-text)}
@@ -244,6 +263,28 @@ section{padding:110px 22px}
 #chart{background:radial-gradient(ellipse at 50% 0%,#12203a,transparent 60%),var(--sea)}
 .chart{position:relative;aspect-ratio:1495/1052;border:1px solid var(--sea-line);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .chart>img{width:100%;height:100%;object-fit:cover}
+#atlas{aspect-ratio:1;width:100%;align-self:start}
+.atlas-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,1fr);gap:clamp(24px,4vw,48px);align-items:stretch}
+.legend{display:flex;flex-direction:column;padding:18px 22px;border:1px solid var(--sea-line);background:linear-gradient(180deg,rgba(18,32,58,.55),rgba(10,17,29,.35))}
+.lg-h{display:flex;justify-content:space-between;font-family:var(--type);font-size:12px;letter-spacing:.14em;color:var(--lamp);padding-bottom:12px;border-bottom:3px double var(--sea-line)}
+.lg-list{list-style:none;margin:6px 0 0;padding:0}
+.lg-list button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;width:100%;padding:8px 4px;border:0;border-bottom:1px dotted var(--sea-line);background:none;color:var(--sea-text);font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.lg-list button:hover,.lg-list button.on{background:rgba(255,255,255,.04)}
+.lg-list i{width:12px;height:12px;border-radius:50%;border:2px solid var(--c);background:radial-gradient(circle,var(--c) 0 3px,transparent 3.5px)}
+.lg-list b{font-weight:800;font-size:16px;color:var(--sea-title)}
+.lg-list b em{font-family:var(--fell);font-style:italic;font-weight:400;font-size:14px;color:var(--c);margin-left:7px}
+.lg-list small{grid-column:2/4;font-size:13px;color:var(--sea-mute)}
+.lg-list .n{font-family:var(--type);font-size:11px;color:var(--sea-mute);letter-spacing:.08em}
+.lg-list button.on b{color:var(--c)}
+.lg-note{margin:12px 0 0;font-size:13px;line-height:1.55}
+.lg-note div{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:3px 0}
+.lg-note dt{color:var(--lamp);font-weight:700}
+.lg-note dd{margin:0;color:var(--sea-mute)}
+.lg-route{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--sea-line);font-size:14px;color:var(--sea-mute)}
+.lg-route b{color:var(--lamp);font-weight:400}
+#atlas::after{background-size:10% 10%}
+#atlas .pin{transform:translate(-15px,-50%)}
+#atlas .pin.flip{flex-direction:row-reverse;transform:translate(calc(-100% + 15px),-50%)}
 .chart::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(243,180,90,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(243,180,90,.07) 1px,transparent 1px);background-size:10% 14.2%}
 .pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px;cursor:pointer;color:var(--sea-title)}
 .pin i{position:relative;flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--c);background:rgba(10,17,29,.6)}
@@ -421,6 +462,13 @@ footer b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.1
   .nav{padding:0 12px;gap:8px}
   .kchip{padding:0 8px}
   .kchip .t{display:none}
+  .atlas-row{grid-template-columns:1fr}
+  .hero-row{width:88vw;margin-bottom:64px}
+  .hchart{padding:7px}
+  .hchart .plate{left:14px;bottom:-11px;font-size:10.5px;padding:3px 8px}
+  .mug{--w:30vw;right:-4%;bottom:-24%;padding:6px 6px 0;transform:rotate(4deg)}
+  .mug .cap{font-size:10.5px;padding:6px 2px 7px}
+  .mug .cap span{display:none}
   .lang{max-width:68px;padding:0 6px;font-size:11px}
   .shead{grid-template-columns:1fr}
   .shead .no{grid-row:auto;font-size:40px}
@@ -622,10 +670,17 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 
 <!-- 헤더 -->
 <header class="hero" id="top">
-  <p class="file">CHANDELLE LIGHTHOUSE · KEEPER'S OFFICE</p>
-  <figure class="lens" style="margin-left:0;margin-right:0">
+  <div class="hero-row">
+  <figure class="hchart">
     <div class="glass"><img src="img/map.webp" alt="대결계에 둘러싸인 샹타네트 제도의 밤" width="1495" height="1052"><div class="beam" aria-hidden="true"></div><div class="lamp-pt" aria-hidden="true"></div></div>
+    <figcaption class="plate">Chandelle Lighthouse · Keeper's Office</figcaption>
   </figure>
+  <a class="mug" id="mug" href="#registry" aria-label="수용 기록 열람">
+    <span class="tape" aria-hidden="true"></span>
+    <span class="ph"><img id="mugImg" src="img/mug/01.webp" alt="" width="416" height="608"></span>
+    <span class="cap"><b id="mugNo">No. 01</b><span id="mugNm">영원의 에델바이스</span></span>
+  </a>
+  </div>
   <h1>샹타네트 제도</h1>
   <p class="sub">Archipel de Chantanette</p>
   <p class="tag">마녀들이 유배되는 다섯 개의 섬</p>
@@ -717,9 +772,20 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <section id="chart">
   <div class="wrap">
     <div class="shead rv"><span class="no">04</span><span class="kind">Chart · 해도</span><h2>제도의 다섯 섬</h2><p>섬의 이름이 곧 섬의 성격이다. 표시된 섬을 눌러 안내 카드를 펼쳐 보세요.</p></div>
-    <div class="chart rv" id="atlas"><img src="img/map.webp" alt="샹타네트 제도의 해도" width="1495" height="1052" loading="lazy"></div>
+    <div class="atlas-row rv">
+      <div class="chart" id="atlas"><img src="img/chart.webp" alt="샹타네트 제도의 해도" width="1024" height="1024" loading="lazy"></div>
+      <aside class="legend" aria-label="해도 범례">
+        <div class="lg-h"><span>Legend · 범례</span><span>축척 미상</span></div>
+        <ol class="lg-list" id="lgList"></ol>
+        <dl class="lg-note">
+          <div><dt>결계석</dt><dd>섬마다 하나씩, 모두 다섯 개. 일요일 자정이면 전부 바닥난다.</dd></div>
+          <div><dt>모래톱 길</dt><dd>썰물 때만 샹델과 에투알 사이에 드러난다. 배 없이 건너는 유일한 길.</dd></div>
+          <div><dt>뱃길</dt><dd>슈에트는 샹델에서 가장 멀고, 폭풍이 잦아 자주 끊긴다.</dd></div>
+        </dl>
+        <p class="lg-route">결계석 순회는 <b>배로 제도 전체를 도는 여정</b>이다.</p>
+      </aside>
+    </div>
     <div class="isle" id="isle" aria-live="polite"></div>
-    <p class="route rv">결계석은 다섯 섬에 하나씩 박혀 있다. <b>결계석 순회는 배로 제도 전체를 도는 여정</b>이다.</p>
   </div>
 </section>
 
@@ -884,23 +950,23 @@ var DUTIES=[
 
 /* 다섯 섬. x, y는 해도 위 표시 위치(%), c는 밤바다 위 색, d는 종이 위 색 */
 var ISLES={
-  chandelle:{ko:'샹델',fr:'Chandelle',mean:'촛불',role:'관리인의 섬',tone:'조용함, 쓸쓸함',c:'#f3b45a',d:'#94570f',x:18.5,y:66,
+  chandelle:{ko:'샹델',fr:'Chandelle',mean:'촛불',role:'관리인의 섬',tone:'조용함, 쓸쓸함',c:'#f3b45a',d:'#94570f',x:13,y:84.5,
     lead:'관리인이 사는 섬. 제도에서 등대가 있는 곳은 여기뿐이고, 그 불이 결계의 중심이다.',
     places:['등대, 관리 사무소, 항구, 관리인 관저가 있다. 사무소에는 처리하지 못한 청구서가 쌓여 있다.','마녀는 살지 않는다. 볼일이 있을 때만 건너온다.','관저에는 전임 관리인들의 물건이 남아 있다. 서랍 속 일지, 벽의 낙서, 다 쓰지 못한 사표 같은 것들이다.'],
     terrain:'제도 남서쪽 끝의 작은 섬. 등대가 바깥 바다 쪽을 비추고 있어서, 바다를 떠도는 것은 대개 이 섬에 먼저 닿는다. 에투알과는 얕은 바다로 떨어져 있고, 썰물 때 모래톱 길이 드러난다. 관리인이 배 없이 다른 섬에 갈 수 있는 길은 이것 하나다.'},
-  etoile:{ko:'에투알',fr:'Étoile',mean:'별',role:'고위 마녀의 섬',tone:'우아한 암투',c:'#b9c4ff',d:'#3b478c',x:49,y:36,
+  etoile:{ko:'에투알',fr:'Étoile',mean:'별',role:'고위 마녀의 섬',tone:'우아한 암투',c:'#b9c4ff',d:'#3b478c',x:46,y:44,
     lead:'제도에서 가장 크고 높은 섬. 꼭대기에 아스포델이 별을 읽던 천문탑, 별의 탑이 있다.',
     places:['별의 탑은 안에서 봉인되어 있다. 탑 아래로 마녀들의 저택과 유리 온실, 다과회를 여는 정원이 이어진다.','이름난 마녀들이 많이 산다. 겉으로는 서로 예를 갖추지만 사이가 좋은 편은 아니다.','비어 있는 서열 1위를 두고 신경전이 가장 심한 섬이다.'],
     terrain:'제도 한가운데에 있다. 서쪽 별의 탑 아래에 호수가 있고, 맑은 밤에는 별이 비친다. 남쪽에 크게 파인 만이 있고, 저택들이 그 만을 따라 늘어서 있다.'},
-  lierre:{ko:'리에르',fr:'Lierre',mean:'담쟁이',role:'마녀 마을',tone:'로코, 유쾌함',c:'#7fd6b2',d:'#2b6a4f',x:76,y:30,
+  lierre:{ko:'리에르',fr:'Lierre',mean:'담쟁이',role:'마녀 마을',tone:'로코, 유쾌함',c:'#7fd6b2',d:'#2b6a4f',x:79,y:36,
     lead:'마녀들이 가장 많이 모여 사는 마을 섬. 오래된 돌집들이 담쟁이로 덮여 있다.',
     places:['시장 광장, 메리골드의 빵집, 약초밭, 공방 골목이 있다. 공방 골목에서는 실험 사고가 잦다.','늘 시끄럽고, 이웃끼리 서로의 일에 잘 끼어든다.','관리인에게 오는 청구서는 대부분 이 섬에서 나온다.'],
     terrain:'제도 북동쪽. 해안선이 들쭉날쭉하고 안쪽에 석호가 있다. 주변의 작은 섬들을 다리와 징검돌로 이어 골목처럼 쓴다.'},
-  salicorne:{ko:'살리코른',fr:'Salicorne',mean:'함초',role:'항구 마을',tone:'활기찬 활극',c:'#e0c58e',d:'#7a5b22',x:66,y:66,
+  salicorne:{ko:'살리코른',fr:'Salicorne',mean:'함초',role:'항구 마을',tone:'활기찬 활극',c:'#e0c58e',d:'#7a5b22',x:74,y:75,
     lead:'갯벌과 염전 위에 생긴 항구 마을. 제도의 먹을거리와 물자는 대부분 이 섬에서 나온다.',
     places:['염전 마을, 아침 어시장, 난파선을 고친 선술집 겸 여관, 축제 때 아잘레아가 춤추는 모래톱 무대가 있다.','낮에는 일하고 밤에는 마신다. 제도에서 가장 시끄러운 섬이다.','문양 완화 청구가 가장 많이 들어오는 곳이다. 축제가 있는 날은 특히 많다.'],
     terrain:'제도 남동쪽. 땅 두 덩어리가 좁은 목으로 이어진 낮은 섬이다. 그 목이 갯벌과 염전이라 밀물이 들면 섬이 둘로 나뉜다. 항구는 동쪽, 모래톱 무대는 목 한가운데에 있다.'},
-  chouette:{ko:'슈에트',fr:'Chouette',mean:'부엉이',role:'학문의 섬',tone:'몽환, 미스터리',c:'#b49cf0',d:'#57398a',x:29,y:24,
+  chouette:{ko:'슈에트',fr:'Chouette',mean:'부엉이',role:'학문의 섬',tone:'몽환, 미스터리',c:'#b49cf0',d:'#57398a',x:23,y:21,
     lead:'밤이 길고 거의 늘 안개가 끼는 섬. 마녀회의 연구는 대부분 이 섬에서 이루어진다.',
     places:['옛 성당을 고친 서고와 기록 보관소, 밤에 피는 약초를 기르는 온실과 약방, 등불을 단 골목과 야시장이 있다.','다른 섬보다 조용하다. 마녀들은 주로 서고와 공방에 틀어박혀 지낸다.','섬 안쪽에 아무도 들어가지 못하는 구역이 있고, 슈에트의 결계석은 그 한가운데에 있다. 그 구역이 무엇을 막고 있는지는 알려져 있지 않다.'],
     terrain:'제도 북서쪽 끝. 다른 섬들과 넓은 바다로 떨어져 있다. 샹델과는 정반대 모서리라 관리인에게는 가장 먼 섬이고, 폭풍이 잦아 뱃길이 자주 끊긴다.'}
@@ -1143,14 +1209,18 @@ var GLOSSARY=[
   var atlas=$('#atlas'),isle=$('#isle');
   ISLE_ORDER.forEach(function(k){
     var d=ISLES[k],p=document.createElement('button');
-    p.type='button';p.className='pin';p.dataset.k=k;p.style.cssText='--x:'+d.x+'%;--y:'+d.y+'%;--c:'+d.c;
+    p.type='button';p.className='pin'+(ISLES[k].x>60?' flip':'');p.dataset.k=k;p.style.cssText='--x:'+d.x+'%;--y:'+d.y+'%;--c:'+d.c;
     p.setAttribute('aria-label',d.ko+' 섬 안내 펼치기');
     p.innerHTML='<i></i><span>'+esc(d.ko)+'<em>'+esc(d.fr)+'</em></span>';
     atlas.appendChild(p);
+    var li=document.createElement('li');
+    li.innerHTML='<button type="button" data-k="'+k+'" style="--c:'+d.c+'"><i></i><b>'+esc(d.ko)+'<em>'+esc(d.fr)+'</em></b><span class="n">제'+(ISLE_ORDER.indexOf(k)+1)+'도</span><small>'+esc(d.role)+'</small></button>';
+    $('#lgList').appendChild(li);
   });
+  $('#lgList').addEventListener('click',function(e){var b=e.target.closest('button');if(b){showIsle(b.dataset.k);isle.scrollIntoView({behavior:'smooth',block:'nearest'})}});
   function showIsle(k){
     var d=ISLES[k],n=ISLE_ORDER.indexOf(k)+1;
-    $$('.pin').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+    $$('.pin,.lg-list button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
     var who=WITCHES.filter(function(w){return w.isle===k});
     isle.style.cssText='--c:'+d.c+';--d:'+d.d;
     isle.innerHTML='<div class="doc"><div class="photo"><img src="img/'+k+'.webp" alt="'+esc(d.ko)+' 섬의 풍경" width="1344" height="896"><span>'+esc(d.fr.toUpperCase())+'</span></div>'+
@@ -1186,6 +1256,26 @@ var GLOSSARY=[
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTab(b.dataset.f)});
   album.addEventListener('click',function(e){var r=e.target.closest('.wc');if(r&&r.dataset.w)openRec(r.dataset.w)});
   setTab('all');
+
+  /* 헤더 머그샷: No. 01부터 22까지, 마지막에 00 아스포델 */
+  (function(){
+    var mug=$('#mug');if(!mug)return;
+    var img=$('#mugImg'),no=$('#mugNo'),nm=$('#mugNm');
+    var L=WITCHES.map(function(w,i){return {n:i+1,k:w.k,t:w.ep+(/[한진]$/.test(w.ep)?'':'의')+' '+w.nm}}).concat([{n:0,k:'asphodel',t:'종언의 아스포델'}]);
+    var i=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function src(x){return 'img/mug/'+(x.n<10?'0':'')+x.n+'.webp'}
+    function show(j){
+      var x=L[j],pre=new Image();pre.onload=function(){
+        img.src=pre.src;no.textContent='No. '+(x.n<10?'0':'')+x.n;nm.textContent=x.t;
+        mug.setAttribute('aria-label',x.t+' 수용 기록 열람');mug.href=x.k==='asphodel'?'#case':'#registry';
+        if(j===0){mug.classList.remove('flash');void mug.offsetWidth;mug.classList.add('flash')}
+        new Image().src=src(L[(j+1)%L.length]);
+      };pre.src=src(x);i=j;
+    }
+    mug.addEventListener('click',function(e){var x=L[i];if(x.k!=='asphodel'){e.preventDefault();openRec(x.k)}});
+    var paused=false;mug.addEventListener('mouseenter',function(){paused=true});mug.addEventListener('mouseleave',function(){paused=false});
+    if(!still)setInterval(function(){if(!paused&&!document.hidden)show((i+1)%L.length)},1000);
+  })();
 
   /* 기록지 */
   var rec=$('#rec'),cur=0,N=WITCHES.length;
