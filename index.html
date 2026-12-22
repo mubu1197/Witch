@@ -1355,8 +1355,8 @@ var GLOSSARY=[
 <script>
 /* ── 테마곡 플레이어 ── 곡 파일은 audio/{키}.mp3, 재킷은 img/jacket/{키}.webp */
 (function(){
-  var DUR={aconite:278,amaryllis:249,anemone:255,asphodel:288,azalea:252,belladonna:238,camellia:284,chamomile:273,cineraria:218,dahlia:244,digitalis:206,edelweiss:269,gloxinia:227,hellebore:283,iris:229,lavender:253,lisianthus:224,mandragora:252,marigold:258,nymphaea:290,ranunculus:253,impatiens:262,aster:257};
-  var GLOW={aconite:'#bf5c56',amaryllis:'#8bd3be',anemone:'#cb9457',asphodel:'#4696b9',azalea:'#b9465d',belladonna:'#6cb946',camellia:'#ea7115',chamomile:'#466cb9',cineraria:'#b95146',dahlia:'#b2b946',digitalis:'#4695b9',edelweiss:'#d99f7e',gloxinia:'#d5862a',hellebore:'#96c86e',iris:'#c2503d',lavender:'#c7a16c',lisianthus:'#9a6aa6',mandragora:'#c58766',marigold:'#628fc3',nymphaea:'#55adbf',ranunculus:'#cb9476',impatiens:'#c24252',aster:'#a08be0'};
+  var DUR={aconite:248,amaryllis:204,anemone:265,asphodel:288,azalea:252,belladonna:238,camellia:284,chamomile:219,cineraria:202,dahlia:244,digitalis:205,edelweiss:269,gloxinia:227,hellebore:283,iris:229,lavender:222,lisianthus:200,mandragora:252,marigold:237,nymphaea:290,ranunculus:253,impatiens:262,aster:257,hortensia:186,lobelia:194};
+  var GLOW={aconite:'#bf5c56',amaryllis:'#8bd3be',anemone:'#cb9457',asphodel:'#4696b9',azalea:'#b9465d',belladonna:'#6cb946',camellia:'#ea7115',chamomile:'#466cb9',cineraria:'#b95146',dahlia:'#b2b946',digitalis:'#4695b9',edelweiss:'#d99f7e',gloxinia:'#d5862a',hellebore:'#96c86e',iris:'#c2503d',lavender:'#c7a16c',lisianthus:'#9a6aa6',mandragora:'#c58766',marigold:'#628fc3',nymphaea:'#55adbf',ranunculus:'#cb9476',impatiens:'#c24252',aster:'#a08be0',lobelia:'#cc925b',hortensia:'#cc855b'};
   /* 곡 제목과 대사: 키:['제목','대사'] — 대사 안의 \n은 줄바꿈 */
   var SONG={
     anemone:['되돌아온 불길','제게 겨눈 것은 무엇이든 돌려드려요.\n그게 예의니까요.'],
@@ -1379,13 +1379,15 @@ var GLOSSARY=[
     lavender:['빈 보고서','기억하지 못하는 편이 서로에게 이로워요.\n당신에게도.'],
     camellia:['처형 불가','몇 번이든 괜찮아요.\n저는 다시 일어나 인사드릴 테니까요.'],
     impatiens:['무너진 성문','애들이 앓을 땐 어디 있었는데?\n성 하나로 끝내 준 걸 고마워하라고!'],
+    lobelia:['풀려버린 옷자락','후후, 혼례 날에 알몸이라니 얼마나 부끄러우셨을까요?\n그러게 옷값은 제때 치르셨어야죠.'],
+    hortensia:['다 대영주 탓','그 대영주 놈이 건들지만 않았어도 나도 이렇게까진 안 했어.\n그러게 왜 자꾸 귀찮게 해.'],
     aster:['마지막 문장','난 별이 한 말을 전했을 뿐이야.\n그리고 그대로 됐어. 하나도 빠짐없이.'],
     hellebore:['한 해의 배웅','그분들은 아직 하고 싶은 말이 남아 있었어요.\n그래서 한 해만 곁에 붙잡아 두었을 뿐이에요.'],
     asphodel:['별의 장막','여기까지 오렴.\n바깥이 너희를 미워한다면 내가 품어 주마.']
   };
   var ASPH_DEED='인간 사회에 섞여 살다가, 마녀를 배척하는 인간들에게 질려 이름난 마녀들을 엮어 마녀회를 만들었다. 서신을 보내 마녀들을 이 섬으로 불러 모았고, 대륙과 협약을 맺었다. 사력을 다해 대결계를 친 뒤 모습을 감췄다. 별의 탑은 안에서 봉인되어 있다.';
   /* 뒷면 색: 재킷 테두리 배경의 평균 */
-  var BKBG={aconite:'#1e1616',amaryllis:'#101d1d',anemone:'#221d1a',asphodel:'#1f2a2c',azalea:'#160c0f',belladonna:'#121614',camellia:'#0a0a07',chamomile:'#1d212d',cineraria:'#151011',dahlia:'#151e16',digitalis:'#131d20',edelweiss:'#110c0b',gloxinia:'#100e0a',hellebore:'#15211b',iris:'#1c1618',lavender:'#151211',lisianthus:'#1f1a18',mandragora:'#0f0f0e',marigold:'#0f1220',nymphaea:'#141a21',ranunculus:'#110c0b',impatiens:'#1b2425',aster:'#181f1b'};
+  var BKBG={aconite:'#1e1616',amaryllis:'#101d1d',anemone:'#221d1a',asphodel:'#1f2a2c',azalea:'#160c0f',belladonna:'#121614',camellia:'#0a0a07',chamomile:'#1d212d',cineraria:'#151011',dahlia:'#151e16',digitalis:'#131d20',edelweiss:'#110c0b',gloxinia:'#100e0a',hellebore:'#15211b',iris:'#1c1618',lavender:'#151211',lisianthus:'#1f1a18',mandragora:'#0f0f0e',marigold:'#0f1220',nymphaea:'#141a21',ranunculus:'#110c0b',impatiens:'#1b2425',aster:'#181f1b',lobelia:'#191e18',hortensia:'#16110b'};
   function ept(e){return e+(/[한진]$/.test(e)?'':'의')}
   window.SONG_DUR=DUR;
   /* 곡이 있는 마녀만 목록에 넣는다 (DUR에 키가 있어야 함) */
