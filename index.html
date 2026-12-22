@@ -1308,7 +1308,7 @@ var GLOSSARY=[
     }
     mug.addEventListener('click',function(e){var x=L[i];if(x.k!=='asphodel'){e.preventDefault();openRec(x.k)}});
     var paused=false;mug.addEventListener('mouseenter',function(){paused=true});mug.addEventListener('mouseleave',function(){paused=false});
-    if(!still)setInterval(function(){if(!paused&&!document.hidden)show((i+1)%L.length)},1000);
+    if(!still)setInterval(function(){if(!paused&&!document.hidden)show((i+1)%L.length)},2000);
   })();
 
   /* 기록지 */
