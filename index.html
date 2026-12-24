@@ -1400,7 +1400,7 @@ body.pr-lock{overflow:hidden}
   <h1 class="logo"><img id="logoImg" src="img/logo.webp" alt="마녀 섬의 관리인이 되었습니다?" width="1200" height="485"></h1>
   <p class="sub">Archipel de Chantanette</p>
   <p class="tag">샹타네트 제도, 마녀들이 유배되는 다섯 개의 섬</p>
-  <div class="cta"><a class="btn pri" href="#registry">수용 기록부 열람</a><a class="btn" href="#drift">표류 기록 읽기</a></div>
+  <div class="cta"><a class="btn pri" href="#registry">수용 기록부 열람</a></div>
   <a class="cue" href="#drift">SCROLL<i></i></a>
 </header>
 
@@ -2773,11 +2773,12 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
 
   /* 첫 화면에 '샹타네트 연혁' 버튼 */
   var cta=document.querySelector('#top .cta');
-  if(cta){var bt=document.createElement('a');bt.className='btn';bt.href='#';bt.textContent='샹타네트 연혁';bt.addEventListener('click',function(e){e.preventDefault();open()});cta.appendChild(bt)}
-  /* 입장 편지가 열리면, 처음 온 사람에게만 이어서 */
-  var seen=false;try{seen=localStorage.getItem('chantPro')==='1'}catch(e){}
+  if(cta){var bt=document.createElement('a');bt.className='btn';bt.href='#';bt.textContent='인트로 다시 보기';bt.addEventListener('click',function(e){e.preventDefault();open()});cta.appendChild(bt)}
+  /* 입장 편지(봉인)를 뜯을 때마다 이어서 연다. 봉인은 창을 새로 열 때만 나오므로 새로고침에는 뜨지 않는다.
+     공유 링크(#registry 같은 주소)로 들어온 사람은 인트로 없이 바로 그 칸으로 보낸다. */
+  var deep=/^#(?!top$)./.test(location.hash);
   var gate=document.getElementById('gate');
-  if(gate&&!gate.hidden&&!seen){var mo=new MutationObserver(function(){if(gate.classList.contains('out')){mo.disconnect();open();setTimeout(startAuto,700)}});mo.observe(gate,{attributes:true,attributeFilter:['class']})}
+  if(gate&&!gate.hidden&&!deep){var mo=new MutationObserver(function(){if(gate.classList.contains('out')){mo.disconnect();open();setTimeout(startAuto,700)}});mo.observe(gate,{attributes:true,attributeFilter:['class']})}
   /* 소리: 사이트 플레이어(#pl)의 음량·음소거와 같이 움직인다 */
   var pau=document.getElementById('plAu'),pvol=document.getElementById('plVol'),pv=el.querySelector('.pv');
   function sndUI(){if(!pau)return;var off=pau.muted||pau.volume===0;el.classList.toggle('muted',off);pv.value=Math.round((pau.muted?0:pau.volume)*100);pv.style.setProperty('--p',pv.value+'%');el.querySelector('.mu').setAttribute('aria-label',off?'소리 켜기':'음소거')}
