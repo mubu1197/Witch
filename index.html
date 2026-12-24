@@ -1044,6 +1044,13 @@ body.has-pl footer{padding-bottom:170px}
 
 /* 첫 화면 머그샷 카드는 쓰지 않음 */
 #top .mug{display:none!important}
+/* 봉인 위치: 덮개 끝과 인장을 위로 올려 아래 주소 글자와 간격을 둔다 */
+.letter .flap{height:47%}
+.letter .wax{top:47%}
+@media(max-width:640px){
+  .letter .flap{height:44%}
+  .letter .wax{top:44%}
+}
 
 </style>
 <style id="sky">
@@ -1329,6 +1336,24 @@ body.pr-lock{overflow:hidden}
   .pr .fly .fc{width:34px;height:34px;margin:-17px 0 0 -17px}
   .pr .seal{top:36%}
   .pr .hint{bottom:11%}
+}
+
+/* 소리 조절 (AUTO 왼쪽) */
+.pr .ctl{align-items:center}
+.pr .ctl .snd{display:flex;align-items:center;gap:8px;padding:0 14px 0 4px;height:41px;border-radius:99px;border:1px solid rgba(241,234,217,.25);background:rgba(7,10,18,.55);backdrop-filter:blur(6px)}
+.pr .ctl .snd .mu{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;backdrop-filter:none;color:#f1ead9}
+.pr .ctl .snd .mu svg{width:19px;height:19px;fill:currentColor}
+.pr .ctl .snd .mu:hover{color:var(--gold,#e9c07a)}
+.pr .voff,.pr.muted .von{display:none}.pr.muted .voff{display:inline}
+.pr .ctl .pv{-webkit-appearance:none;appearance:none;width:84px;height:14px;margin:0;background:transparent;cursor:pointer}
+.pr .ctl .pv::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold,#e9c07a) var(--p,70%),rgba(241,234,217,.2) var(--p,70%))}
+.pr .ctl .pv::-moz-range-track{height:2px;background:rgba(241,234,217,.2)}
+.pr .ctl .pv::-moz-range-progress{height:2px;background:var(--gold,#e9c07a)}
+.pr .ctl .pv::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4.5px;border-radius:50%;background:#fff3d8;box-shadow:0 0 8px var(--gold,#e9c07a)}
+.pr .ctl .pv::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#fff3d8}
+@media(max-width:640px){
+  .pr .ctl .snd{height:38px;padding:0 2px}
+  .pr .ctl .pv{display:none}
 }
 </style>
 </head>
@@ -2579,7 +2604,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   el.innerHTML='<div class="stage">'+html+'</div><div class="scroller" tabindex="-1"><div class="track"></div></div>'+
     '<p class="hd"><b>PROLOGUE</b> · 샹타네트 연혁</p>'+
     '<nav class="dots" aria-label="챕터">'+CH.map(function(c,i){return '<button type="button" data-ch="'+i+'" aria-label="'+c[0]+'"><span>'+c[0]+'</span></button>'}).join('')+'</nav>'+
-    '<div class="ctl"><button type="button" class="auto" data-pr="auto">▶ AUTO</button><button type="button" data-pr="close">SKIP</button></div>'+
+    '<div class="ctl"><div class="snd"><button type="button" class="mu" data-pr="mute" aria-label="음소거"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="von" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/><path class="voff" d="M3 9v6h4l5 5V4L7 9H3Zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7Z"/></svg></button><input type="range" class="pv" min="0" max="100" aria-label="음량"></div><button type="button" class="auto" data-pr="auto">▶ AUTO</button><button type="button" data-pr="close">SKIP</button></div>'+
     '<p class="hint" id="pHint">SCROLL</p><div class="bar"><i id="pBar"></i></div>';
   document.body.appendChild(el);
   var $=function(id){return document.getElementById(id)};
@@ -2738,6 +2763,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     var b=e.target.closest('[data-pr]');if(!b)return;var a=b.dataset.pr;
     if(a==='auto'){if(auto)stopAuto();else startAuto()}
     else if(a==='close')close();
+    else if(a==='mute'){var m=document.querySelector('#pl [data-act="mute"]');if(m)m.click()}
     else if(a==='toon'){close();var t=document.getElementById('toonOpen');if(t)setTimeout(function(){t.click()},400)}
   });
   ['wheel','touchstart'].forEach(function(k){sc.addEventListener(k,function(){if(auto)stopAuto()},{passive:true})});
@@ -2751,7 +2777,15 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   /* 입장 편지가 열리면, 처음 온 사람에게만 이어서 */
   var seen=false;try{seen=localStorage.getItem('chantPro')==='1'}catch(e){}
   var gate=document.getElementById('gate');
-  if(gate&&!gate.hidden&&!seen){var mo=new MutationObserver(function(){if(gate.classList.contains('out')){mo.disconnect();open()}});mo.observe(gate,{attributes:true,attributeFilter:['class']})}
+  if(gate&&!gate.hidden&&!seen){var mo=new MutationObserver(function(){if(gate.classList.contains('out')){mo.disconnect();open();setTimeout(startAuto,700)}});mo.observe(gate,{attributes:true,attributeFilter:['class']})}
+  /* 소리: 사이트 플레이어(#pl)의 음량·음소거와 같이 움직인다 */
+  var pau=document.getElementById('plAu'),pvol=document.getElementById('plVol'),pv=el.querySelector('.pv');
+  function sndUI(){if(!pau)return;var off=pau.muted||pau.volume===0;el.classList.toggle('muted',off);pv.value=Math.round((pau.muted?0:pau.volume)*100);pv.style.setProperty('--p',pv.value+'%');el.querySelector('.mu').setAttribute('aria-label',off?'소리 켜기':'음소거')}
+  if(pau){pau.addEventListener('volumechange',sndUI);sndUI()}
+  pv.addEventListener('input',function(){if(pvol){pvol.value=this.value;pvol.dispatchEvent(new Event('input'))}sndUI()});
+  /* 봉인을 뜯는 순간 아스포델의 테마곡 '별의 장막'을 튼다 */
+  var seal=document.getElementById('enter');
+  if(seal&&pau)seal.addEventListener('click',function(){if(!pau.paused)return;var b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.play='asphodel';b.innerHTML='<span></span>';document.body.appendChild(b);b.click();b.remove()});
   /* 그림은 미리 불러 둔다 */
   ['img/pro-asphodel.webp','img/pro-ship.webp','img/pro-barrier.webp','img/pro-tower.webp','img/pro-office.webp','img/pro-lighthouse.webp','img/deed/lavender.webp','img/deed/aconite.webp','img/deed/nymphaea.webp'].forEach(function(s){var i=new Image();i.src=s});
 })();
