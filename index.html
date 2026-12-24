@@ -392,6 +392,8 @@ html.toon-on,html.toon-on body{overflow:hidden}
 .wc.ax .miss{position:absolute;right:20px;bottom:50px;font-style:normal;font-size:15px;background:rgba(235,226,205,.92);transform:rotate(4deg)}
 .wc.ax .ep{font-size:14px}
 .wc.ax .nm{font-size:24px}
+.album .endnote{align-self:start;display:flex;align-items:center;justify-content:center;gap:14px;border:1px dashed rgba(122,91,34,.32);color:rgba(122,91,34,.62);font-family:var(--type);font-size:12.5px;letter-spacing:.42em;text-indent:.42em;white-space:nowrap}
+.album .endnote::before,.album .endnote::after{content:'';width:min(48px,12%);height:1px;background:currentColor;opacity:.6}
 
 .book-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:16px;border-top:3px double var(--rule);font-size:14px;color:var(--ink2)}
 .book-foot a{color:var(--red)}
@@ -804,7 +806,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
         <div class="lg-h"><span>Legend · 범례</span><span>축척 미상</span></div>
         <ol class="lg-list" id="lgList"></ol>
         <dl class="lg-note">
-          <div><dt>결계석</dt><dd>섬마다 하나씩, 모두 다섯 개. 일요일 자정이면 전부 바닥난다.</dd></div>
+          <div><dt>결계석</dt><dd>섬마다 하나씩, 모두 다섯 개. 하나로 이어져 대결계를 떠받친다. 일요일 자정이면 전부 바닥난다.</dd></div>
           <div><dt>모래톱 길</dt><dd>썰물 때만 샹델과 에투알 사이에 드러난다. 배 없이 건너는 유일한 길.</dd></div>
           <div><dt>뱃길</dt><dd>슈에트는 샹델에서 가장 멀고, 폭풍이 잦아 자주 끊긴다.</dd></div>
         </dl>
@@ -818,7 +820,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <!-- 05 수용 기록부 -->
 <section id="registry">
   <div class="wrap">
-    <div class="shead rv"><span class="no">05</span><span class="kind">Register · 마녀</span><h2>수용 기록부</h2><p>나라 하나를 흔들 만한 사고를 치고 이곳에 온 스물네 명. 사진을 눌러 기록지를 꺼내 보세요.</p></div>
+    <div class="shead rv"><span class="no">05</span><span class="kind">Register · 마녀</span><h2>수용 기록부</h2><p>나라 하나를 흔들 만한 사고를 치고 이곳에 온 스물다섯 명. 사진을 눌러 기록지를 꺼내 보세요.</p></div>
     <div class="names rv">
       <div class="doc">
         <div class="dh"><span>기록부를 읽는 법</span><span>이름</span></div>
@@ -844,7 +846,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
     <div class="book rv">
       <div class="tabs" id="tabs" role="group" aria-label="섬별 보기"></div>
       <div class="doc">
-        <div class="dh"><span>SH-005 · 수용 기록부</span><span>현 수용 인원 24 · 소재 불명 1</span></div>
+        <div class="dh"><span>SH-005 · 수용 기록부</span><span>현 수용 인원 25 · 소재 불명 1</span></div>
         <div class="album" id="album"></div>
         <div class="book-foot"><span>제 00 호는 미결 파일로 이관. 원본 기록부에는 그녀의 칸만 비어 있다.</span></div>
       </div>
@@ -956,11 +958,11 @@ var ARTICLES=[
 /* 연혁: [시기, 제목, 내용] */
 var HISTORY=[
   ['i. 결성','마녀회','인간 사회에 섞여 살던 아스포델은 마녀를 배척하는 인간들에게 질렸다. 인간 세계를 날려 버리면 문명을 누릴 수 없고, 나라를 잠식하는 건 귀찮았다. 그래서 이름난 마녀들을 엮어 점조직 「마녀회」를 만들었다. 인간의 방해 없이 연구하며 편히 살자는 것이 그 취지였다.'],
-  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 마녀회 동료들에게 서신을 보냈다. 서신을 받은 마녀들은 일부러 잡혀 주거나 제 발로 이송선에 올랐다. 그들은 버려진 옛 마을들을 마법으로 고쳐 짓고 섬마다 살림을 차렸다. 인간들이 감옥이라 믿은 그 섬은 사실 마녀들이 스스로 고른 피난처였다.'],
-  ['iii. 협약','관리인 파견','대륙에서 샹타네트를 위험하게 보는 눈이 생기자, 아스포델은 인간들의 불안을 덜어 주는 선에서 협약을 맺었다. 대륙은 담력과 지식과 기술을 갖춘 관리인을 꾸준히 보냈다. 그러나 누구도 1년을 버티지 못하고 사직했다.'],
+  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 마녀회 동료들에게 서신을 보냈다. 서신을 받은 마녀들은 일부러 잡혀 주거나 제 발로 이송선에 올랐다. 그들은 버려진 옛 마을들을 마법으로 고쳐 짓고 섬마다 살림을 차렸다. 아스포델은 섬마다 결계석을 하나씩 세워 인간의 배와 바다의 짐승이 함부로 들지 못하게 했다. 인간들이 감옥이라 믿은 그 섬은 사실 마녀들이 스스로 고른 피난처였다.'],
+  ['iii. 협약','관리인 파견','대륙에서 샹타네트를 위험하게 보는 눈이 생기자, 아스포델은 인간들의 불안을 덜어 주는 선에서 협약을 맺었다. 그 중심에는 결계석이 있었다. 결계석에 힘을 채우는 일을 인간 관리인에게 맡기면 마녀들이 결계를 멋대로 키울 수 없다는 것이 대륙의 계산이었다. 대륙은 담력과 지식과 기술을 갖춘 관리인을 꾸준히 보냈다. 그러나 누구도 1년을 버티지 못하고 사직했다.'],
   ['iv. 불안','샹타네트 위험론','관리인이 줄줄이 떠나자 불안은 다시 커졌다. 대륙에서 가장 위험한 마녀들이 한곳에 모여 있는데 지켜보는 사람조차 없다는 것이다. 그들이 손을 잡으면 어떻게 되느냐는 말이 퍼졌고, 샹타네트를 쳐야 한다는 목소리가 커졌다.'],
-  ['v. 결계','대결계','아스포델은 사력을 다해 제도 전체에 결계를 쳤다. 무장한 세력은 넘을 수 없지만, 마녀들의 바깥 활동까지 막는 양날의 검이었다. 이송선도 끊겼다.'],
-  ['vi. 지금','아스포델의 실종','대결계 이후 아스포델은 모습을 감췄다. 그녀의 탑은 안에서 봉인되었고, 그날부터 결계가 조금씩 흔들리기 시작했다.']
+  ['v. 결계','대결계','아스포델은 사력을 다해 다섯 섬의 결계석을 하나로 잇고 제도 전체를 덮는 결계를 쳤다. 무장한 세력은 넘을 수 없지만, 마녀들의 바깥 활동까지 막는 양날의 검이었다. 이송선도 끊겼다.'],
+  ['vi. 지금','아스포델의 실종','대결계 이후 아스포델은 모습을 감췄다. 그녀의 탑은 안에서 봉인되었고, 결계석에 힘을 채울 관리인도 오지 않았다. 그날부터 결계가 조금씩 흔들리기 시작했다.']
 ];
 
 /* 관리인 업무: [이름, 근거, 내용, 마녀와 엮이는 지점(손글씨 메모)] */
@@ -1000,7 +1002,7 @@ var ISLES={
 var ISLE_ORDER=['chandelle','etoile','lierre','salicorne','chouette'];
 
 /* 초상 사진이 있는 마녀: img/witch/키.webp (정사각형). 사진이 없는 마녀는 키를 빼면 됩니다. */
-var PORTRAITS=['edelweiss','anemone','aconite','amaryllis','belladonna','digitalis','marigold','dahlia','chamomile','iris','mandragora','ranunculus','azalea','lisianthus','gloxinia','cineraria','nymphaea','lavender','camellia','hellebore','impatiens','aster','lobelia','hortensia'];
+var PORTRAITS=['edelweiss','anemone','aconite','amaryllis','belladonna','digitalis','marigold','dahlia','chamomile','iris','mandragora','ranunculus','azalea','lisianthus','gloxinia','cineraria','nymphaea','lavender','camellia','hellebore','impatiens','aster','lobelia','hortensia','rosemary'];
 
 /* 마녀 명단
    k: 영문 키 (초상 파일 이름)
@@ -1080,6 +1082,10 @@ var WITCHES=[
    aside:'자리에서 일어나지 않고 원하는 것을 손안으로 불러들인다. 찻잔이든 이불이든, 섬 반대편에 있는 사람이든.',
    deed:'한 도시의 대영주는 그녀가 마녀임을 알면서도 입을 다물었다. 대신 댐을 맡아 달라고 했다. 귀찮았지만 손짓 몇 번이면 될 일이라 매년 해 주었다. 요구는 해마다 늘었고, 마침내 이웃 도시의 물길까지 끌어오라고 했다. 그녀는 거꾸로 대영주의 도시로 흐르던 물길을 이웃 도시로 돌려 버렸다. 대영주의 도시엔 가뭄이, 물이 불어난 이웃 도시엔 홍수가 들었다.',
    caught:'두 도시는 함께 병사를 보냈다. 병사들이 댐에 닿았을 때 그녀는 둑 위에서 자고 있었다. 깨우자 귀찮다는 듯 손목을 내밀었다. 끌려가기 전, 그녀는 물에 잠긴 도시의 물길만 슬쩍 되돌려 놓았다. 대영주의 도시는 그대로 두었다.'},
+  {k:'rosemary',ep:'폭로',nm:'로즈메리',la:'Rosemary',isle:'salicorne',by:'club',arr:'마녀회 · 압송',good:'성숙 · 털털 · 노련',age:1352,hid:'나를 기억해 주세요',art:'거짓 없는 뜰',
+   aside:'그녀가 손을 얹어 경계를 정한 곳 안에서는 누구도 거짓을 입에 올리지 못한다. 그녀가 술을 풀기 전까지 그 경계는 사라지지 않는다.',
+   deed:'그녀가 거둬 키운 소녀가 왕궁 시녀로 들어갔다가, 왕자의 잘못을 뒤집어쓰고 처형되었다. 그녀는 소녀를 묻은 뒤 왕궁 담장에 손을 얹었다. 그날부터 그 담장 안에서는 누구도 거짓말을 하지 못했다. 가장 먼저 밝혀진 것은 소녀의 결백이었다. 한 달 동안 왕궁에는 고백과 폭로가 그치지 않았고, 왕가는 스스로 무너졌다.',
+   caught:'왕가가 무너진 뒤에도 그녀는 수도를 떠나지 않았다. 교단의 기사들이 찾아냈을 때, 그녀는 소녀의 무덤가에 앉아 시든 로즈메리를 새 가지로 갈아 꽂고 있었다. 일을 마칠 때까지 기다려 달라는 말에 기사들은 검을 거두고 기다렸다. 마지막 가지를 꽂은 뒤, 그녀는 순순히 손목을 내밀었다.'},
   {k:'nymphaea',ep:'익사한',nm:'님페아',la:'Nymphaea',isle:'chouette',by:'club',arr:'마녀회 · 압송',good:'고요 · 내성 · 순정',age:1268,hid:'청순한 마음',art:'심해의 품',
    aside:'주변의 공기를 깊은 바닷물처럼 무겁게 바꾼다. 그 안에 든 자는 숨을 쉬지 못한다.',
    deed:'항구 도시 하나가 하룻밤 사이에 바다 밑으로 가라앉았다. 그 전날, 도시의 어부들이 바닷가 동굴에 살던 마녀를 그물로 끌어냈다는 소문이 있다. 그녀도 도시와 함께 가라앉았고, 사흘 뒤 홀로 해변에 떠올랐다. 가라앉기 직전, 도시의 종이 밤새 울렸다는 증언이 남아 있다. 물이 맑은 날이면 그 바다 밑으로 종탑 꼭대기가 보인다.',
@@ -1114,8 +1120,8 @@ var GLOSSARY=[
   ['마녀회','아스포델이 만든 점조직. 서신을 받고 섬에 모인 이름난 마녀들. 제도의 마녀는 거의 모두 마녀회에 속한다.'],
   ['관리인','협약서에 이름을 적은 인간. 한 시기에 한 명뿐이며, 지금은 당신이다.'],
   ['샹타네트 협약','아스포델이 마녀들을 대표해 대륙과 맺은 열두 조의 약속. 맺은 자도 깰 수 없다.'],
-  ['대결계','아스포델이 제도 전체에 친 결계. 무장한 자는 넘을 수 없다. 지금 조금씩 흔들리고 있다.'],
-  ['결계석','다섯 섬에 하나씩 박힌 돌. 관리인만이 힘을 채울 수 있고, 일요일 자정마다 힘이 비워진다.'],
+  ['대결계','아스포델이 다섯 섬의 결계석을 이어 제도 전체에 친 결계. 무장한 자는 넘을 수 없다. 지금 조금씩 흔들리고 있다.'],
+  ['결계석','아스포델이 다섯 섬에 하나씩 세운 돌. 처음에는 섬마다 작은 결계를 쳤고, 지금은 하나로 이어져 대결계를 떠받친다. 협약에 따라 관리인만이 힘을 채울 수 있고, 일요일 자정마다 힘이 비워진다.'],
   ['문양','마녀의 몸에 새겨진 협약의 표식. 평소에는 보이지 않고, 마녀가 마법으로 불러내야 드러난다. 인간들은 죄의 낙인이라 부른다.'],
   ['청구서','마녀가 협약에 따라 관리인의 허가나 협조를 요구하며 내는 서류. 관리인이 서명하면 적힌 범위와 기한만큼 문양이 느슨해진다.'],
   ['마녀명','마녀로 거듭날 때 얻은 본래 이름. 길고 낯설어 인간은 이름인 줄 모른다. 마녀들끼리 일부 알고 있지만 잘 부르지 않는다.'],
@@ -1283,16 +1289,27 @@ var GLOSSARY=[
     '<div class="pic"><img src="img/witch/asphodel.webp?v=3" alt="" width="720" height="720" loading="lazy"><i class="stamp miss">소재 불명</i>'+
     '<div class="meta"><span>No. 00</span><span class="mi">미결 파일로 이관 →</span></div></div>'+
     '<p class="ep">종언의</p><p class="nm">아스포델</p><p class="is"><i></i>에투알 · 별의 탑<em>Asphodel</em></p></a>');
+  /* 마지막 줄의 빈칸은 ‘이하 여백’ 칸 하나로 채운다 (탭·화면 폭이 바뀌면 다시 계산) */
+  var endN=document.createElement('div');endN.className='endnote';endN.setAttribute('aria-hidden','true');endN.textContent='이하 여백';album.appendChild(endN);
+  function fillEnd(){
+    var cols=getComputedStyle(album).gridTemplateColumns.split(' ').filter(Boolean).length,cells=0,last=null;
+    $$('#album .wc').forEach(function(r){if(r.hidden)return;var ax=r.classList.contains('ax');cells+=ax?4:1;if(!ax)last=r});
+    var rem=(cols-cells%cols)%cols;
+    if(!rem||!last){endN.style.display='none';return}
+    endN.style.display='';endN.style.gridColumn='span '+rem;endN.style.height=last.querySelector('.pic').offsetHeight+'px';
+  }
+  var fillRaf=0;window.addEventListener('resize',function(){cancelAnimationFrame(fillRaf);fillRaf=requestAnimationFrame(fillEnd)});
   function setTab(f){
     $$('#tabs button').forEach(function(b){var on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
     $$('#album .wc').forEach(function(r){r.hidden=!(f==='all'||r.dataset.isle===f)});
+    fillEnd();
   }
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTab(b.dataset.f)});
   album.addEventListener('click',function(e){var r=e.target.closest('.wc');if(r&&r.dataset.w)openRec(r.dataset.w)});
   setTab('all');
 
   /* 헤더 머그샷: 명단 순서대로 No. 01부터, 마지막에 00 아스포델. 머그샷 파일(img/mug/번호.webp)이 아직 없는 마녀는 NO_MUG에 넣어 건너뜁니다. */
-  var NO_MUG=[];
+  var NO_MUG=['rosemary'];
   (function(){
     var mug=$('#mug');if(!mug)return;
     var img=$('#mugImg'),no=$('#mugNo'),nm=$('#mugNm');
@@ -1315,7 +1332,7 @@ var GLOSSARY=[
   /* 기록지 */
   var rec=$('#rec'),cur=0,N=WITCHES.length;
   /* 마녀명: 마녀로 거듭날 때 얻은 본래 이름 */
-  var TRUENAME={anemone:['발레시린테','Valessirinthe'],aconite:['도르바스켈린','Dorvaskelline'],amaryllis:['퀼라메스트린','Quillamestrine'],belladonna:['셀바로셴','Selvaroshenne'],digitalis:['루네트리벨','Lunetrivelle'],edelweiss:['아우렐리멘나타','Aurelimennatha'],marigold:['엘로드리사미르','Elodrissamir'],dahlia:['카시베론델','Cassiverondelle'],chamomile:['몰렌하비라','Mollenhavira'],iris:['제르비나베트','Zerbinavette'],mandragora:['히살로리엔','Hyssalaurienne'],ranunculus:['그리멜다스라','Grimmeldathra'],azalea:['키라벤네타','Kiravennetta'],lisianthus:['프로세베란테','Prosseveranthe'],gloxinia:['오스트라바니젤','Ostravanigelle'],cineraria:['탐베를리네트','Tamberlinette'],nymphaea:['온데시마레인','Ondessimaraine'],lavender:['네리타벨린','Nerithaveline'],camellia:['소렐리안테아','Sorelianthea'],hellebore:['테살리베론','Thessaliveronne'],impatiens:['세레몬티사르','Seremontisarre'],aster:['일루비엔테','Illuvienthe'],lobelia:['펠리스노반테','Felisnovanthe'],hortensia:['우르셀라메인','Urselamaine']};
+  var TRUENAME={rosemary:['마리베리테','Mariverithe'],anemone:['발레시린테','Valessirinthe'],aconite:['도르바스켈린','Dorvaskelline'],amaryllis:['퀼라메스트린','Quillamestrine'],belladonna:['셀바로셴','Selvaroshenne'],digitalis:['루네트리벨','Lunetrivelle'],edelweiss:['아우렐리멘나타','Aurelimennatha'],marigold:['엘로드리사미르','Elodrissamir'],dahlia:['카시베론델','Cassiverondelle'],chamomile:['몰렌하비라','Mollenhavira'],iris:['제르비나베트','Zerbinavette'],mandragora:['히살로리엔','Hyssalaurienne'],ranunculus:['그리멜다스라','Grimmeldathra'],azalea:['키라벤네타','Kiravennetta'],lisianthus:['프로세베란테','Prosseveranthe'],gloxinia:['오스트라바니젤','Ostravanigelle'],cineraria:['탐베를리네트','Tamberlinette'],nymphaea:['온데시마레인','Ondessimaraine'],lavender:['네리타벨린','Nerithaveline'],camellia:['소렐리안테아','Sorelianthea'],hellebore:['테살리베론','Thessaliveronne'],impatiens:['세레몬티사르','Seremontisarre'],aster:['일루비엔테','Illuvienthe'],lobelia:['펠리스노반테','Felisnovanthe'],hortensia:['우르셀라메인','Urselamaine']};
   function openRec(k){
     var w=byK[k];if(!w)return;cur=w.i;var d=ISLES[w.isle],p=pic(w.k);
     var prev=WITCHES[(w.i+N-1)%N],next=WITCHES[(w.i+1)%N];
@@ -1356,14 +1373,14 @@ var GLOSSARY=[
 <script>
 /* ── 테마곡 플레이어 ── 곡 파일은 audio/{키}.mp3, 재킷은 img/jacket/{키}.webp */
 (function(){
-  var DUR={aconite:248,amaryllis:204,anemone:265,asphodel:288,azalea:194,belladonna:238,camellia:284,chamomile:219,cineraria:202,dahlia:244,digitalis:205,edelweiss:269,gloxinia:227,hellebore:283,iris:229,lavender:222,lisianthus:200,mandragora:252,marigold:237,nymphaea:290,ranunculus:253,impatiens:262,aster:257,hortensia:186,lobelia:194};
-  var GLOW={aconite:'#bf5c56',amaryllis:'#8bd3be',anemone:'#cb9457',asphodel:'#4696b9',azalea:'#b9465d',belladonna:'#6cb946',camellia:'#ea7115',chamomile:'#466cb9',cineraria:'#b95146',dahlia:'#b2b946',digitalis:'#4695b9',edelweiss:'#d99f7e',gloxinia:'#d5862a',hellebore:'#96c86e',iris:'#c2503d',lavender:'#c7a16c',lisianthus:'#9a6aa6',mandragora:'#c58766',marigold:'#628fc3',nymphaea:'#55adbf',ranunculus:'#cb9476',impatiens:'#c24252',aster:'#a08be0',lobelia:'#cc925b',hortensia:'#cc855b'};
+  var DUR={aconite:248,amaryllis:204,anemone:265,asphodel:288,azalea:194,belladonna:238,camellia:284,chamomile:219,cineraria:202,dahlia:244,digitalis:205,edelweiss:269,gloxinia:227,hellebore:283,iris:229,lavender:222,lisianthus:200,mandragora:252,marigold:237,nymphaea:290,ranunculus:253,impatiens:262,aster:257,hortensia:186,lobelia:194,rosemary:216};
+  var GLOW={aconite:'#bf5c56',amaryllis:'#8bd3be',anemone:'#cb9457',asphodel:'#4696b9',azalea:'#b9465d',belladonna:'#6cb946',camellia:'#ea7115',chamomile:'#466cb9',cineraria:'#b95146',dahlia:'#b2b946',digitalis:'#4695b9',edelweiss:'#d99f7e',gloxinia:'#d5862a',hellebore:'#96c86e',iris:'#c2503d',lavender:'#c7a16c',lisianthus:'#9a6aa6',mandragora:'#c58766',marigold:'#628fc3',nymphaea:'#55adbf',ranunculus:'#cb9476',impatiens:'#c24252',aster:'#a08be0',lobelia:'#cc925b',hortensia:'#cc855b',rosemary:'#c48a58'};
   /* 곡 제목과 대사: 키:['제목','대사'] — 대사 안의 \n은 줄바꿈 */
   var SONG={
     anemone:['되돌아온 불길','제게 겨눈 것은 무엇이든 돌려드려요.\n그게 예의니까요.'],
     aconite:['보랏빛 교구','교단이 내 스승을 화형대에 올렸어.\n그래서 교구 가득 숨이 멎는 꽃을 피웠지.'],
     amaryllis:['일곱 번의 반론','반박해 보세요. 얼마든지 기다려 드릴게요.\n…꽤 오래 걸리겠지만요.'],
-    belladonna:['발코니에서 기울인 포도주','홀렸다고 가둬 놓더라고.\n그래서 그날 처음으로 웃어 줬지.'],
+    belladonna:['마지막 잔','홀렸다고 가둬 놓더라고.\n그래서 그날 처음으로 웃어 줬지.'],
     digitalis:['세 개의 충성','다들 자기만 특별한 대접을 받는 줄 알더라고.\n귀엽기도 하지.'],
     edelweiss:['첫 장 첫 줄','소녀는 기록보다 먼저 여기 있었다네.\n그리 놀랄 것 있는가?'],
     marigold:['해가 뜨지 않는 아침','먼저 약속을 어긴 건 그 사람인걸요.\n공작 따님이 햇볕을 못 본 것도 그 사람 탓이에요.'],
@@ -1382,13 +1399,14 @@ var GLOSSARY=[
     impatiens:['무너진 성문','애들이 앓을 땐 어디 있었는데?\n성 하나로 끝내 준 걸 고마워하라고!'],
     lobelia:['풀려버린 옷자락','후후, 혼례 날에 알몸이라니 얼마나 부끄러우셨을까요?\n그러게 옷값은 제때 치르셨어야죠.'],
     hortensia:['다 대영주 탓','그 대영주 놈이 건들지만 않았어도 나도 이렇게까진 안 했어.\n그러게 왜 자꾸 귀찮게 해.'],
+    rosemary:['거짓말은 넣어 둬','한동안 왕궁이 시끌시끌하더라고.\n이쯤이면 그 아이도 좀 편해졌겠지.'],
     aster:['마지막 문장','난 별이 한 말을 전했을 뿐이야.\n그리고 그대로 됐어. 하나도 빠짐없이.'],
     hellebore:['한 해 뒤의 배웅','그분들은 아직 하고 싶은 말이 남아 있었어요.\n그래서 한 해만 곁에 붙잡아 두었을 뿐이에요.'],
     asphodel:['별의 장막','어서 와, 여기까진 아무도 못 쫓아와.\n바깥이 너흴 미워하니 내가 더 예뻐해 줘야지.']
   };
-  var ASPH_DEED='인간 사회에 섞여 살다가, 마녀를 배척하는 인간들에게 질려 이름난 마녀들을 엮어 마녀회를 만들었다. 서신을 보내 마녀들을 이 섬으로 불러 모았고, 대륙과 협약을 맺었다. 사력을 다해 대결계를 친 뒤 모습을 감췄다. 별의 탑은 안에서 봉인되어 있다.';
+  var ASPH_DEED='인간 사회에 섞여 살다가, 마녀를 배척하는 인간들에게 질려 이름난 마녀들을 엮어 마녀회를 만들었다. 서신을 보내 마녀들을 이 섬으로 불러 모았고, 대륙과 협약을 맺었다. 사력을 다해 다섯 결계석을 이어 대결계를 친 뒤 모습을 감췄다. 별의 탑은 안에서 봉인되어 있다.';
   /* 뒷면 색: 재킷 테두리 배경의 평균 */
-  var BKBG={aconite:'#1e1616',amaryllis:'#101d1d',anemone:'#221d1a',asphodel:'#1f2a2c',azalea:'#160c0f',belladonna:'#121614',camellia:'#0a0a07',chamomile:'#1d212d',cineraria:'#151011',dahlia:'#151e16',digitalis:'#131d20',edelweiss:'#110c0b',gloxinia:'#100e0a',hellebore:'#15211b',iris:'#1c1618',lavender:'#151211',lisianthus:'#1f1a18',mandragora:'#0f0f0e',marigold:'#0f1220',nymphaea:'#141a21',ranunculus:'#110c0b',impatiens:'#1b2425',aster:'#181f1b',lobelia:'#0f160c',hortensia:'#16110b'};
+  var BKBG={aconite:'#1e1616',amaryllis:'#101d1d',anemone:'#221d1a',asphodel:'#1f2a2c',azalea:'#160c0f',belladonna:'#121614',camellia:'#0a0a07',chamomile:'#1d212d',cineraria:'#151011',dahlia:'#151e16',digitalis:'#131d20',edelweiss:'#110c0b',gloxinia:'#100e0a',hellebore:'#15211b',iris:'#1c1618',lavender:'#151211',lisianthus:'#1f1a18',mandragora:'#0f0f0e',marigold:'#0f1220',nymphaea:'#141a21',ranunculus:'#110c0b',impatiens:'#1b2425',aster:'#181f1b',lobelia:'#0f160c',hortensia:'#16110b',rosemary:'#231911'};
   function ept(e){return e+(/[한진]$/.test(e)?'':'의')}
   window.SONG_DUR=DUR;
   /* 곡이 있는 마녀만 목록에 넣는다 (DUR에 키가 있어야 함) */
