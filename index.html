@@ -2649,7 +2649,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     W=sc.clientWidth;H=sc.clientHeight;mob=W<=720;
     track.style.height=(TOTAL*H+H)+'px';
     var a=el.querySelector('.art').getBoundingClientRect();hand=[a.left+a.width*.375,a.top+a.height*.41];
-    var cx=W/2,cy=H*(mob?.36:.42),rx=Math.min(300,W*.4),ry=Math.min(196,H*.24);
+    var fh=mob?17:24,fy=el.querySelector('.fly').getBoundingClientRect().top,bot=el.querySelector('#t4b').getBoundingClientRect().top-fy-14-fh,top=fh+18;var cx=W/2,rx=Math.min(300,W*.4),ry=Math.min(196,H*.24,(bot-top)/2),cy=Math.max(top+ry,Math.min(H*(mob?.36:.42),bot-ry));
     ring=FACES.map(function(_,i){var t=i/FACES.length*Math.PI*2-Math.PI/2,r=i%2?1:.78;return [cx+Math.cos(t)*rx*r,cy+Math.sin(t)*ry*r]});
     var pw=Math.max(W*1.08,H*1.62),ph=pw/1.5,pl=(W-pw)/2,pt=(H-ph)/2;PT=function(x,y){return [pl+pw*x,pt+ph*y]};
     lantern=PT(.531,.56);lampP=PT(.579,.268);kOx=mob?-pw*.1:0;deskP=PT(.625,.40);deskP[0]+=kOx;
