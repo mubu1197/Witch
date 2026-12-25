@@ -1400,7 +1400,7 @@ body.pr-lock{overflow:hidden}
 <header class="hero" id="top">
   <div class="hero-row">
   <figure class="hchart">
-    <div class="glass"><img src="img/map.webp" alt="대결계에 둘러싸인 샹타네트 제도의 밤" width="1495" height="1052"><div class="beam" aria-hidden="true"></div><div class="lamp-pt" aria-hidden="true"></div></div>
+    <div class="glass"><img src="img/map.webp" loading="lazy" alt="대결계에 둘러싸인 샹타네트 제도의 밤" width="1495" height="1052"><div class="beam" aria-hidden="true"></div><div class="lamp-pt" aria-hidden="true"></div></div>
     <figcaption class="plate">Chandelle Lighthouse · Keeper's Office</figcaption>
   </figure>
   <a class="mug" id="mug" href="#registry" aria-label="수용 기록 열람">
@@ -2373,8 +2373,9 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var owner={},pbg=document.getElementById('pbg'),layer={};
   Object.keys(PAGES).forEach(function(p){
     PAGES[p].forEach(function(id){owner[id]=p;var el=document.getElementById(id);if(el)el.setAttribute('data-pg',p)});
-    var i=document.createElement('i');i.style.backgroundImage='url(img/'+FALLBACK[p]+'.webp)';pbg.appendChild(i);layer[p]=i;
-    var im=new Image();im.onload=function(){i.style.backgroundImage='url(img/bg-'+p+'.webp)'};im.src='img/bg-'+p+'.webp';
+    /* 전용 배경이 있으면 처음부터 그것만, 없을 때만 예비 그림을 쓴다 (예비 그림이 잠깐 비치지 않게) */
+    var i=document.createElement('i');pbg.appendChild(i);layer[p]=i;
+    var im=new Image();im.onload=function(){i.style.backgroundImage='url(img/bg-'+p+'.webp)'};im.onerror=function(){i.style.backgroundImage='url(img/'+FALLBACK[p]+'.webp)'};im.src='img/bg-'+p+'.webp';
   });
   document.body.classList.add('paged');
   var cur=null;
