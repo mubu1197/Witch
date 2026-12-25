@@ -1057,6 +1057,8 @@ mark.kw{background:none;color:var(--kw,#e9c07a);font-weight:700}
 /* 첫 화면 배경: 덜 탁하게 (채도 그대로, 위쪽 덮개는 옅게, 글자 쪽만 어둡게) */
 body[data-page=top] .pbg i{filter:none}
 body[data-page=top] .pbg::after{background:linear-gradient(180deg,rgba(7,11,20,.08) 0%,rgba(7,11,20,.12) 45%,rgba(7,11,20,.7) 88%,var(--sea) 100%),radial-gradient(ellipse at 22% 72%,rgba(3,5,10,.55),transparent 55%)}
+/* 첫 화면 배경은 늘리지 않는다 (확대 연출 없음) */
+body[data-page=top] .pbg i.on{inset:0;transform:none}
 
 </style>
 <style id="sky">
