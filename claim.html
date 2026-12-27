@@ -142,6 +142,13 @@ button{font:inherit;cursor:pointer}
 .rc p{grid-column:1/-1;margin:6px 0 0;font-size:13px;line-height:1.6;color:#cfd4df}
 .rc .cf{grid-column:1/-1;justify-self:start;margin-top:8px;height:32px;padding:0 14px;border-radius:99px;border:1px solid #e9a3b5;background:rgba(233,163,181,.12);color:#f5c4d0;font-size:13px}
 .rc .cf:hover{background:rgba(233,163,181,.24)}
+/* 단골: 한 명만. 매일 청구서를 들고 온다 */
+.rc h4{padding-right:70px}
+.rc .fv{position:absolute;top:12px;right:12px;height:26px;padding:0 11px;border-radius:99px;border:1px solid rgba(233,192,122,.35);background:transparent;color:#9aa3b6;font-size:12px}
+.rc .fv:hover{color:var(--lamp);border-color:var(--lamp)}
+.rc .fv.on{background:var(--lamp);border-color:var(--lamp);color:#10131c;font-weight:700}
+.rc.fav{border-color:rgba(233,192,122,.6);background:rgba(233,192,122,.09)}
+.card .fvl{margin-top:6px;font-size:13px;color:var(--lamp)}
 .rc.lock{opacity:.55}
 .rc.lock .fw img{filter:grayscale(1) brightness(.4)}
 
@@ -299,6 +306,7 @@ function intro(){
     (ready?'<p class="note">에투알 섬 꼭대기에서 오래 꺼져 있던 빛이 보인다.</p>':'')+
     '<button type="button" id="go">봉투 뜯기</button><button type="button" class="sm" id="rl">관계 보기</button>'+
     '<div class="lv">함께 지낸 마녀 '+ks.length+'명 · 연인 '+Object.keys(S.lover).length+'명</div>'+
+    (S.fav&&W[S.fav]?'<div class="fvl">단골 · '+esc(W[S.fav].nm)+'</div>':'')+
     (S.day>1?'<button type="button" class="sm" id="rs" style="margin-top:10px">기록 처음부터</button>':'')+'</div>';
   $('go').onclick=function(){if(ready)towerEvent(start);else start()};
   $('rl').onclick=openRel;
@@ -321,10 +329,14 @@ function start(){
   /* 뽑기 규칙
      1) 어제 청구한 마녀는 오늘 쉰다.
      2) 이번 바퀴에서 아직 안 나온 마녀(주머니)부터 무작위로 뽑는다. 주머니가 비면 다시 채운다.
-     3) 같은 마녀의 청구서는 지난번과 다른 장을 고른다. */
+     3) 같은 마녀의 청구서는 지난번과 다른 장을 고른다.
+     4) 단골은 예외. */
   var prev=S.prev||[],cand=pool.filter(function(k){return prev.indexOf(k)<0});
   if(cand.length<need)cand=pool.slice();
   var bag=(S.bag||[]).filter(function(k){return pool.indexOf(k)>=0}),picked=[];
+  /* 4) 단골로 정한 마녀는 어제 왔어도 매일 온다 */
+  var fav=S.fav&&pool.indexOf(S.fav)>=0?S.fav:null;
+  if(fav){picked.push(fav);var bi=bag.indexOf(fav);if(bi>=0)bag.splice(bi,1)}
   function draw(){
     var fromBag=shuffle(cand.filter(function(k){return bag.indexOf(k)>=0&&picked.indexOf(k)<0}));
     while(fromBag.length&&picked.length<need){var k=fromBag.pop();picked.push(k);bag.splice(bag.indexOf(k),1)}
@@ -441,7 +453,7 @@ function closeOv(o){o.remove();if(!document.querySelector('.ov'))document.body.s
 function openRel(){
   var t=total(),pct=Math.min(100,t/CFG.tower*100);
   var html='<button type="button" class="x" aria-label="닫기">×</button><div class="relw"><h2>마녀들과의 관계</h2>'+
-    '<p class="sub">'+CFG.stages.map(function(s){return s[0]}).join(' → ')+' → 연인 · 연정부터 고백할 수 있다.</p>'+
+    '<p class="sub">'+CFG.stages.map(function(s){return s[0]}).join(' → ')+' → 연인 · 연정부터 고백할 수 있다.<br>단골로 정한 마녀는 매일 청구서를 들고 온다. 단골은 한 명만 정할 수 있다.</p>'+
     '<div class="tower"><b>별의 탑</b>'+(S.tower?'<small>열림 · 아스포델이 깨어났다</small>':'<div class="m"><i style="width:'+pct+'%"></i></div><small>전체 호감 '+t+' / '+CFG.tower+'</small>')+'</div>';
   ISLE_ORDER.forEach(function(isle){
     var ks=ORDER.filter(function(k){return W[k].isle===isle});if(!ks.length)return;
@@ -450,8 +462,9 @@ function openRel(){
       var w=W[k];
       if(k==='asphodel'&&!S.tower){html+='<div class="rc lock" style="--c:'+color(k)+'">'+faceHtml(k)+'<h4>???</h4><div class="st">봉인된 탑 안에 있다</div><p>마녀들의 마음이 모이면 탑이 열린다.</p></div>';return}
       var st=stageOf(k),a=S.aff[k]||0,nx=CFG.stages[st.i+1],cur=CFG.stages[Math.min(st.i,CFG.stages.length-1)][1],pc=S.lover[k]?100:nx?Math.round((a-cur)/(nx[1]-cur)*100):100;
-      html+='<div class="rc" style="--c:'+color(k)+';--sc:'+STAGE_C[Math.min(st.i,STAGE_C.length-1)]+'">'+faceHtml(k)+
+      html+='<div class="rc'+(S.fav===k?' fav':'')+'" style="--c:'+color(k)+';--sc:'+STAGE_C[Math.min(st.i,STAGE_C.length-1)]+'">'+faceHtml(k)+
         '<h4><small>'+esc(w.ep)+'</small>'+esc(w.nm)+'</h4><div class="st"><em>'+esc(st.n)+'</em><div class="m"><i style="width:'+pc+'%"></i></div><span>'+a+'</span></div>'+
+        '<button type="button" class="fv'+(S.fav===k?' on':'')+'" data-k="'+k+'">'+(S.fav===k?'단골':'단골로')+'</button>'+
         '<p>'+esc(w.st[st.n]||'')+'</p>'+(canConfess(k)?'<button type="button" class="cf" data-k="'+k+'">♡ 고백하기</button>':'')+'</div>';
     });
     html+='</div>';
@@ -460,6 +473,11 @@ function openRel(){
   var o=overlay(html);
   o.querySelector('.x').onclick=function(){closeOv(o)};
   [].forEach.call(o.querySelectorAll('.cf'),function(b){b.onclick=function(){closeOv(o);confess(b.dataset.k,openRel)}});
+  /* 단골 고르기: 다른 마녀를 누르면 바뀌고, 같은 마녀를 다시 누르면 풀린다 */
+  [].forEach.call(o.querySelectorAll('.fv'),function(b){b.onclick=function(){
+    S.fav=S.fav===b.dataset.k?null:b.dataset.k;save();
+    [].forEach.call(o.querySelectorAll('.fv'),function(x){var on=x.dataset.k===S.fav;x.classList.toggle('on',on);x.textContent=on?'단골':'단골로';x.parentNode.classList.toggle('fav',on)});
+    if(!o.querySelector('.cut')&&$('go'))intro()}});
 }
 
 /* ── 컷신: 고백, 별의 탑 ── */
