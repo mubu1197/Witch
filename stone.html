@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>결계석 갱신 · 샹타네트</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+:root{--serif:'Nanum Myeongjo',serif;--hand:'Song Myung','Nanum Myeongjo',serif;--type:'Courier Prime','Nanum Myeongjo',monospace;--lamp:#e9c07a;--c:#e9c07a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100svh;font-family:var(--serif);color:#e9e3d6;background:#06080e;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-2;background:#06080e center/cover no-repeat;transition:background-image .6s;filter:saturate(.8)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(6,8,14,.45),rgba(6,8,14,.92) 75%)}
+button{font:inherit;cursor:pointer}
+
+.hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px clamp(14px,3vw,32px);background:linear-gradient(180deg,rgba(6,9,16,.9),rgba(6,9,16,.5));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud a{color:var(--lamp);text-decoration:none;font-size:14px}
+.hud .cnt{font-family:var(--type);font-size:12px;letter-spacing:.14em;color:#9aa3b6}
+.hud .stab{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:#9aa3b6}
+.hud .stab .m{position:relative;width:clamp(90px,16vw,180px);height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.hud .stab .m i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,#c6564a,var(--lamp) 50%,#8fd3c0);transition:width .8s}
+.hud .stab b{width:28px;font-family:var(--type);font-weight:400;color:#e9e3d6;text-align:right}
+.hud .stab.bump .m{animation:bump .6s}
+@keyframes bump{40%{transform:scaleY(2)}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,4vh,40px) 16px 40px}
+
+/* 지도 */
+.head{text-align:center;margin-bottom:26px}
+.head small{font-family:var(--type);font-size:11px;letter-spacing:.3em;color:#9aa3b6}
+.head h1{font-family:var(--hand);font-weight:400;font-size:clamp(28px,4vw,38px);margin:8px 0 8px;color:#f3ecdc}
+.head p{margin:0;font-size:15px;line-height:1.8;color:#b9b2a3}
+.isles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:980px){.isles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.isles{grid-template-columns:1fr}}
+.isle{position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#0b0f18 center/cover;min-height:230px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#e9e3d6}
+.isle::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,14,.15),rgba(6,8,14,.92) 70%)}
+.isle>*{position:relative}
+.isle .no{position:absolute;top:14px;left:16px;font-family:var(--type);font-size:11px;letter-spacing:.2em;color:var(--c)}
+.isle h3{margin:0 0 2px;font-family:var(--hand);font-weight:400;font-size:24px;color:#f3ecdc}
+.isle .rule{font-size:13px;color:var(--c);margin-bottom:12px}
+.isle .pips{display:grid;grid-template-columns:repeat(5,30px);gap:6px}
+.isle .pip{width:30px;height:30px;font-size:12px!important;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,14,23,.7);color:#e9e3d6;font-family:var(--type);font-size:13px;padding:0}
+.isle .pip.clr{background:var(--c);color:#10131c;border-color:var(--c);box-shadow:0 0 14px var(--c)}
+.isle .pip:disabled{opacity:.3;cursor:default}
+.isle.lock{filter:grayscale(.8) brightness(.6)}
+.isle.lock .lockt{font-size:12px;color:#9aa3b6}
+.note{margin:22px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.8;color:#8e95a6}
+
+/* 판 */
+.play{display:grid;grid-template-columns:1fr minmax(300px,560px) 1fr;gap:26px;align-items:center}
+@media(max-width:900px){.play{grid-template-columns:1fr;gap:14px}}
+.info small{font-family:var(--type);font-size:11px;letter-spacing:.26em;color:var(--c)}
+.info h2{font-family:var(--hand);font-weight:400;font-size:30px;margin:6px 0 4px;color:#f3ecdc}
+.info .rule{display:inline-block;margin:6px 0 10px;padding:4px 12px;border-radius:99px;border:1px solid var(--c);color:var(--c);font-size:13px}
+.info p{margin:0;font-size:14px;line-height:1.8;color:#b9b2a3}
+.info .prog{margin-top:14px;font-family:var(--type);font-size:12px;color:#9aa3b6}
+@media(max-width:900px){.info{text-align:center}.info h2{font-size:24px}}
+.stone{position:relative;width:min(100%,calc(100svh - 210px));min-width:280px;aspect-ratio:1;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.stone svg{width:100%;height:100%;display:block;overflow:visible}
+.stone.shake{animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.stone.win svg{animation:win 1.4s ease-out}
+@keyframes win{30%{filter:drop-shadow(0 0 40px var(--c)) brightness(1.4)}}
+.ctl{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ctl button{padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(10,14,23,.7);color:#e9e3d6;font-size:14px}
+.ctl button:hover{border-color:var(--c);color:var(--c)}
+.msg{min-height:22px;margin-top:8px;text-align:center;font-size:13px;color:#9aa3b6}
+
+/* 마녀 한마디 */
+.say{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:300px;justify-self:end;opacity:0;transform:translateY(8px);transition:.4s}
+.say.on{opacity:1;transform:none}
+.say img{width:72px;height:72px;border-radius:50%;border:2px solid var(--c);object-fit:cover;background:#111}
+.say .b{position:relative;padding:12px 16px;border-radius:14px;background:#f3ecdc;color:#2a231c;font-size:15px;line-height:1.65}
+.say .b b{display:block;font-size:12px;color:#7d6a52;margin-bottom:2px;font-weight:700}
+@media(max-width:900px){.say{flex-direction:row;align-items:center;justify-self:center;max-width:520px;order:-1;min-height:64px}.info{order:-2}.say img{width:52px;height:52px;flex:none}.say .b{font-size:14px;padding:9px 13px}.info p{font-size:13px}.info .prog{margin-top:6px}}
+@media(max-width:600px){.hud .cnt,.hud .hm{display:none}.hud{gap:12px}}
+
+/* 완료 */
+.done{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(4,6,10,.6);backdrop-filter:blur(3px)}
+.done.on{display:flex}
+.done .card{width:min(92vw,380px);padding:26px 24px;border-radius:16px;background:#f3ecdc;color:#2a231c;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.done small{font-family:var(--type);font-size:11px;letter-spacing:.24em;color:#8b7a62}
+.done h3{font-family:var(--hand);font-weight:400;font-size:26px;margin:8px 0}
+.done p{margin:0 0 6px;font-size:15px;line-height:1.7}
+.done .up{font-size:16px;color:#2f6f5f;font-weight:700}
+.done .bt{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.done button{padding:10px 18px;border-radius:99px;border:1px solid #2a231c;background:transparent;color:#2a231c;font-size:14px}
+.done button.p{background:#2a231c;color:#f3ecdc}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div class="hud">
+  <a href="index.html?t=stone#duty">← 사무실</a>
+  <span class="cnt" id="cnt">결계석 순회</span>
+  <div class="stab" id="stab"><span>결계<span class="hm"> 안정도</span></span><div class="m"><i id="stabI"></i></div><b id="stabN">60</b></div>
+</div>
+<div class="wrap" id="main"></div>
+<div class="done" id="done"><div class="card" id="doneC"></div></div>
+
+<script>
+/* ───────── 섬과 판 ─────────
+   c,r: 점 격자  L: 선 개수  P: 쌍둥이 별 쌍  O: 덩굴 화살표 선  D: 두 겹 물길  N: 밤 */
+var ISLES=[
+ {id:'chandelle',name:'샹델',sub:'등대 섬',col:'#e9c07a',bg:'img/chandelle.webp',rule:'기본 문양',
+  tip:'모든 선을 한 번씩 지나면 결계석이 깨어나요. 손을 떼도 빛나는 점에서 이어서 그릴 수 있어요.',
+  res:['lisianthus'],st:[{c:3,r:3,L:5},{c:3,r:3,L:6},{c:3,r:3,L:7},{c:3,r:4,L:8},{c:3,r:4,L:9},{c:4,r:4,L:10},{c:4,r:4,L:11},{c:4,r:4,L:12},{c:4,r:5,L:14},{c:4,r:5,L:16}]},
+ {id:'etoile',name:'에투알',sub:'별의 섬',col:'#b9c4ff',bg:'img/etoile.webp',rule:'쌍둥이 별',
+  tip:'별 모양 점에 닿으면 같은 빛깔의 짝 별로 건너가요. 건너간 자리에서 이어서 그리면 돼요.',
+  res:['edelweiss','anemone','aconite','belladonna','digitalis','aster'],st:[{c:3,r:4,L:8,P:1},{c:3,r:4,L:9,P:1},{c:4,r:4,L:10,P:1},{c:4,r:4,L:11,P:1},{c:4,r:4,L:12,P:2},{c:4,r:5,L:13,P:2},{c:4,r:5,L:14,P:2},{c:4,r:5,L:15,P:2},{c:5,r:5,L:16,P:2},{c:5,r:5,L:18,P:3}]},
+ {id:'lierre',name:'리에르',sub:'덩굴 섬',col:'#7fd6b2',bg:'img/lierre.webp',rule:'덩굴 방향',
+  tip:'잎 화살표가 달린 선은 덩굴이 자라는 쪽으로만 지나갈 수 있어요.',
+  res:['marigold','dahlia','chamomile','iris','mandragora','ranunculus','lobelia'],st:[{c:4,r:4,L:10,O:2},{c:4,r:4,L:11,O:2},{c:4,r:4,L:12,O:3},{c:4,r:5,L:13,O:3},{c:4,r:5,L:14,O:3},{c:4,r:5,L:15,O:4},{c:4,r:5,L:16,O:4},{c:5,r:5,L:17,O:4},{c:5,r:5,L:18,O:5},{c:5,r:5,L:20,O:6}]},
+ {id:'salicorne',name:'살리코른',sub:'갯벌 섬',col:'#e0c58e',bg:'img/salicorne.webp',rule:'두 겹 물길',
+  tip:'두 줄로 그어진 물길은 두 번 지나가야 다 채워져요.',
+  res:['azalea','gloxinia','cineraria','impatiens','hortensia','rosemary'],st:[{c:4,r:4,L:11,D:1},{c:4,r:4,L:12,D:1},{c:4,r:4,L:13,D:2},{c:4,r:5,L:14,D:2},{c:4,r:5,L:15,D:2},{c:4,r:5,L:16,D:3},{c:5,r:5,L:17,D:3},{c:5,r:5,L:18,D:3},{c:5,r:5,L:19,D:4},{c:5,r:5,L:21,D:4}]},
+ {id:'chouette',name:'슈에트',sub:'밤의 섬',col:'#b49cf0',bg:'img/chouette.webp',rule:'밤의 문양',
+  tip:'밤이라 선이 보이지 않아요. 손끝을 가져가면 그 근처만 등불처럼 비쳐요.',
+  res:['nymphaea','lavender','camellia','hellebore','lisianthus','amaryllis'],st:[{c:4,r:4,L:12,N:1},{c:4,r:4,L:13,N:1},{c:4,r:5,L:14,N:1},{c:4,r:5,L:15,N:1},{c:4,r:5,L:16,N:1},{c:5,r:5,L:17,N:1},{c:5,r:5,L:18,O:1,N:1},{c:5,r:5,L:19,O:2,N:1},{c:5,r:5,L:20,O:2,N:1},{c:5,r:5,L:22,O:3,N:1}]}
+];
+var NAME={edelweiss:'에델바이스',anemone:'아네모네',aconite:'아코니트',belladonna:'벨라도나',digitalis:'디기탈리스',aster:'아스터',marigold:'메리골드',dahlia:'달리아',chamomile:'캐모마일',iris:'아이리스',mandragora:'만드라고라',ranunculus:'라넌큘러스',lobelia:'로벨리아',azalea:'아잘레아',gloxinia:'글록시니아',cineraria:'시네라리아',impatiens:'임파티엔스',hortensia:'오르텐시아',rosemary:'로즈메리',nymphaea:'님페아',lavender:'라벤더',camellia:'카멜리아',hellebore:'헬레보루스',lisianthus:'클레마티스',amaryllis:'아마릴리스',asphodel:'아스포델'};
+/* s: 시작  c: 갱신 완료  h: 막혔을 때
+   vs, vc, vh: 샹델(등대 섬)에 놀러 왔을 때. 없으면 s, c, h를 그대로 쓴다.
+   자기 섬 장치(별, 덩굴, 물길, 밤)를 말하는 대사만 샹델용으로 따로 둔다. */
+var LINE={
+ lisianthus:{s:'제7조 결계석 갱신 절차를 시작합니다. 모든 선을 한 번씩 지나십시오.',c:'갱신 확인했습니다. 기록에 남기겠습니다.',h:'선이 홀수 개 모이는 점에서 시작하십시오.'},
+ asphodel:{s:'후후. 손바닥만 대도 될 텐데 굳이 그려 보겠다고?',c:'잘했어. 등대 불이 조금 더 밝아졌어.',h:'힌트 줄까? ...아니. 네가 찾아내는 걸 보고 싶어.'},
+ edelweiss:{s:'결계석 갱신이라. 소녀가 옆에서 지켜봐 주겠네.',c:'옳지. 돌이 다시 숨을 쉬는구먼.',h:'서두르지 말게. 끝에서부터 거꾸로 보면 길이 보인다네.'},
+ anemone:{s:'어머 관리인님. 결계석은 손이 시릴 텐데요.',c:'멋져요. 이번 칭찬은 진심이에요.',h:'막히셨어요? 저는 아무 말도 안 했어요.'},
+ aconite:{s:'한 번에 끝내. 처음부터 다시 하는 거 보기 싫으니까.',c:'...제법이네. 칭찬은 이번 한 번뿐이야.',h:'점마다 선이 몇 개 붙었는지 세어 봐. 홀수인 데서 시작하는 거야.'},
+ belladonna:{s:'하암. 다 하면 깨워 줘.',c:'끝났어? ...빛이 예쁘네. 조금 더 보고 있을래.',h:'흐응. 막혔구나. 그 표정 나쁘지 않네.'},
+ digitalis:{s:'본체는 바빠서 분신이 왔어. 응원은 분신도 할 줄 알아.',c:'오 끝났다! 본체한텐 내가 도와줬다고 할게.',h:'뒤로 몇 칸 물러나 봐. 나도 늘 그렇게 빠져나가.'},
+ aster:{s:'별이 오늘은 잘될 거랬어.',c:'봐. 별 말이 맞았지.',h:'별이 별 모양 점부터 보래.',vh:'별이 끝에서부터 거꾸로 가 보래.'},
+ marigold:{s:'관리인님 오셨어요? 줄곧 기다렸어요. 아 아니 방금 왔어요.',c:'역시 관리인님이에요. 이 결계석은 제가 매일 닦아 둘게요.',h:'덩굴은 자라는 쪽으로만 가요. 거꾸로 가면 덩굴이 아파해요.',vs:'관리인님 등대에 들렀다가 우연히 지나가던 길이에요. 정말 우연이에요.',vc:'역시 관리인님이에요. 등대 결계석도 제가 매일 닦아 둘게요.',vh:'관리인님이 지나온 길은 제가 다 기억해요. 한 칸만 돌아가 보세요.'},
+ dahlia:{s:'와 결계석! 끝나면 꽃으로 장식해도 돼?',c:'반짝반짝해! 계속 보고 싶어. 아니 이제 딴 거 하고 싶어.',h:'막혔어? 그럼 처음부터 아무 데나 눌러 봐!'},
+ chamomile:{s:'후아... 다 끝나면 이 위에서 낮잠 자도 돼요...?',c:'따뜻해졌어요... 딱 좋은 베개네요...',h:'천천히 하세요... 결계석도 자다 깼으니까요...'},
+ iris:{s:'관리인이 결계석 고치러 왔다고 벌써 소문 다 났어!',c:'갱신 완료! 이건 바로 바람에 태워 보낸다!',h:'쉿. 막힌 건 소문 안 낼게.'},
+ mandragora:{s:'...저 조용히 있을게요.',c:'...예뻐요.',h:'...저기. 화살표요.',vh:'...저기. 처음부터 해 보세요.'},
+ ranunculus:{s:'크크. 마력도 없는 손으로 그걸 한다고?',c:'...흥. 운이 좋았네.',h:'크크. 거기서 막히냐. 화살표나 다시 봐.',vh:'크크. 거기서 막히냐. 처음부터 다시 해.'},
+ lobelia:{s:'관리인님 소매 끝이 또 풀렸네요. 끝나면 꿰매 드릴게요.',c:'잘하셨어요. 실밥 하나 안 남기고 이어졌네요.',h:'바느질도 끝매듭부터 거꾸로 따라가면 쉬워요.'},
+ azalea:{s:'히히... 결계석이다아... 깨뜨리면 안 되지이...?',c:'우와아... 반짝여어...',h:'두 줄짜리는 두 번이야아... 히히...',vh:'막혔다아... 처음부터 해애... 히히...'},
+ gloxinia:{s:'갱신 한 번에 얼마 받아? 공짜면 너무 손해 아냐?',c:'좋아. 이 정도면 값어치 했다.',h:'두 줄 물길은 두 번 값이야. 한 번만 내면 안 쳐 줘.',vh:'손해 본 길은 버려. 처음부터 다시 가.'},
+ cineraria:{s:'관리인 왔다! 끝나면 모닥불 피워 줄게!',c:'해냈다! 오늘 밤은 고기다!',h:'괜찮아 괜찮아! 다시 하면 돼!'},
+ impatiens:{s:'흥. 내 섬 결계석이야. 망치면 가만 안 둬.',c:'...뭐 됐네. 칭찬 아니야.',h:'답답하긴. 두 줄짜리 물길부터 봐.',vs:'흥. 등대 결계석이라고 대충 하면 가만 안 둬.',vh:'답답하긴. 선이 홀수로 모인 점부터 봐.'},
+ hortensia:{s:'...하아. 해.',c:'...됐네.',h:'...물길은 두 번.',vh:'...처음부터.'},
+ rosemary:{s:'자 관리인. 솔직하게 말해. 이거 해 본 적 있어?',c:'오~ 화끈하게 끝냈네. 한잔 감이다.',h:'모르는 건 모른다고 하는 게 낫지. 처음부터 다시 가 봐.'},
+ nymphaea:{s:'...밤이라 잘 안 보이죠. 천천히 하세요.',c:'...물결처럼 빛이 퍼지네요.',h:'...손끝을 가까이 대면 보여요.',vs:'...등대 불빛이 물에 비치네요. 천천히 하세요.',vh:'...한 칸 물러나 보세요.'},
+ lavender:{s:'갱신 기록은 제가 장부에 남기죠. 실패도요.',c:'정상 갱신. 의외네요. 기록해 두죠.',h:'점마다 선이 몇 개인지 세어 보세요. 계산은 거짓말을 안 해요.'},
+ camellia:{s:'결계석은 조금 무섭죠? 제가 옆에 있을게요.',c:'어머 예뻐라. 꽃이 핀 것 같아요.',h:'괜찮아요. 천천히 하세요.'},
+ hellebore:{s:'관리인님께 축복이 있기를. 손 조심하세요.',c:'감사합니다. 정말 다행이에요.',h:'괜찮으세요? 제가 기도해 드릴게요.'},
+ amaryllis:{s:'마력 없는 갱신이라니. 흥미롭군요. 관찰하겠습니다.',c:'예상보다 빠르네요. 수첩에 적어 두겠습니다.',h:'막힌 지점에서 거꾸로 계산해 보세요. 제 방법이에요.'}
+};
+
+/* ───────── 저장 ───────── */
+var SV;try{SV=JSON.parse(localStorage.getItem('chantStone'))||{}}catch(e){SV={}}
+SV.done=SV.done||{};
+function saveSV(){try{localStorage.setItem('chantStone',JSON.stringify(SV))}catch(e){}}
+function claimS(){try{return JSON.parse(localStorage.getItem('chantClaim'))}catch(e){return null}}
+function getStab(){var c=claimS();return c&&typeof c.stab==='number'?c.stab:Math.min(100,60+(SV.pend||0))}
+/* 청구서 게임과 같은 안정도를 올린다. 청구서 기록이 아직 없으면 미뤄 둔다 */
+function addStab(n){var c=claimS();
+  if(c&&typeof c.stab==='number'){c.stab=Math.min(100,c.stab+n);try{localStorage.setItem('chantClaim',JSON.stringify(c))}catch(e){}}
+  else{SV.pend=(SV.pend||0)+n;saveSV()}
+  drawStab(true)}
+function drawStab(b){var v=getStab();$('stabI').style.width=v+'%';$('stabN').textContent=v;if(b){var s=$('stab');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')}}
+function towerOpen(){var c=claimS();return c&&c.tower>=1}
+
+function $(id){return document.getElementById(id)}
+function setCol(c){document.documentElement.style.setProperty('--c',c)}
+
+/* ───────── 문양 만들기 ───────── */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function cross(p,q,r,s){function o(a,b,c){var v=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);return v>0?1:v<0?-1:0}
+  return o(p,q,r)*o(p,q,s)<0&&o(r,s,p)*o(r,s,q)<0}
+function key(a,b){return a<b?a+'-'+b:b+'-'+a}
+
+function gen(st,seed){
+  for(var t=0;t<200;t++){var g=tryGen(st,seed*977+t*31+7);if(g)return g}
+  return tryGen({c:3,r:3,L:5},1);
+}
+function tryGen(st,seed){
+  var R=rng(seed),pts=[],span=st.c>=5||st.r>=5?58:52,ox=50-span/2,stepX=span/(st.c-1),stepY=span/(st.r-1);
+  for(var y=0;y<st.r;y++)for(var x=0;x<st.c;x++)pts.push({x:ox+x*stepX+(R()-.5)*stepX*.28,y:ox+y*stepY+(R()-.5)*stepY*.28,gx:x,gy:y});
+  var nb=pts.map(function(p,i){return pts.map(function(q,j){return j}).filter(function(j){var q=pts[j];return j!==i&&Math.abs(q.gx-p.gx)<=1&&Math.abs(q.gy-p.gy)<=1})});
+  var E={},moves=[],visit=pts.map(function(){return 0}),banned={},dbl=0,budget=40000,D=st.D||0,P=st.P||0;
+  function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function crossesAny(a,b){for(var k in E){var e=E[k];if(e.a===a||e.a===b||e.b===a||e.b===b)continue;if(cross(pts[a],pts[b],pts[e.a],pts[e.b]))return true}return false}
+  /* 길을 여러 토막으로 나눈다. 토막 사이는 쌍둥이 별로 건너간다 */
+  var segs=[],left=st.L;for(var s=0;s<=P;s++){var n=Math.round(left/(P+1-s));segs.push(n);left-=n}
+  var portals=[];
+  function walk(si,cur,rem,prev){
+    if(--budget<0)return false;
+    if(rem===0){
+      if(si<P){ /* 이 토막의 끝 점은 처음 밟은 곳이어야 한다 */
+        if(visit[cur]!==1||si===0&&moves.length&&moves[0].a===cur)return false;
+        var A=cur;banned[A]=1;
+        var cand=shuf(pts.map(function(_,i){return i}).filter(function(i){return !visit[i]&&!banned[i]&&Math.abs(pts[i].gx-pts[A].gx)+Math.abs(pts[i].gy-pts[A].gy)>1}));
+        for(var c=0;c<Math.min(cand.length,4);c++){var B=cand[c];banned[B]=1;visit[B]++;portals.push([A,B]);
+          if(walk(si+1,B,segs[si+1],-1))return true;
+          portals.pop();visit[B]--;delete banned[B]}
+        delete banned[A];return false}
+      return dbl===D;
+    }
+    var opts=shuf(nb[cur].slice());
+    if(dbl<D)opts.sort(function(a,b){return (E[key(cur,b)]?1:0)-(E[key(cur,a)]?1:0)});
+    for(var i=0;i<opts.length;i++){var n=opts[i];if(banned[n])continue;var k=key(cur,n),e=E[k];
+      if(e){if(e.cnt>=2||dbl>=D||n===prev)continue}
+      else if(crossesAny(cur,n))continue;
+      if(e){e.cnt=2;dbl++}else E[k]={a:cur,b:n,cnt:1,from:cur};
+      visit[n]++;moves.push({a:cur,b:n});
+      if(walk(si,n,rem-1,cur))return true;
+      moves.pop();visit[n]--;
+      if(e){e.cnt=1;dbl--}else delete E[k];
+    }
+    return false;
+  }
+  var starts=shuf(pts.map(function(_,i){return i}));
+  for(var s0=0;s0<starts.length;s0++){visit[starts[s0]]=1;if(walk(0,starts[s0],segs[0],-1))break;visit[starts[s0]]=0;if(budget<0)return null}
+  if(!moves.length||budget<0)return null;
+  /* 덩굴: 한 번만 지나는 선 몇 개에 방향을 붙인다 */
+  var keys=Object.keys(E),pnode={};portals.forEach(function(p){pnode[p[0]]=1;pnode[p[1]]=1});
+  if(st.O){var cand=shuf(keys.filter(function(k){var e=E[k];return e.cnt===1&&!pnode[e.a]&&!pnode[e.b]}));
+    if(cand.length<st.O)return null;cand.slice(0,st.O).forEach(function(k){E[k].dir=E[k].from})}
+  var used={};keys.forEach(function(k){used[E[k].a]=1;used[E[k].b]=1});
+  return {pts:pts,E:E,portals:portals,start:moves[0].a,moves:moves,used:used,night:!!st.N};
+}
+
+/* ───────── 화면 ───────── */
+var view='map',cur=null;
+function showMap(){
+  view='map';setCol('#e9c07a');$('bg').style.backgroundImage='url(img/map.webp)';$('cnt').textContent='결계석 순회';
+  var h='<div class="head"><small>ARTICLE 7 · BARRIER STONES</small><h1>결계석 갱신</h1><p>다섯 섬의 결계석에 새겨진 문양을 손끝으로 따라 그어 힘을 채운다.<br>선을 모두 한 번씩 지나면 갱신된다.</p></div><div class="isles">';
+  ISLES.forEach(function(I,ii){
+    var open=ii===0||ISLES[ii-1].st.some(function(_,j){return SV.done[ISLES[ii-1].id+'-'+j]});
+    h+='<div class="isle'+(open?'':' lock')+'" style="--c:'+I.col+';background-image:url('+I.bg+')"><span class="no">0'+(ii+1)+' · '+I.sub+'</span><h3>'+I.name+'</h3><div class="rule">'+I.rule+'</div>';
+    if(open){h+='<div class="pips">';I.st.forEach(function(_,j){var d=SV.done[I.id+'-'+j],ok=j===0||SV.done[I.id+'-'+(j-1)];
+      h+='<button class="pip'+(d?' clr':'')+'" '+(ok?'':'disabled ')+'onclick="play('+ii+','+j+')">'+(j+1)+'</button>'});h+='</div>'}
+    else h+='<div class="lockt">'+ISLES[ii-1].name+' 결계석을 하나 갱신하면 열려요</div>';
+    h+='</div>'});
+  h+='</div><p class="note">섬마다 결계석이 열 개 있다. 뒤로 갈수록 문양이 복잡해진다.<br>처음 갱신하면 결계 안정도가 8 오르고, 다시 갱신하면 3 오른다. 안정도는 아침 우편 심사와 같은 값이다.</p>';
+  $('main').innerHTML=h;scrollTo(0,0);
+}
+
+var G,rem,pos,hist,hintOn,lamp,drag,II,JJ,sayT;
+function play(ii,j){
+  II=ii;JJ=j;var I=ISLES[ii],st=I.st[j];view='play';setCol(I.col);$('bg').style.backgroundImage='url('+I.bg+')';
+  $('cnt').textContent=I.name+' 결계석 · '+(j+1)+'번째';
+  G=gen(st,(ii+1)*100+j+1);rem={};for(var k in G.E)rem[k]=G.E[k].cnt;pos=null;hist=[];hintOn=ii===0&&j===0;lamp=null;
+  var total=0;for(k in G.E)total+=G.E[k].cnt;G.total=total;
+  $('main').innerHTML='<div class="play"><div class="info"><small>ISLE 0'+(ii+1)+' · STONE '+(j+1)+'/'+I.st.length+'</small><h2>'+I.name+' 결계석</h2><span class="rule">'+I.rule+'</span><p>'+I.tip+'</p><div class="prog" id="prog"></div></div>'+
+    '<div><div class="stone" id="stone"><svg viewBox="0 0 100 100" id="svg"></svg></div><div class="msg" id="msg"></div>'+
+    '<div class="ctl"><button onclick="undo()">되돌리기</button><button onclick="reset()">처음부터</button><button onclick="hint()">힌트</button><button onclick="showMap()">지도로</button></div></div>'+
+    '<div class="say" id="say"></div></div>';
+  bind();draw();scrollTo(0,0);
+  var who=pickWho();setTimeout(function(){say(who,'s')},500);G.who=who;
+}
+/* 샹델 첫 판은 클레마티스가 절차를 안내한다. 나머지 샹델 판은 등대에 놀러 온 마녀 전원 중 한 명 */
+function pickWho(){
+  if(II===0&&JJ===0)return 'lisianthus';
+  var r=II===0?Object.keys(LINE).filter(function(k){return k!=='asphodel'}):ISLES[II].res.slice();
+  if(II===0&&towerOpen())r.push('asphodel');
+  return r[Math.floor(Math.random()*r.length)]}
+function lineOf(k,t){var L=LINE[k];return II===0&&L['v'+t]||L[t]}
+function say(k,t){var el=$('say');if(!el)return;el.classList.remove('on');clearTimeout(sayT);
+  sayT=setTimeout(function(){el.innerHTML='<img src="img/face/'+k+'.webp" alt=""><div class="b"><b>'+NAME[k]+'</b>'+lineOf(k,t)+'</div>';el.classList.add('on')},180)}
+function msg(t){var m=$('msg');if(m)m.textContent=t||''}
+
+/* 그리기 */
+var PC=['#ffe6a0','#9fe0ff','#ffb3d1'];
+function draw(){
+  var I=ISLES[II],c=I.col,s='',k,e,pts=G.pts;
+  s+='<defs><radialGradient id="sg" cx="45%" cy="40%"><stop offset="0" stop-color="#2b3140"/><stop offset=".7" stop-color="#151925"/><stop offset="1" stop-color="#0b0e15"/></radialGradient>'+
+     '<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+     '<radialGradient id="lw"><stop offset="0" stop-color="#ffe3a6" stop-opacity=".16"/><stop offset=".7" stop-color="#ffd88a" stop-opacity=".06"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>'+
+     '<radialGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+     (G.night&&lamp?'<mask id="lm"><rect width="100" height="100" fill="#000"/><circle cx="'+lamp.x+'" cy="'+lamp.y+'" r="22" fill="url(#lg)"/></mask>':'')+'</defs>';
+  var done=G.total-left();
+  s+='<circle cx="50" cy="50" r="47" fill="url(#sg)" stroke="'+c+'" stroke-opacity="'+(.25+.5*done/G.total)+'" stroke-width=".6"/>';
+  s+='<circle cx="50" cy="50" r="44" fill="none" stroke="'+c+'" stroke-opacity=".18" stroke-width=".35" stroke-dasharray="1 2.2"/>';
+  for(var i=0;i<24;i++){var a=i/24*Math.PI*2;s+='<line x1="'+(50+Math.cos(a)*44.8)+'" y1="'+(50+Math.sin(a)*44.8)+'" x2="'+(50+Math.cos(a)*46)+'" y2="'+(50+Math.sin(a)*46)+'" stroke="'+c+'" stroke-opacity="'+(i/24<done/G.total?.8:.2)+'" stroke-width=".5"/>'}
+  s+='<circle cx="50" cy="50" r="40" fill="'+c+'" opacity="'+(.03+.09*done/G.total)+'"/>';
+  /* 남은 선 */
+  var base='';for(k in G.E){e=G.E[k];base+=edgeSvg(e,e.cnt>1?'rgba(150,205,235,.75)':'rgba(233,227,214,.55)',.7,e.cnt,rem[k],false)}
+  /* 등불이 비추는 범위를 은은하게 보여 준다 */
+  if(G.night&&lamp)s+='<circle cx="'+lamp.x+'" cy="'+lamp.y+'" r="22" fill="url(#lw)" pointer-events="none"/><circle cx="'+lamp.x+'" cy="'+lamp.y+'" r="21" fill="none" stroke="#ffe3a6" stroke-opacity=".1" stroke-width=".3" stroke-dasharray="1.2 1.6" pointer-events="none"/>';
+  /* 밤: 등불이 비추는 곳에서만 남은 선이 보인다. 점과 지나간 선은 늘 보인다 */
+  if(G.night){if(lamp)s+='<g mask="url(#lm)">'+base+'</g>'}else s+='<g>'+base+'</g>';
+  /* 덩굴 화살표 */
+  for(k in G.E){e=G.E[k];if(!e.dir&&e.dir!==0)continue;var a2=pts[e.dir],b2=pts[e.dir===e.a?e.b:e.a],mx=(a2.x+b2.x)/2,my=(a2.y+b2.y)/2,ang=Math.atan2(b2.y-a2.y,b2.x-a2.x)*180/Math.PI;
+    s+='<g transform="translate('+mx+' '+my+') rotate('+ang+')" opacity="'+(G.night&&!near(mx,my)?0:1)+'"><path d="M-2 -1.8 L1.4 0 L-2 1.8" fill="none" stroke="'+(rem[k]?'#9be8c4':c)+'" stroke-width=".7" stroke-linecap="round"/><path d="M-1 0 C-1.5 -2.4 .6 -2.8 .8 -1.2 C.2 -1 -.5 -.6 -1 0Z" fill="#7fd6b2" opacity=".85"/></g>'}
+  /* 지나간 선 */
+  var lit='';for(k in G.E){e=G.E[k];if(rem[k]<e.cnt)lit+=edgeSvg(e,c,1.3,e.cnt,e.cnt-rem[k],true)}
+  s+='<g filter="url(#gl)">'+lit+'</g>';
+  if(pos!==null&&drag&&drag.x!=null)s+='<line x1="'+pts[pos].x+'" y1="'+pts[pos].y+'" x2="'+drag.x+'" y2="'+drag.y+'" stroke="'+c+'" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="1.2 1"/>';
+  /* 점 */
+  var pmap={};G.portals.forEach(function(p,i){pmap[p[0]]=i;pmap[p[1]]=i});
+  pts.forEach(function(p,i){if(!G.used[i])return;
+    if(pmap[i]!=null){s+='<path d="'+star(p.x,p.y,3.4,1.3)+'" fill="'+PC[pmap[i]]+'" filter="url(#gl)"/>';}
+    else s+='<circle cx="'+p.x+'" cy="'+p.y+'" r="1.7" fill="#efe9db"/>';
+  });
+  if(hintOn&&!hist.length){var hp=pts[G.start];s+='<circle cx="'+hp.x+'" cy="'+hp.y+'" r="3.5" fill="none" stroke="'+c+'" stroke-width=".6"><animate attributeName="r" values="2.5;5.5;2.5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>'}
+  if(pos!==null){var q=pts[pos];s+='<circle cx="'+q.x+'" cy="'+q.y+'" r="3.2" fill="'+c+'" opacity=".35"/><circle cx="'+q.x+'" cy="'+q.y+'" r="2.2" fill="'+c+'" filter="url(#gl)"/>'}
+  $('svg').innerHTML=s;
+  $('prog').textContent='채운 선 '+done+' / '+G.total;
+}
+function near(x,y){return lamp&&Math.hypot(lamp.x-x,lamp.y-y)<18}
+function star(x,y,R,r){var d='';for(var i=0;i<8;i++){var a=i*Math.PI/4-Math.PI/2,rr=i%2?r:R;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(2)+' '+(y+Math.sin(a)*rr).toFixed(2)}return d+'Z'}
+function edgeSvg(e,col,w,cnt,n,isLit){var p=G.pts[e.a],q=G.pts[e.b];
+  if(cnt===1)return n?'<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>':'';
+  var dx=q.y-p.y,dy=p.x-q.x,l=Math.hypot(dx,dy),o=1.5,ox=dx/l*o,oy=dy/l*o,r='';
+  for(var i=0;i<n;i++){var sg=(isLit?i:cnt-1-i)?-1:1;r+='<line x1="'+(p.x+ox*sg)+'" y1="'+(p.y+oy*sg)+'" x2="'+(q.x+ox*sg)+'" y2="'+(q.y+oy*sg)+'" stroke="'+col+'" stroke-width="'+(w*.8)+'" stroke-linecap="round"/>'}
+  return r}
+function left(){var n=0;for(var k in rem)n+=rem[k];return n}
+
+/* 조작 */
+function bind(){
+  var el=$('stone');
+  el.addEventListener('pointerdown',function(ev){if(G.win)return;el.setPointerCapture(ev.pointerId);var p=pt(ev);lamp=p;
+    var n=hit(p,7);
+    if(pos===null){if(n!=null){pos=n;drag=p;msg('')}else drag=null}
+    else if(n===pos||Math.hypot(p.x-G.pts[pos].x,p.y-G.pts[pos].y)<9){drag=p;msg('')}
+    else if(!hist.length&&n!=null){pos=n;drag=p}
+    else{drag=null;msg('빛나는 점에서 이어서 그려요.');}
+    draw()});
+  el.addEventListener('pointermove',function(ev){var p=pt(ev);if(G.night){lamp=p}
+    if(!drag){if(G.night)draw();return}
+    drag=p;var n=hit(p,5.2);
+    if(n!=null&&n!==pos)step(n);
+    draw()});
+  function up(){if(drag){drag=null;draw();if(pos!==null&&!G.win&&stuck())stuckMsg()}}
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('pointerleave',function(){if(G.night&&!drag){lamp=pos!==null?G.pts[pos]:null;draw()}});
+}
+function pt(ev){var svg=$('svg'),m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;p=p.matrixTransform(m);return {x:p.x,y:p.y}}
+function hit(p,r){var b=null,bd=r;G.pts.forEach(function(q,i){if(!G.used[i])return;var d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;b=i}});return b}
+function canGo(a,b){var k=key(a,b),e=G.E[k];if(!e||!rem[k])return false;if(e.dir!=null&&e.dir!==a)return false;return true}
+function partner(n){for(var i=0;i<G.portals.length;i++){var p=G.portals[i];if(p[0]===n)return p[1];if(p[1]===n)return p[0]}return null}
+function step(n){
+  var top=hist[hist.length-1];
+  /* 방금 온 선으로 되돌아가면 취소. 단 두 겹 물길에 한 줄이 남아 있으면 그 줄을 채운다 */
+  if(top&&top.from===n&&top.to===pos&&!top.tp&&!canGo(pos,n)){undo(true);return}
+  if(!canGo(pos,n))return;
+  var k=key(pos,n),tp=partner(n);rem[k]--;
+  hist.push({from:pos,to:tp!=null?tp:n,k:k,tp:tp!=null});pos=tp!=null?tp:n;
+  if(tp!=null){drag=null;msg('짝 별로 건너갔어요. 여기서 이어서 그려요.')}
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+  if(!left())win();
+}
+function stuck(){if(!left())return false;for(var k in G.E){var e=G.E[k];if((e.a===pos||e.b===pos)&&canGo(pos,e.a===pos?e.b:e.a))return false}return true}
+function stuckMsg(){msg('더 갈 길이 없어요. 되돌리거나 처음부터 해 봐요.');var s=$('stone');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
+  if(!G.hinted){G.hinted=1;say(G.who,'h')}}
+function undo(silent){var h=hist.pop();if(!h){if(!silent){pos=null;draw()}return}rem[h.k]++;pos=h.from;msg('');if(!silent)draw()}
+function reset(){pos=null;hist=[];for(var k in G.E)rem[k]=G.E[k].cnt;msg('');draw()}
+function hint(){hintOn=true;if(hist.length){reset();msg('빛나는 점에서 시작해 봐요.')}else msg('빛나는 점에서 시작해 봐요.');draw();say(G.who,'h');G.hinted=1}
+function win(){
+  G.win=1;drag=null;var s=$('stone');s.classList.add('win');msg('');
+  var id=ISLES[II].id+'-'+JJ,first=!SV.done[id],up=first?8:3;SV.done[id]=1;saveSV();
+  setTimeout(function(){say(G.who,'c');addStab(up)},400);
+  setTimeout(function(){
+    var I=ISLES[II],nx=JJ<I.st.length-1?[II,JJ+1]:II<ISLES.length-1?[II+1,0]:null;
+    $('doneC').innerHTML='<small>STONE RENEWED</small><h3>'+I.name+' 결계석 갱신</h3><p>문양에 빛이 돌고 돌이 따뜻해졌다.</p><p class="up">결계 안정도 +'+up+(first?'':' (다시 갱신)')+'</p>'+
+      '<div class="bt"><button onclick="closeDone();showMap()">지도로</button>'+(nx?'<button class="p" onclick="closeDone();play('+nx[0]+','+nx[1]+')">'+(nx[1]?'다음 결계석':ISLES[nx[0]].name+'으로')+'</button>':'')+'</div>';
+    $('done').classList.add('on')},1700);
+}
+function closeDone(){$('done').classList.remove('on')}
+
+drawStab();showMap();
+</script>
+</body>
+</html>
