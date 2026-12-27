@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>청구서 심사 · 샹타네트</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+:root{--serif:'Nanum Myeongjo',serif;--hand:'Song Myung','Nanum Myeongjo',serif;--type:'Courier Prime','Nanum Myeongjo',monospace;--lamp:#e9c07a;--ink:#2a231c;--red:#a3352f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100svh;font-family:var(--serif);color:#e9e3d6;background:#06080e;overflow-x:hidden}
+/* 책상 배경: img/desk.webp 가 있으면 그 그림, 없으면 나뭇결 그라데이션 */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(img/desk.webp) center/cover,repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,220,170,.03) 9px 11px,transparent 11px 23px),linear-gradient(178deg,#3a2416,#24150c 55%,#160d07)}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(4,3,2,.55));z-index:-1}
+button{font:inherit;cursor:pointer}
+
+/* 상단 */
+.hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px clamp(14px,3vw,32px);background:linear-gradient(180deg,rgba(6,9,16,.9),rgba(6,9,16,.5));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud a{color:var(--lamp);text-decoration:none;font-size:14px}
+.hud .cnt{font-family:var(--type);font-size:12px;letter-spacing:.14em;color:#9aa3b6}
+.hud .stab{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:#9aa3b6}
+.hud .stab .m{position:relative;width:clamp(90px,16vw,180px);height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.hud .stab .m i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,#c6564a,var(--lamp) 50%,#8fd3c0);transition:width .6s}
+.hud .stab b{width:28px;font-family:var(--type);font-weight:400;color:#e9e3d6;text-align:right}
+.hud .stab.bump .m{animation:bump .5s}
+@keyframes bump{40%{transform:scaleY(1.8)}}
+
+/* 무대 */
+.stage{position:relative;max-width:1240px;margin:0 auto;padding:max(24px,calc(14vh - 50px)) 16px 14px}
+/* 배경 그림의 빈 책상 쪽(왼쪽으로 조금 치우침)에 맞춰 옮김. 오른쪽 깃펜·잉크병을 가리지 않게 */
+@media(min-width:1300px){.desk,.card{left:-4vw}}
+.desk{position:relative;max-width:600px;margin:0 auto}
+
+/* 청구서: 챗봇 양식 그대로 */
+.claim{position:relative;background:#f3ecdc;border:1px solid #c9b993;border-top:3px double #8b7a62;border-radius:2px;padding:22px 30px 20px;color:var(--ink);box-shadow:inset 0 0 40px rgba(120,95,55,.18),0 2px 0 #e6dcc6,0 4px 0 #d9ccb0,0 34px 70px rgba(0,0,0,.6);animation:inP .5s cubic-bezier(.2,.8,.2,1)}
+.claim.out{animation:outP .45s ease-in forwards}
+@keyframes inP{from{opacity:0;transform:translateY(40px) rotate(2deg)}}
+@keyframes outP{to{opacity:0;transform:translateX(-60px) rotate(-6deg)}}
+.claim .top{display:flex;justify-content:space-between;font-family:var(--type);font-size:12px;letter-spacing:.12em;color:#8b7a62;margin-bottom:10px}
+.claim .tt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.claim .tt b{font-size:21px}
+.claim .tt span{flex:none;transform:rotate(-6deg);border:2px solid var(--red);color:var(--red);font-size:14px;font-weight:700;letter-spacing:.2em;padding:1px 10px}
+.claim .meta{margin-top:12px;font-size:14.5px;line-height:1.9;color:#7a6a53}
+.claim .meta b{color:var(--ink)}
+.claim .memo{margin-top:14px;padding:14px 18px;background:#fbf6ea;border-left:3px solid var(--c);font-size:16px;line-height:1.9;color:#3a2f24}
+.claim .memo .by{text-align:right;margin-top:8px;font-size:14px;color:var(--c);filter:brightness(.62) saturate(1.4)}
+.claim .add{margin-top:14px;padding:10px 16px;border:1px dashed #b5a27c;font-family:var(--hand);font-size:18px;color:#7b3a22;animation:inA .4s}
+.claim .add small{display:block;font-family:var(--type);font-size:11.5px;letter-spacing:.12em;color:#8b7a62}
+@keyframes inA{from{opacity:0;transform:translateY(-6px)}}
+.claim .foot{margin-top:16px;padding-top:10px;border-top:1px dotted #c9b993;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8b7a62}
+.claim .sig{display:inline-block;min-width:120px;font-family:var(--hand);font-size:21px;color:#1d2a4a;border-bottom:1px solid #8b7a62;line-height:1.2}
+.claim .yn i{font-style:normal;padding:0 3px}
+.claim .yn i.on{border:1.5px solid var(--red);border-radius:50%;color:var(--red);font-weight:700}
+.stamp{position:absolute;right:34px;bottom:56px;padding:5px 18px;border:3px double currentColor;border-radius:4px;font-size:28px;font-weight:800;letter-spacing:.3em;transform:rotate(-12deg) scale(2.4);opacity:0;mix-blend-mode:multiply;pointer-events:none;animation:stamp .35s cubic-bezier(.2,.9,.3,1.2) forwards}
+.stamp.ok{color:#a3352f}.stamp.mod{color:#9a5a1c}.stamp.no{color:#3d4a6b}
+@keyframes stamp{to{opacity:.88;transform:rotate(-12deg) scale(1)}}
+
+/* 단추 */
+.ctl{display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.ctl button{height:50px;padding:0 24px;border-radius:99px;border:1px solid rgba(233,192,122,.4);background:rgba(10,14,23,.7);color:#e9e3d6;font-size:16px;transition:background .2s,transform .15s}
+.ctl button:hover{background:rgba(233,192,122,.14);transform:translateY(-1px)}
+.ctl .ok{background:var(--lamp);border-color:var(--lamp);color:#1a1307;font-weight:700}
+.ctl .ok:hover{background:#f3d39a}
+.ctl .no{border-color:rgba(140,160,200,.4)}
+.ctl .mods{display:flex;flex-direction:column;gap:8px;width:100%;max-width:600px}
+.ctl .mods p{margin:0 0 2px;font-size:13px;color:#9aa3b6;text-align:center}
+.ctl .mods button{height:auto;min-height:46px;padding:10px 18px;border-radius:14px;text-align:left;font-size:14.5px}
+.ctl .mods button small{display:block;margin-top:2px;font-size:12px;color:#9aa3b6}
+.ctl .mods .back{align-self:center;justify-self:center;min-height:28px;padding:0 16px;border-radius:99px;border-color:transparent;background:none;color:#9aa3b6;font-size:13px}
+.ctl .next{background:none;border-color:rgba(233,192,122,.6);color:var(--lamp)}
+
+/* 말풍선 */
+.say{position:absolute;top:var(--y,60px);display:flex;align-items:flex-start;gap:14px;width:clamp(200px,calc(50% - 328px),380px);z-index:5;animation:inS .4s cubic-bezier(.2,.8,.2,1)}
+.say.l{left:16px}
+.say.r{right:16px;flex-direction:row-reverse}
+.say.l{--fx:-30px}.say.r{--fx:30px}
+@keyframes inS{from{opacity:0;transform:translateX(var(--fx))}}
+.say .f{flex:none;width:84px;height:84px;border-radius:50%;padding:3px;background:var(--c);box-shadow:0 0 22px -4px var(--c),0 10px 24px rgba(0,0,0,.5)}
+.say .f img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.say .b{position:relative;flex:1;padding:13px 16px 14px;border-radius:16px;background:rgba(244,238,223,.97);color:var(--ink);font-size:16px;line-height:1.65;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.say.l .b{border-top-left-radius:4px}.say.r .b{border-top-right-radius:4px}
+.say .b small{display:block;margin-bottom:3px;font-size:11.5px;letter-spacing:.06em;color:#6b5a45}
+.say .b small em{font-style:normal;color:var(--c);filter:brightness(.6) saturate(1.5)}
+.say .b .tx{white-space:pre-line;min-height:1.6em}
+.say.mini .f{width:58px;height:58px}
+.say.mini .b{font-size:14px}
+.say .heart{position:absolute;top:-8px;right:10px;font-family:var(--type);font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:#1a1307;color:var(--lamp);animation:inA .3s .3s both}
+.say.r .heart{right:auto;left:10px}
+.say .heart.m{color:#8fb0e0}
+
+/* 시작·끝 화면 */
+.card{position:relative;max-width:560px;margin:6vh auto 0;padding:28px 26px;border-radius:4px;background:#f3ecdc;color:var(--ink);border-top:3px double #8b7a62;box-shadow:0 30px 60px rgba(0,0,0,.55);text-align:center;animation:inP .5s}
+.card h1{margin:4px 0 10px;font-size:26px}
+.card .k{font-family:var(--type);font-size:11px;letter-spacing:.2em;color:#8b7a62}
+.card p{margin:0 0 8px;font-size:14.5px;line-height:1.8;color:#4a3d2e}
+.card button{margin-top:16px;height:46px;padding:0 26px;border:0;border-radius:99px;background:#2a231c;color:#f3ecdc;font-size:15px}
+.faces{display:flex;justify-content:center;gap:4px;margin:18px 0 6px;flex-wrap:wrap}
+.faces div{width:64px;text-align:center;font-size:11.5px;color:#6b5a45}
+.faces img{display:block;width:54px;height:54px;margin:0 auto 4px;border-radius:50%;object-fit:cover;border:2px solid var(--c)}
+.faces b{display:block;font-family:var(--type);font-size:12px;color:#2a231c}
+.faces b.up{color:#2f7a4f}.faces b.dn{color:#a3352f}
+.grade{margin:14px 0 6px;font-family:var(--hand);font-size:30px;color:#7b3a22}
+.rep{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0;font-size:12.5px;color:#6b5a45}
+.rep b{display:block;font-family:var(--type);font-size:20px;color:#2a231c}
+
+/* 은반지: 연인 표시 */
+.ring{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:#0f131d;box-shadow:0 0 0 1.5px #dfe4ee,0 4px 10px rgba(0,0,0,.5);display:grid;place-items:center;z-index:2}
+.ring svg{width:17px;height:17px}
+.fw{position:relative;display:inline-block}
+.say .f{position:relative}
+.say.r .ring{right:auto;left:-4px}
+
+/* 관계 판 */
+.hud .rel{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;border:1px solid rgba(233,192,122,.4);border-radius:99px;background:rgba(10,14,23,.6);color:var(--lamp);font-size:13px}
+.hud .rel:hover{background:rgba(233,192,122,.14)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(4,6,11,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow-y:auto;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.ov .x{position:fixed;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,14,23,.7);color:#fff;font-size:20px;z-index:3}
+.relw{max-width:1120px;margin:0 auto;padding:40px 18px 60px}
+.relw h2{margin:0;font-size:26px;color:#fff}
+.relw .sub{margin:6px 0 4px;font-size:14px;color:#9aa3b6}
+.tower{display:flex;align-items:center;gap:14px;margin:18px 0 22px;padding:14px 18px;border-radius:14px;border:1px solid rgba(233,192,122,.2);background:rgba(10,14,23,.6)}
+.tower b{font-size:15px;color:var(--lamp)}
+.tower .m{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.tower .m i{display:block;height:100%;background:linear-gradient(90deg,#b49cf0,#c9e88f)}
+.tower small{font-family:var(--type);font-size:12px;color:#9aa3b6}
+.isl{margin:22px 0 10px;font-size:12px;letter-spacing:.3em;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rc{position:relative;display:grid;grid-template-columns:62px 1fr;gap:4px 14px;padding:14px;border-radius:14px;background:rgba(244,238,223,.06);border:1px solid rgba(255,255,255,.07)}
+.rc .fw{grid-row:1/4}
+.rc .fw img{display:block;width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--c)}
+.rc h4{margin:0;font-size:15px;color:#fff}
+.rc h4 small{margin-right:5px;font-size:11.5px;font-weight:400;color:var(--c)}
+.rc .st{display:flex;align-items:center;gap:8px;font-size:12px;color:#9aa3b6}
+.rc .st em{font-style:normal;padding:1px 9px;border-radius:99px;background:var(--sc,#39415a);color:#fff;font-size:11.5px}
+.rc .st .m{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.rc .st .m i{display:block;height:100%;background:var(--c)}
+.rc p{grid-column:1/-1;margin:6px 0 0;font-size:13px;line-height:1.6;color:#cfd4df}
+.rc .cf{grid-column:1/-1;justify-self:start;margin-top:8px;height:32px;padding:0 14px;border-radius:99px;border:1px solid #e9a3b5;background:rgba(233,163,181,.12);color:#f5c4d0;font-size:13px}
+.rc .cf:hover{background:rgba(233,163,181,.24)}
+.rc.lock{opacity:.55}
+.rc.lock .fw img{filter:grayscale(1) brightness(.4)}
+
+/* 컷신 */
+.cut{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:40px 20px;text-align:center;cursor:pointer;user-select:none}
+.cut .big{position:relative;width:170px;height:170px;margin-bottom:18px}
+.cut .big img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--c);box-shadow:0 0 50px -6px var(--c)}
+.cut .big .ring{width:44px;height:44px;top:4px;right:4px;animation:ringIn .7s cubic-bezier(.2,.9,.3,1.4) both}
+.cut .big .ring svg{width:28px;height:28px}
+@keyframes ringIn{from{opacity:0;transform:scale(2.4) rotate(-40deg)}}
+.cut .nm{font-size:13px;letter-spacing:.12em;color:var(--c);margin-bottom:12px}
+.cut .ln{max-width:520px;min-height:3.4em;font-size:19px;line-height:1.7;color:#f4eedf}
+.cut .ln.nar{font-style:italic;color:#c9cfdb;font-size:17px}
+.cut .hint{margin-top:26px;font-family:var(--type);font-size:11px;letter-spacing:.2em;color:#6f7890}
+.cut .done{margin-top:20px;font-family:var(--hand);font-size:26px;color:#e9c07a}
+.card .lv{margin-top:10px;font-size:13px;color:#7a6a53}
+.card .sm{background:none;color:#7a6a53;border:1px solid #c9b993;height:38px;font-size:13px;margin-left:6px;transition:background .2s,color .2s,border-color .2s}
+.card .sm.warn{background:#a3352f;border-color:#a3352f;color:#fbf6ea;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.card .rsn{margin:8px 0 0;font-size:12.5px;color:#a3352f;animation:inA .3s}
+.note{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#e9dfc6;font-size:13.5px;color:#5b3f1c}
+
+/* PC: 얼굴은 위, 말풍선은 아래로 쌓아서 좁은 폭에서도 글이 덜 꺾이게 */
+@media(min-width:901px){
+  .say{flex-direction:column;gap:8px}
+  .say.r{flex-direction:column;align-items:flex-end}
+  .say .b{width:100%}
+  .say .f{width:68px;height:68px}
+  .say.mini .f{width:50px;height:50px}
+  .say.l .b{border-top-left-radius:16px}.say.r .b{border-top-right-radius:16px}
+}
+/* PC: 조항 고르기는 두 칸으로 나란히 놓아 세로 스크롤이 안 생기게 */
+@media(min-width:901px){
+  .ctl .mods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ctl .mods p,.ctl .mods .back{grid-column:1/-1}
+}
+/* PC: 말풍선은 청구서 좌우. 청구서를 왼쪽으로 옮긴 만큼 좌우 폭을 다르게 */
+@media(min-width:1300px){
+  .say.l{width:clamp(200px,calc(50% - 328px - 4vw),380px)}
+  .say.r{width:clamp(200px,calc(50% - 328px + 4vw),380px)}
+}
+@media(min-width:901px) and (max-width:1199px){
+  .desk{max-width:520px}
+  .say{width:clamp(180px,calc(50% - 288px),380px)}
+}
+@media(max-width:900px){
+  .stage{padding:18px 12px 280px;min-height:0}
+  .hm{display:none}
+  .hud{gap:12px}
+  .says{position:fixed;left:12px;right:12px;bottom:14px;z-index:15;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+  .says .say{position:static;width:auto;gap:10px}
+  .say .f,.say.mini .f{width:56px;height:56px}
+  .say .b{font-size:14.5px}
+  .hud .rel{padding:0 10px}
+  .hud .stab .m{width:70px}
+  .rc{grid-template-columns:54px 1fr}
+  .rc .fw img{width:54px;height:54px}
+  .cut .big{width:130px;height:130px}
+  .cut .ln{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="hud">
+  <a href="index.html">←<span class="hm"> 샹타네트</span></a>
+  <button type="button" class="rel" id="relB">♥<span class="hm"> 관계</span></button>
+  <span class="cnt" id="cnt">아침 우편</span>
+  <div class="stab" id="stab"><span>결계<span class="hm"> 안정도</span></span><div class="m"><i id="stabI" style="width:60%"></i></div><b id="stabN">60</b></div>
+</div>
+<main class="stage" id="stage"></main>
+
+<script src="claim.dat.js"></script>
+<script>
+(function(){
+var KEEPER='관리인';try{KEEPER=localStorage.getItem('chantKeeper')||'관리인'}catch(e){}
+var ISLE={'에투알':'#b9c4ff','리에르':'#7fd6b2','살리코른':'#e0c58e','슈에트':'#b49cf0','별의 탑':'#c9e88f'};
+var ISLE_ORDER=['에투알','리에르','살리코른','슈에트','별의 탑'];
+var STAGE_C=['#39415a','#4a5d7a','#3f7a6a','#9a5a7a','#b5466a','#c79a3a'];
+var RING='<span class="ring" title="연인"><svg viewBox="0 0 24 24"><defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b8c0cc"/><stop offset="1" stop-color="#eef2f7"/></linearGradient></defs><circle cx="12" cy="14" r="6.2" fill="none" stroke="url(#sv)" stroke-width="2.4"/><path d="M12 3.2l2.2 2.6-2.2 2.4-2.2-2.4z" fill="#dff3ff" stroke="#9fb4c8" stroke-width=".6"/></svg></span>';
+var $=function(i){return document.getElementById(i)},stage=$('stage');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function face(k){return 'img/face/'+k+'.webp'}
+function jong(s){var c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172?c%28:0}
+function wa(s){return s+(jong(s)?'과':'와')}
+function ro(s){var j=jong(s);return s+(j&&j!==8?'으로':'로')}
+
+/* ── 대사 모음 txt 읽기 ── */
+var CFG={day:6,stages:[['관심',0],['호감',4],['우정',8],['연정',13],['사랑',19]],tower:30,stab:60},W={},ORDER=[],C=[],EVENT=[];
+function parse(txt){
+  var cur=null,kind='';
+  txt.replace(/\r/g,'').split('\n').forEach(function(raw){
+    var line=raw.trim();if(!line||line[0]==='#')return;
+    if(line[0]==='@'){
+      var m=line.slice(1).split(/\s+/);kind=m[0];
+      if(kind==='마녀'){cur={k:m[1],cheer:[],jeer:[],st:{},conf:[]};W[m[1]]=cur;ORDER.push(m[1])}
+      else if(kind==='청구서'){cur={k:m[1],memo:[],ok:[],no:[],mods:[],fx:{ok:[0,0],mod:[0,0],no:[0,0]}};C.push(cur)}
+      else if(kind==='이벤트'){cur=EVENT}
+      else cur=null;
+      return;
+    }
+    if(kind==='이벤트'){EVENT.push(line);return}
+    var p=line.indexOf(':');if(p<0||!cur)return;
+    var key=line.slice(0,p).trim(),v=line.slice(p+1).trim();
+    if(kind==='설정'){
+      if(key==='하루 청구서')CFG.day=parseInt(v)||6;
+      else if(key==='단계')CFG.stages=v.split('/').map(function(x){var m=x.trim().match(/^(\S+)\s+(-?\d+)/);return m?[m[1],+m[2]]:null}).filter(Boolean);
+      else if(key==='별의 탑 해금')CFG.tower=parseInt(v)||30;
+      else if(key==='결계 처음')CFG.stab=parseInt(v)||60;
+      return;
+    }
+    if(kind==='마녀'){
+      if(key==='이름')cur.nm=v;else if(key==='칭호')cur.ep=v;else if(key==='섬')cur.isle=v;
+      else if(key==='끼어들기(허가)')cur.cheer.push(v);else if(key==='끼어들기(기각)')cur.jeer.push(v);
+      else if(key==='고백')cur.conf.push(v);
+      else{var sm=key.match(/^상태\((.+)\)$/);if(sm)cur.st[sm[1]]=v}
+      return;
+    }
+    if(kind==='청구서'){
+      if(key==='제목')cur.t=v;else if(key==='근거')cur.art=v;else if(key==='기한')cur.due=v;else if(key==='전달')cur.via=v;
+      else if(key==='멘트')cur.memo.push(v);else if(key==='허가')cur.ok.push(v);else if(key==='기각')cur.no.push(v);
+      else if(key==='조항'){var q=v.split('|');cur.mods.push({n:q[0].trim(),add:(q[1]||'').trim(),say:[]})}
+      else if(key==='반응'&&cur.mods.length)cur.mods[cur.mods.length-1].say.push(v);
+      else if(key==='호감'||key==='결계'){var n=(v.match(/-?\d+/g)||[]).map(Number),ix=key==='호감'?0:1;cur.fx.ok[ix]=n[0]||0;cur.fx.mod[ix]=n[1]||0;cur.fx.no[ix]=n[2]||0}
+    }
+  });
+}
+
+/* ── 저장 ── */
+var S;
+function blank(){return {day:1,aff:{},lover:{},tower:0,stab:CFG.stab}}
+function load(){try{S=JSON.parse(localStorage.getItem('chantClaim')||'null')}catch(e){S=null}if(!S)S=blank();ORDER.forEach(function(k){if(S.aff[k]==null)S.aff[k]=0})}
+function save(){try{localStorage.setItem('chantClaim',JSON.stringify(S))}catch(e){}}
+function total(){return ORDER.reduce(function(s,k){return k==='asphodel'?s:s+Math.max(0,S.aff[k]||0)},0)}
+function stageOf(k){if(S.lover[k])return {i:CFG.stages.length,n:'연인'};var a=S.aff[k]||0,i=0;CFG.stages.forEach(function(st,j){if(a>=st[1])i=j});return {i:i,n:CFG.stages[i][0]}}
+function canConfess(k){var ci=CFG.stages.findIndex(function(s){return s[0]==='연정'});return !S.lover[k]&&ci>=0&&stageOf(k).i>=ci}
+function color(k){return ISLE[W[k].isle]||'#e9c07a'}
+function faceHtml(k,cls){return '<span class="fw'+(cls?' '+cls:'')+'"><img src="'+face(k)+'" alt="">'+(S.lover[k]?RING:'')+'</span>'}
+
+function setStab(v){S.stab=Math.max(0,Math.min(100,v));$('stabI').style.width=S.stab+'%';$('stabN').textContent=S.stab;var s=$('stab');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')}
+
+/* ── 진행 ── */
+var deck,idx,tally,dayAff,busy,timers=[];
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+
+function intro(){
+  clearT();$('cnt').textContent=S.day+'일째 아침';setStab(S.stab);
+  var ks=ORDER.filter(function(k){return k!=='asphodel'||S.tower});
+  var ready=!S.tower&&total()>=CFG.tower;
+  stage.innerHTML='<div class="card"><div class="k">CHANDELLE · '+S.day+'일째 아침 우편</div><h1>청구서 심사</h1>'+
+    '<p>등대 문 밑으로 청구서가 밀려 들어왔다.<br>오늘은 '+CFG.day+'장이다.</p>'+
+    '<p>허가하든 기각하든 조항을 고쳐 허가하든 당신 마음이다.<br>다만 마녀들은 결과를 꼭 한마디씩 한다.</p>'+
+    (ready?'<p class="note">에투알 섬 꼭대기에서 오래 꺼져 있던 빛이 보인다.</p>':'')+
+    '<button type="button" id="go">봉투 뜯기</button><button type="button" class="sm" id="rl">관계 보기</button>'+
+    '<div class="lv">함께 지낸 마녀 '+ks.length+'명 · 연인 '+Object.keys(S.lover).length+'명</div>'+
+    (S.day>1?'<button type="button" class="sm" id="rs" style="margin-top:10px">기록 처음부터</button>':'')+'</div>';
+  $('go').onclick=function(){if(ready)towerEvent(start);else start()};
+  $('rl').onclick=openRel;
+  /* 기록 지우기: 한 번 누르면 경고, 4초 안에 한 번 더 누르면 지운다 */
+  if($('rs')){var rs=$('rs'),armed=0;rs.onclick=function(){
+    if(!armed){armed=setTimeout(function(){armed=0;rs.classList.remove('warn');rs.textContent='기록 처음부터';var n=$('rsN');if(n)n.remove()},4000);
+      rs.classList.add('warn');rs.textContent='한 번 더 누르면 지워져요';
+      rs.insertAdjacentHTML('afterend','<p class="rsn" id="rsN">호감도, 연인, 날짜가 모두 첫날로 돌아가요.</p>');return}
+    clearTimeout(armed);S=blank();ORDER.forEach(function(k){S.aff[k]=0});save();intro()}}
+}
+function start(){
+  var byK={};C.forEach(function(c){if(W[c.k])(byK[c.k]=byK[c.k]||[]).push(c)});
+  /* 아스포델 첫 청구서(탑 계단 부축)는 해금 직후 한 번만. 평소에는 나머지 중에서 */
+  var once=byK.asphodel?byK.asphodel[0]:null;
+  if(byK.asphodel)byK.asphodel=byK.asphodel.slice(1);
+  var pool=Object.keys(byK).filter(function(k){return byK[k].length&&(k!=='asphodel'||S.tower>=1)});
+  var first=null;
+  if(S.tower===1&&once){first=once;S.tower=2;pool=pool.filter(function(k){return k!=='asphodel'})}
+  var need=first?CFG.day-1:CFG.day;
+  /* 뽑기 규칙
+     1) 어제 청구한 마녀는 오늘 쉰다.
+     2) 이번 바퀴에서 아직 안 나온 마녀(주머니)부터 무작위로 뽑는다. 주머니가 비면 다시 채운다.
+     3) 같은 마녀의 청구서는 지난번과 다른 장을 고른다. */
+  var prev=S.prev||[],cand=pool.filter(function(k){return prev.indexOf(k)<0});
+  if(cand.length<need)cand=pool.slice();
+  var bag=(S.bag||[]).filter(function(k){return pool.indexOf(k)>=0}),picked=[];
+  function draw(){
+    var fromBag=shuffle(cand.filter(function(k){return bag.indexOf(k)>=0&&picked.indexOf(k)<0}));
+    while(fromBag.length&&picked.length<need){var k=fromBag.pop();picked.push(k);bag.splice(bag.indexOf(k),1)}
+  }
+  draw();
+  if(picked.length<need){bag=pool.filter(function(k){return picked.indexOf(k)<0});draw()}
+  if(picked.length<need)shuffle(cand.filter(function(k){return picked.indexOf(k)<0})).slice(0,need-picked.length).forEach(function(k){picked.push(k)});
+  S.bag=bag;S.prev=picked.concat(first?['asphodel']:[]);S.lastC=S.lastC||{};
+  deck=shuffle(picked).map(function(k){
+    var list=byK[k],li=S.lastC[k],opts=list.map(function(_,i){return i}).filter(function(i){return list.length<2||i!==li}),i=pick(opts);
+    S.lastC[k]=i;return list[i];
+  });
+  if(first)deck.unshift(first);
+  save();
+  idx=0;dayAff={};tally={ok:0,mod:0,no:0};show();
+}
+function show(){
+  clearT();busy=false;
+  var c=deck[idx],w=W[c.k],col=color(c.k);
+  $('cnt').textContent=S.day+'일째 · '+(idx+1)+' / '+deck.length;
+  stage.innerHTML='<div class="desk"><article class="claim" id="paper" style="--c:'+col+'">'+
+    '<div class="top"><span>SH-'+(1200+S.day*10+idx)+' · CLAIM</span><span>'+esc(w.isle)+(w.isle==='별의 탑'?'':' 섬')+'</span></div>'+
+    '<div class="tt"><b>'+esc(c.t)+'</b><span>청구</span></div>'+
+    '<div class="meta">청구인 · <b>'+esc(w.ep+' '+w.nm)+'</b><br>근거 · <b>'+esc(c.art)+'</b><br>기한 · <b>'+esc(c.due)+'</b><br>전달 · <b>'+esc(c.via)+'</b></div>'+
+    '<div class="memo">'+c.memo.map(esc).join('<br>')+'<div class="by">— '+esc(w.nm)+'</div></div>'+
+    '<div id="addBox"></div>'+
+    '<div class="foot"><span>관리인 서명 · <span class="sig" id="sig">&nbsp;</span></span><span class="yn"><i id="ynO">허가</i> / <i id="ynN">기각</i></span></div>'+
+    '</article><div class="ctl" id="ctl"></div></div>';
+  ctlMain();
+}
+function ctlMain(){
+  var ctl=$('ctl'),c=deck[idx];
+  ctl.innerHTML='<button type="button" class="ok">허가</button>'+(c.mods.length?'<button type="button" class="md">조항 고쳐 허가</button>':'')+'<button type="button" class="no">기각</button>';
+  ctl.querySelector('.ok').onclick=function(){decide('ok')};
+  ctl.querySelector('.no').onclick=function(){decide('no')};
+  if(c.mods.length)ctl.querySelector('.md').onclick=ctlMods;
+}
+function ctlMods(){
+  var c=deck[idx],ctl=$('ctl');
+  ctl.innerHTML='<div class="mods"><p>어떤 조항을 덧붙일까?</p>'+c.mods.map(function(m,i){return '<button type="button" data-i="'+i+'">'+esc(m.n)+'<small>'+esc(m.add)+'</small></button>'}).join('')+'<button type="button" class="back">← 돌아가기</button></div>';
+  [].forEach.call(ctl.querySelectorAll('[data-i]'),function(b){b.onclick=function(){decide('mod',+b.dataset.i)}});
+  ctl.querySelector('.back').onclick=ctlMain;
+}
+function decide(r,mi){
+  if(busy)return;busy=true;
+  var c=deck[idx],paper=$('paper');
+  $('ctl').innerHTML='';
+  if(r==='mod')$('addBox').innerHTML='<div class="add"><small>추가 조항 · 관리인</small>'+esc(c.mods[mi].add)+'</div>';
+  later(function(){
+    if(r!=='no')$('sig').textContent=KEEPER;
+    $(r==='no'?'ynN':'ynO').classList.add('on');
+    var st=document.createElement('div');st.className='stamp '+r;st.textContent=r==='ok'?'허 가':r==='mod'?'조건부':'기 각';paper.appendChild(st);
+  },r==='mod'?500:150);
+  var fx=c.fx[r];tally[r]++;
+  var before=stageOf(c.k);
+  /* 기각하면 호감이 줄지만 0(관심) 밑으로는 내려가지 않는다 */
+  var a0=S.aff[c.k]||0;S.aff[c.k]=Math.max(0,a0+fx[0]);var dA=S.aff[c.k]-a0;dayAff[c.k]=(dayAff[c.k]||0)+dA;
+  var after=stageOf(c.k);
+  later(function(){if(fx[1])setStab(S.stab+fx[1])},700);
+  save();
+  var side=idx%2?'r':'l',line=(r==='mod'?c.mods[mi].say:c[r]).join('\n')||'...';
+  later(function(){bubble(c.k,side,line,dA,false,after.i>before.i&&!S.lover[c.k]?after.n:'')},850);
+  var others=ORDER.filter(function(k){return k!==c.k&&(k!=='asphodel'||S.tower)&&W[k][r==='no'?'jeer':'cheer'].length});
+  var dur=850+line.length*36+600;
+  if(others.length&&Math.random()<.55){
+    var o=pick(others),ol=pick(W[o][r==='no'?'jeer':'cheer']);
+    later(function(){bubble(o,side==='l'?'r':'l',ol,0,true)},dur);
+    dur+=ol.length*36+400;
+  }
+  later(function(){
+    var ctl=$('ctl');ctl.innerHTML='<button type="button" class="next">'+(idx<deck.length-1?'다음 청구서 →':'오늘 업무 끝내기 →')+'</button>';
+    ctl.querySelector('.next').onclick=next;
+  },dur);
+}
+function bubble(k,side,text,d,mini,up){
+  var w=W[k],el=document.createElement('div'),host=stage;
+  el.className='say '+side+(mini?' mini':'');el.style.setProperty('--c',color(k));
+  if(innerWidth>900)el.style.setProperty('--y',(mini?240:40)+'px');
+  else{host=document.querySelector('.says');if(!host){host=document.createElement('div');host.className='says';stage.appendChild(host)}}
+  el.innerHTML='<div class="f"><img src="'+face(k)+'" alt="">'+(S.lover[k]?RING:'')+'</div><div class="b"><small><em>'+esc(w.ep)+'</em> '+esc(w.nm)+(up?' · <em>'+esc(ro(up))+'</em>':'')+'</small><div class="tx"></div>'+(d?'<span class="heart'+(d<0?' m':'')+'">'+(d>0?'♥ +'+d:'♡ '+d)+'</span>':'')+'</div>';
+  host.appendChild(el);
+  var tx=el.querySelector('.tx'),i=0;
+  (function type(){tx.textContent=text.slice(0,++i);if(i<text.length)later(type,text[i-1]==='\n'?260:30)})();
+}
+function next(){
+  clearT();
+  [].forEach.call(document.querySelectorAll('.say,.says'),function(e){e.remove()});
+  var p=$('paper');if(p)p.classList.add('out');
+  setTimeout(function(){idx++;if(idx<deck.length)show();else end()},380);
+}
+function end(){
+  $('cnt').textContent=S.day+'일째 · 근무 평가';
+  var ks=Object.keys(dayAff),avg=ks.reduce(function(s,k){return s+dayAff[k]},0)/Math.max(1,ks.length),g,gl;
+  if(S.stab<40){g='도장 찍는 기계';gl='마녀들은 행복하다. 결계는 별로 행복하지 않다.'}
+  else if(tally.mod>=3){g='조항 장인';gl='클레마티스가 당신 서류를 몰래 베껴 간다는 소문이 돈다.'}
+  else if(tally.no>=4){g='철벽 관리인';gl='섬은 조용하다. 너무 조용해서 아무도 등대에 오지 않는다.'}
+  else if(avg>=2){g='인기 많은 관리인';gl='오늘 밤 등대 문을 두드리는 소리가 몇 번 들릴 것이다.'}
+  else{g='그럭저럭 관리인';gl='다들 잘 지낸다. 아직은.'}
+  var ready=!S.tower&&total()>=CFG.tower,cf=deck.map(function(c){return c.k}).filter(function(k,i,a){return a.indexOf(k)===i&&canConfess(k)});
+  stage.innerHTML='<div class="card"><div class="k">CHANDELLE · '+S.day+'일째 근무 평가서</div><h1>오늘의 심사 결과</h1>'+
+    '<div class="rep"><div><b>'+tally.ok+'</b>허가</div><div><b>'+tally.mod+'</b>조건부 허가</div><div><b>'+tally.no+'</b>기각</div></div>'+
+    '<div class="faces">'+deck.map(function(c){var k=c.k,w=W[k],v=dayAff[k]||0;return '<div style="--c:'+color(k)+'">'+faceHtml(k)+esc(w.nm)+'<b class="'+(v>0?'up':v<0?'dn':'')+'">'+(v>0?'♥ +'+v:v<0?'♡ '+v:'±0')+'</b></div>'}).join('')+'</div>'+
+    '<p>결계 안정도 <b>'+S.stab+'</b></p><div class="grade">'+g+'</div><p>'+gl+'</p>'+
+    (cf.length?'<p class="note">'+cf.map(function(k){return W[k].nm}).join(', ')+'의 마음이 꽤 깊어진 것 같다. 관계 판에서 고백할 수 있다.</p>':'')+
+    (ready?'<p class="note">돌아오는 길, 에투알 섬 꼭대기에서 오래 꺼져 있던 빛이 새어 나왔다.</p>':'')+
+    '<button type="button" id="again">다음 날 아침으로</button><button type="button" class="sm" id="rl">관계 보기</button></div>';
+  S.day++;save();
+  $('again').onclick=intro;$('rl').onclick=openRel;
+}
+
+/* ── 관계 판 ── */
+function overlay(html,cls){var o=document.createElement('div');o.className='ov'+(cls?' '+cls:'');o.innerHTML=html;document.body.appendChild(o);document.body.style.overflow='hidden';return o}
+function closeOv(o){o.remove();if(!document.querySelector('.ov'))document.body.style.overflow=''}
+function openRel(){
+  var t=total(),pct=Math.min(100,t/CFG.tower*100);
+  var html='<button type="button" class="x" aria-label="닫기">×</button><div class="relw"><h2>마녀들과의 관계</h2>'+
+    '<p class="sub">'+CFG.stages.map(function(s){return s[0]}).join(' → ')+' → 연인 · 연정부터 고백할 수 있다.</p>'+
+    '<div class="tower"><b>별의 탑</b>'+(S.tower?'<small>열림 · 아스포델이 깨어났다</small>':'<div class="m"><i style="width:'+pct+'%"></i></div><small>전체 호감 '+t+' / '+CFG.tower+'</small>')+'</div>';
+  ISLE_ORDER.forEach(function(isle){
+    var ks=ORDER.filter(function(k){return W[k].isle===isle});if(!ks.length)return;
+    html+='<div class="isl" style="--c:'+ISLE[isle]+'">'+esc(isle)+'</div><div class="grid">';
+    ks.forEach(function(k){
+      var w=W[k];
+      if(k==='asphodel'&&!S.tower){html+='<div class="rc lock" style="--c:'+color(k)+'">'+faceHtml(k)+'<h4>???</h4><div class="st">봉인된 탑 안에 있다</div><p>마녀들의 마음이 모이면 탑이 열린다.</p></div>';return}
+      var st=stageOf(k),a=S.aff[k]||0,nx=CFG.stages[st.i+1],cur=CFG.stages[Math.min(st.i,CFG.stages.length-1)][1],pc=S.lover[k]?100:nx?Math.round((a-cur)/(nx[1]-cur)*100):100;
+      html+='<div class="rc" style="--c:'+color(k)+';--sc:'+STAGE_C[Math.min(st.i,STAGE_C.length-1)]+'">'+faceHtml(k)+
+        '<h4><small>'+esc(w.ep)+'</small>'+esc(w.nm)+'</h4><div class="st"><em>'+esc(st.n)+'</em><div class="m"><i style="width:'+pc+'%"></i></div><span>'+a+'</span></div>'+
+        '<p>'+esc(w.st[st.n]||'')+'</p>'+(canConfess(k)?'<button type="button" class="cf" data-k="'+k+'">♡ 고백하기</button>':'')+'</div>';
+    });
+    html+='</div>';
+  });
+  html+='</div>';
+  var o=overlay(html);
+  o.querySelector('.x').onclick=function(){closeOv(o)};
+  [].forEach.call(o.querySelectorAll('.cf'),function(b){b.onclick=function(){closeOv(o);confess(b.dataset.k,openRel)}});
+}
+
+/* ── 컷신: 고백, 별의 탑 ── */
+function cutscene(lines,opt,done){
+  var fin=false,o=overlay('<div class="cut"><div class="big" id="cBig" hidden><img alt=""></div><div class="nm" id="cNm"></div><div class="ln" id="cLn"></div><div class="hint">눌러서 넘기기</div></div>'),i=-1,typing=null;
+  var big=o.querySelector('#cBig'),nm=o.querySelector('#cNm'),ln=o.querySelector('#cLn'),hint=o.querySelector('.hint');
+  function speaker(l){if(l[0]==='>')return {k:null,t:l.slice(1).trim()};var m=l.match(/^([^:：]{1,12})[:：]\s*(.+)$/);if(m){var k=ORDER.find(function(x){return W[x].nm===m[1]});if(k)return {k:k,t:m[2]}}return opt.k?{k:opt.k,t:l}:{k:null,t:l}}
+  function step(){
+    if(fin)return;
+    if(typing){clearTimeout(typing.t);ln.textContent=typing.s;typing=null;return}
+    i++;
+    if(i>=lines.length){if(opt.finish){fin=true;opt.finish(o,big,ln,hint,function(){closeOv(o);done&&done()});opt.finish=null;return}closeOv(o);done&&done();return}
+    var sp=speaker(lines[i]);
+    if(sp.k){big.hidden=false;big.style.setProperty('--c',color(sp.k));big.querySelector('img').src=face(sp.k);nm.textContent=W[sp.k].ep+' '+W[sp.k].nm;nm.style.setProperty('--c',color(sp.k));ln.classList.remove('nar')}
+    else{big.hidden=true;nm.textContent='';ln.classList.add('nar')}
+    var s=sp.t,n=0;typing={s:s};
+    (function ty(){ln.textContent=s.slice(0,++n);if(n<s.length)typing.t=setTimeout(ty,34);else typing=null})();
+  }
+  o.addEventListener('click',step);step();
+}
+function confess(k,back){
+  var w=W[k];
+  cutscene(['>당신은 '+w.nm+'에게 마음을 털어놓았다.'].concat(w.conf.length?w.conf:['...']),{k:k,finish:function(o,big,ln,hint,close){
+    S.lover[k]=true;save();
+    big.hidden=false;big.insertAdjacentHTML('beforeend',RING);
+    ln.classList.remove('nar');ln.innerHTML='<div class="done">'+esc(wa(w.nm))+' 연인이 되었다</div>';
+    hint.textContent='눌러서 닫기';o.addEventListener('click',close,{once:true});
+  }},function(){back&&back()});
+}
+function towerEvent(done){
+  S.tower=1;if(S.aff.asphodel==null)S.aff.asphodel=0;save();
+  cutscene(EVENT.length?EVENT:['별의 탑이 열렸다.'],{},done);
+}
+
+$('relB').onclick=openRel;
+
+/* 대사: 내 컴퓨터(localhost)에서는 txt를 바로 읽고, 사이트에서는 claim.dat.js 를 푼다 */
+function fromDat(){
+  if(!window.__CD)return Promise.reject();
+  var K='chantenette-claim-ledger',b=atob(window.__CD),u=new Uint8Array(b.length);
+  for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K.charCodeAt(i%K.length)^(i*7&255);
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
+}
+var local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+(local?fetch(encodeURI('미니게임_청구서_대사.txt'),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}):Promise.reject())
+.catch(fromDat).then(function(t){
+  parse(t);load();intro();
+}).catch(function(){
+  stage.innerHTML='<div class="card"><h1>청구서를 못 불러왔어요</h1><p>잠시 뒤에 다시 열어 주세요.</p></div>';
+});
+})();
+</script>
+</body>
+</html>

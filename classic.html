@@ -670,6 +670,24 @@ body.has-pl footer{padding-bottom:150px}
 
 /* 이미지 보호: 끌어서 저장, 길게 눌러 저장, 글자처럼 선택되는 것을 막습니다 (우클릭 메뉴는 아래 스크립트가 막습니다) */
 img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* 업무: 청구서 심사로 가는 화면 */
+.duty{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.duty .pile{position:relative;height:clamp(360px,36vw,430px)}
+.duty .pc{position:absolute;left:50%;width:min(300px,82%);padding:16px 18px;background:#f3ecdc;border-top:3px double #8b7a62;color:var(--ink);box-shadow:inset 0 0 26px rgba(120,95,55,.16),0 16px 34px rgba(0,0,0,.5);font-size:13px;line-height:1.7}
+.duty .pc:nth-child(1){top:0;transform:translateX(-62%) rotate(-7deg)}
+.duty .pc:nth-child(2){top:31%;transform:translateX(-38%) rotate(5deg)}
+.duty .pc:nth-child(3){top:62%;transform:translateX(-52%) rotate(-2deg)}
+.duty .pc .k{display:flex;justify-content:space-between;font-family:var(--type);font-size:10.5px;letter-spacing:.12em;color:#8b7a62}
+.duty .pc b{display:block;margin:6px 0 4px;font-size:15.5px}
+.duty .pc .w{display:flex;align-items:center;gap:8px;color:#7a6a53}
+.duty .pc .w img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--c)}
+.duty .pc .st{position:absolute;right:14px;bottom:12px;padding:1px 9px;border:2px double currentColor;font-weight:800;letter-spacing:.2em;transform:rotate(-10deg);opacity:.85}
+.duty .doc p{margin:0 0 14px;font-size:16px;line-height:1.9}
+.duty .go{margin-top:12px}
+@media(max-width:800px){
+  .duty{grid-template-columns:1fr;gap:10px}
+  .duty .pile{height:360px}
+}
 </style>
 </head>
 <body class="locked">
@@ -720,7 +738,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
     <div class="intake" id="intake">
       <p class="tw">대륙에서 멀리 떨어진 남방 바다 한가운데, <mark class="kw">마녀들이 유배되는 다섯 개의 섬</mark>이 있다.</p>
       <p class="tw"><mark class="kw">수장형</mark>을 받고 바다를 떠돌던 당신은 이곳에 떠밀려 왔다. 숨이 붙어 있는지도 알 수 없는 몸을, 마녀들이 건져 올려 등대로 끌고 갔다.</p>
-      <p class="tw">이름은 젖은 외투 안감에 수놓여 있었다. 누군가 그것을 <mark class="kw">협약서</mark>에 옮겨 적었고, 누군가는 축 늘어진 당신의 검지를 잉크병에 담가 서명란 위로 끌고 갔다.</p>
+      <p class="tw">이름은 젖은 외투 안감에 수놓여 있었다. 누군가 그것을 <mark class="kw">계약서</mark>에 옮겨 적었고, 누군가는 축 늘어진 당신의 검지를 잉크병에 담가 서명란 위로 끌고 갔다.</p>
       <p class="say tw">“이 정도면 본인 서명이지.”</p>
       <p class="tw">당신이 눈을 뜬 것은 잉크가 다 마른 뒤였다. 오래 비어 있던 <mark class="kw">관리인 자리</mark>에는 이미 당신의 이름이 적혀 있었다.</p>
     </div>
@@ -731,7 +749,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <!-- 01 협약서 -->
 <section id="pact">
   <div class="wrap">
-    <div class="shead rv"><span class="no">01</span><span class="kind">Document · 협약</span><h2>샹타네트 협약서</h2><p>샹델 섬 등대에 보관된 원본. 여기에 이름을 적는 사람이 관리인이 된다.</p></div>
+    <div class="shead rv"><span class="no">01</span><span class="kind">Document · 계약</span><h2>관리인 계약서</h2><p>샹델 등대에 보관된 원본이다. 여기에 이름을 적은 사람이 관리인이 된다.</p></div>
     <div class="doc pact rv">
       <div class="dh"><span>SH-001 · 협약 원본</span><span>보관: 샹델 섬 등대</span><span>효력: 영구 (제12조)</span></div>
       <div class="seal" aria-hidden="true">A</div>
@@ -750,7 +768,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <!-- 02 현황 -->
 <section id="status">
   <div class="wrap">
-    <div class="shead rv"><span class="no">02</span><span class="kind">Report · 현황</span><h2>제도 현황 보고</h2><p>겉으로는 평화롭지만, 그 평화는 아주 얇다.</p></div>
+    <div class="shead rv"><span class="no">02</span><span class="kind">Report · 현황</span><h2>제도 현황 보고</h2><p>다들 잘 지낸다. 아직은.</p></div>
     <div class="doc report rv">
       <div class="dh"><span>SH-002 · 현황 보고</span><span>작성: 관리 사무소</span><span>관리인 부재 기간 중</span></div>
       <figure class="slot" data-img="barrier" data-cap="조금씩 흔들리는 대결계"></figure>
@@ -769,7 +787,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <!-- 03 관리인 -->
 <section id="keeper">
   <div class="wrap">
-    <div class="shead rv"><span class="no">03</span><span class="kind">Personnel · 관리인</span><h2>관리인 신상 기록과 업무</h2><p>정식으로 파견된 적 없는, 떠내려온 인간.</p></div>
+    <div class="shead rv"><span class="no">03</span><span class="kind">Personnel · 관리인</span><h2>관리인 신상 기록과 업무</h2><p>파견 명령서도 없이 판자에 매달려 온 사람. 당신 이야기다.</p></div>
     <div class="keeper rv">
       <div class="doc idcard">
         <div class="dh"><span>SH-003 · 신상 기록</span><span>현직</span></div>
@@ -783,7 +801,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
           <div class="row"><span>전문 지식</span><b>없음. 결계석도 등대도 모른다.</b></div>
           <div class="row"><span>귀환</span><b>불가. 돌아가 봐야 죄인이다.</b></div>
         </div>
-        <p class="note">관리인을 만드는 것은 물건이 아니라 협약서의 서명이다. 서명한 순간부터 관리인의 허가는 말 한마디로도 효력을 갖는다. 협약이 관리인에게 주는 능력은 단 하나, <mark class="kw">결계석에 힘을 채우는 것</mark>뿐이다.</p>
+        <p class="note">관리인을 만드는 것은 물건이 아니라 계약서의 서명이다. 서명한 순간부터 관리인의 허가는 말 한마디로도 효력을 갖는다. 협약이 관리인에게 주는 능력은 단 하나, <mark class="kw">결계석에 힘을 채우는 것</mark>뿐이다.</p>
         <figure class="slot" data-img="office" data-cap="관리 사무소. 밀린 청구서가 산더미다."></figure>
       </div>
       <div class="doc todo">
@@ -799,7 +817,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <!-- 04 해도 -->
 <section id="chart">
   <div class="wrap">
-    <div class="shead rv"><span class="no">04</span><span class="kind">Chart · 해도</span><h2>제도의 다섯 섬</h2><p>섬의 이름이 곧 섬의 성격이다. 표시된 섬을 눌러 안내 카드를 펼쳐 보세요.</p></div>
+    <div class="shead rv"><span class="no">04</span><span class="kind">Chart · 해도</span><h2>제도의 다섯 섬</h2><p>섬마다 사는 마녀도 지켜야 할 규칙도 다르다.<br>지도에서 섬을 누르면 안내 카드가 나온다.</p></div>
     <div class="atlas-row rv">
       <div class="chart" id="atlas"><img src="img/chart.webp" alt="샹타네트 제도의 해도" width="1024" height="1024" loading="lazy"></div>
       <aside class="legend" aria-label="해도 범례">
@@ -820,8 +838,10 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <!-- 05 수용 기록부 -->
 <section id="registry">
   <div class="wrap">
-    <div class="shead rv"><span class="no">05</span><span class="kind">Register · 마녀</span><h2>수용 기록부</h2><p>나라 하나를 흔들 만한 사고를 치고 이곳에 온 스물다섯 명. 사진을 눌러 기록지를 꺼내 보세요.</p></div>
-    <div class="names rv">
+    <div class="shead rv"><span class="no">05</span><span class="kind">Register · 마녀</span><h2>수용 기록부</h2><p>스물다섯 명 모두 대륙 어딘가를 뒤집어 놓고 왔다.<br>사진을 누르면 기록지가 나온다.</p></div>
+    <p class="names-hook rv">기록부의 이름은 인간이 붙인 꽃 이름이다. <b>마녀의 본명은 따로 있다.</b></p>
+    <details class="names-fold rv"><summary>기록부 읽는 법</summary>
+    <div class="names">
       <div class="doc">
         <div class="dh"><span>기록부를 읽는 법</span><span>이름</span></div>
         <div class="sample" aria-label="칭호와 이름의 예">
@@ -843,6 +863,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
         <div class="stamps"><span><i class="stamp">마 녀 회</i>서신을 받고 섬에 모인 마녀</span></div>
       </div>
     </div>
+    </details>
     <div class="book rv">
       <div class="tabs" id="tabs" role="group" aria-label="섬별 보기"></div>
       <div class="doc">
@@ -857,7 +878,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 <!-- 06 미결 -->
 <section id="case">
   <div class="wrap">
-    <div class="shead rv"><span class="no">06</span><span class="kind">Unsolved · 미결</span><h2>대마녀 아스포델</h2><p>샹타네트를 만든 마녀, 마녀회의 수장. 대결계 이후 행방이 끊겼다.</p></div>
+    <div class="shead rv"><span class="no">06</span><span class="kind">Unsolved · 미결</span><h2>대마녀 아스포델</h2><p>샹타네트를 만들고 마녀회를 이끈 마녀. 대결계를 친 뒤로 그녀를 본 사람이 없다.</p></div>
     <div class="case rv">
       <div class="folder">
         <div class="lbl"><span>수용 기록부 제 00 호</span><span>미결</span></div>
@@ -881,10 +902,31 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
   </div>
 </section>
 
-<!-- 07 색인 -->
+<!-- 07 업무 -->
+<section id="duty">
+  <div class="wrap">
+    <div class="shead rv"><span class="no">07</span><span class="kind">Duty · 업무</span><h2>아침 우편 심사</h2><p>관리인의 하루는 등대 문 밑으로 밀려 들어온 청구서로 시작한다.</p></div>
+    <div class="duty rv">
+      <div class="pile" aria-hidden="true">
+        <div class="pc" style="--c:#b9c4ff"><div class="k"><span>SH-1204 · CLAIM</span><span>에투알</span></div><b>검술 대련 상대</b><div class="w"><img src="img/face/aconite.webp" alt="" loading="lazy">복수의 아코니트</div><span class="st" style="color:#3d4a6b">기각</span></div>
+        <div class="pc" style="--c:#7fd6b2"><div class="k"><span>SH-1205 · CLAIM</span><span>리에르</span></div><b>빈 섬에서 노래 한 곡</b><div class="w"><img src="img/face/mandragora.webp" alt="" loading="lazy">비명의 만드라고라</div><span class="st" style="color:#9a5a1c">조건부</span></div>
+        <div class="pc" style="--c:#b49cf0"><div class="k"><span>SH-1206 · CLAIM</span><span>슈에트</span></div><b>관리인 서명 다시 받기</b><div class="w"><img src="img/face/clematis.webp" alt="" loading="lazy">악약의 클레마티스</div><span class="st" style="color:#a3352f">허가</span></div>
+      </div>
+      <div class="doc">
+        <div class="dh"><span>SH-007 · 업무 지시</span><span>담당: 관리인</span><span>매일 아침</span></div>
+        <p>마녀들은 계약서 조항을 근거로 이런저런 청구서를 보낸다. 손을 빌려 달라는 부탁부터 문양을 풀어 달라는 요구까지 가지가지다.</p>
+        <p>허가하든 기각하든 조항을 덧붙여 허가하든 관리인 마음이다. 다만 마녀들은 결과에 꼭 한마디씩 한다. 쌓인 마음이 깊어지면 고백할 날도 온다.</p>
+        <p>너그럽게 다 들어주다 보면 대결계가 흔들린다. 그 사이에서 줄을 타는 게 관리인의 일이다.</p>
+        <div class="go"><a class="toon-open" href="claim.html"><span class="ic" aria-hidden="true"></span><span><b>청구서 심사 시작하기</b><small>하루 여섯 장 · 미니게임</small></span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 색인 -->
 <section id="glossary">
   <div class="wrap">
-    <div class="shead rv"><span class="no">07</span><span class="kind">Index · 용어</span><h2>색인</h2><p>이 기록 보관함에 자주 나오는 낱말.</p></div>
+    <div class="shead rv"><span class="no">08</span><span class="kind">Index · 용어</span><h2>색인</h2><p>읽다가 막히는 말이 있으면 여기서 찾으면 된다.</p></div>
     <dl class="index rv" id="gl"></dl>
   </div>
 </section>
@@ -941,7 +983,7 @@ var IMAGES=['barrier','office','star-tower'];
 
 /* 협약 조항: [제목, 본문] */
 var ARTICLES=[
-  ['관리인','샹델 섬 등대에 보관된 이 협약서에 [[이름을 적은 인간]]을 관리인이라 한다. 관리인은 한 시기에 [[한 명뿐]]이다.'],
+  ['관리인','샹델 섬 등대에 보관된 이 계약서에 [[이름을 적은 인간]]을 관리인이라 한다. 관리인은 한 시기에 [[한 명뿐]]이다.'],
   ['해의 금지','제도의 마녀는 관리인에게 [[직접적인 해]]를 가하지 아니한다.'],
   ['다툼의 금지','마녀는 관리인의 허가 없이 다른 마녀와 다투지 아니한다. [[서열을 정하는 일]] 또한 다툼으로 본다.'],
   ['제도의 경계','마녀는 관리인의 허가 없이 [[제도를 떠나지]] 아니한다.'],
@@ -1115,10 +1157,10 @@ var WITCHES=[
 
 /* 색인: [낱말, 뜻] */
 var GLOSSARY=[
-  ['샹타네트 제도','남방 바다 한가운데 다섯 개의 큰 섬과 작은 암초섬들. 인간에게는 마녀의 유배지, 마녀에게는 [[피난처]].'],
+  ['샹타네트 제도','남방 바다 한가운데 다섯 개의 큰 섬과 작은 암초섬들. 인간에게는 마녀의 유배지, 마녀에게는 [[피난처]]. 이름은 아스포델이 붙였다. 어느 나라 말에도 없는 낱말이라 뜻은 그녀만 안다.'],
   ['아스포델','샹타네트를 만든 대마녀이자 마녀회의 수장. 대결계 이후 소재 불명.'],
   ['마녀회','아스포델이 만든 점조직. 서신을 받고 섬에 모인 이름난 마녀들. 제도의 마녀는 거의 모두 마녀회에 속한다.'],
-  ['관리인','협약서에 이름을 적은 인간. 한 시기에 한 명뿐이며, [[지금은 당신]]이다.'],
+  ['관리인','계약서에 이름을 적은 인간. 한 시기에 한 명뿐이며, [[지금은 당신]]이다.'],
   ['샹타네트 협약','아스포델이 마녀들을 대표해 대륙과 맺은 열두 조의 약속. [[맺은 자도 깰 수 없다]].'],
   ['대결계','아스포델이 다섯 섬의 결계석을 이어 제도 전체에 친 결계. 무장한 자는 넘을 수 없다. 지금 조금씩 흔들리고 있다.'],
   ['결계석','아스포델이 다섯 섬에 하나씩 세운 돌. 처음에는 섬마다 작은 결계를 쳤고, 지금은 하나로 이어져 대결계를 떠받친다. 협약에 따라 관리인만이 힘을 채울 수 있고, [[일요일 자정]]마다 힘이 비워진다.'],
@@ -1126,11 +1168,14 @@ var GLOSSARY=[
   ['청구서','마녀가 협약에 따라 관리인의 허가나 협조를 요구하며 내는 서류. 관리인이 서명하면 적힌 범위와 기한만큼 [[문양이 느슨해진다]].'],
   ['마녀명','마녀로 거듭날 때 얻은 본래 이름. 길고 낯설어 인간은 [[이름인 줄 모른다]]. 마녀들끼리 일부 알고 있지만 잘 부르지 않는다.'],
   ['칭호','인간이 마녀의 이름 앞에 붙인 말. 꽃말 가운데 가장 나쁜 것을 골랐고, 마땅한 것이 없으면 좋은 꽃말을 뒤집거나 꽃의 전설과 이름에서 가져왔다. 이름과 함께 본명이 아닌 일종의 예명이다. 마녀들끼리는 쓰지 않는다.'],
+  ['악약','클레마티스의 칭호. 그녀와 맺은 약속은 어긴 쪽이 대가를 치를 때까지 풀리지 않아서, 인간들은 그것을 [[나쁜 약속]]이라 불렀다.'],
   ['숨은 꽃말','기록에 적히지 않은 [[진짜 꽃말]]. 마녀의 진짜 모습은 그쪽에 있다.'],
   ['서열','강함에 따른 마녀들의 순위. [[1위는 비어 있다]]. 정하는 일도 다툼이다.'],
   ['별의 탑','에투알 섬 꼭대기, 아스포델이 별을 읽던 천문탑. [[안에서 봉인]]되어 있다.'],
   ['샹델의 등대','제도에서 유일하게 불을 밝히는 곳. 그 불빛이 [[결계의 중심]]이기도 하다.'],
   ['이송선','대륙에서 마녀와 관리인을 실어 오던 배. 대결계 이후 끊겼다.'],
+  ['교단','대륙의 종교 집단. 마녀를 이단으로 보고 쫓아 재판한다. 섬에 온 마녀 상당수가 교단 손에 잡혔다.'],
+  ['성기사단','교단의 무장 기사단. 마녀 토벌을 맡는다. 무장한 자는 대결계를 넘지 못해서 [[섬에는 오지 못한다]].'],
   ['수장형','죄인을 돌에 묶어 바다에 가라앉히는 형벌. 당신은 밧줄이 풀려 살아남았고, 판자에 매달려 이곳까지 떠내려왔다.']
 ];
 
@@ -1162,7 +1207,7 @@ var GLOSSARY=[
   else{$('#enter').addEventListener('click',enter);$('#enter').focus({preventScroll:true})}
 
   /* 상단 메뉴 */
-  var secs=[['pact','협약서'],['status','현황'],['keeper','관리인'],['chart','해도'],['registry','기록부'],['case','미결'],['glossary','색인']];
+  var secs=[['pact','계약서'],['status','현황'],['keeper','관리인'],['chart','해도'],['registry','기록부'],['case','미결'],['duty','업무'],['glossary','색인']];
   var ul=$('#links');
   secs.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<a class="l" href="#'+s[0]+'"><b>0'+(i+1)+'</b>'+s[1]+'</a>';ul.appendChild(li)});
   var ls=$$('#links a'),prog=$('#prog');
@@ -1289,7 +1334,7 @@ var GLOSSARY=[
       '<p class="ter"><b>지형</b> — '+esc(d.terrain)+'</p>'+
       '<div class="who"><span>거주</span>'+(who.length?who.map(function(w){return '<button type="button" data-w="'+w.k+'">'+esc(w.nm)+'</button>'}).join(''):'<i class="none">없음. 관리인 혼자.</i>')+'</div></div></div>';
   }
-  atlas.addEventListener('click',function(e){var b=e.target.closest('.pin');if(b)showIsle(b.dataset.k)});
+  atlas.addEventListener('click',function(e){var b=e.target.closest('.pin');if(!b)return;showIsle(b.dataset.k);var r=isle.getBoundingClientRect();if(r.top>innerHeight*.7||r.bottom<70)isle.scrollIntoView({behavior:'smooth',block:'start'})});
   isle.addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(b)openRec(b.dataset.w)});
   showIsle('chandelle');
 
