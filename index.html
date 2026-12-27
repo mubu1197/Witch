@@ -1059,6 +1059,48 @@ body[data-page=top] .pbg i{filter:none}
 body[data-page=top] .pbg::after{background:linear-gradient(180deg,rgba(7,11,20,.08) 0%,rgba(7,11,20,.12) 45%,rgba(7,11,20,.7) 88%,var(--sea) 100%),radial-gradient(ellipse at 22% 72%,rgba(3,5,10,.55),transparent 55%)}
 /* 첫 화면 배경은 늘리지 않는다 (확대 연출 없음) */
 body[data-page=top] .pbg i.on{inset:0;transform:none}
+.pgnav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:64px 0 8px}
+.pgnav a{display:inline-flex;align-items:center;height:48px;padding:0 24px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(10,15,26,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:16px;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s,transform .2s}
+.pgnav a.nx{margin-left:auto}
+.pgnav a:hover{border-color:rgba(233,192,122,.7);background:rgba(10,15,26,.65);transform:translateY(-2px)}
+@media(max-width:640px){.pgnav{margin-top:44px}.pgnav a{height:42px;padding:0 18px;font-size:15px}}
+.rec.v2 .sheet{scrollbar-width:thin;scrollbar-color:rgba(120,95,55,.5) transparent}
+.rec.v2 .sheet::-webkit-scrollbar{width:8px}
+.rec.v2 .sheet::-webkit-scrollbar-track{background:transparent}
+.rec.v2 .sheet::-webkit-scrollbar-thumb{background:rgba(120,95,55,.45);border-radius:8px}
+.tl-card .tl-step{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--ink2,rgba(60,40,20,.35))}
+.tl-card .tl-step button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 4px;border:0;background:none;color:var(--ink,#2a1d12);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.tl-card .tl-step button:last-child{align-items:flex-end;text-align:right}
+.tl-card .tl-step small{font-weight:400;font-size:12px;letter-spacing:.12em;color:var(--faint,#7b6a55)}
+.tl-card .tl-step button:hover{color:#8f2a1f}
+.kpop{position:fixed;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(260px,calc(100vw - 16px));padding:14px;border:1px solid var(--glass-line);border-radius:14px;background:rgba(10,15,26,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.5);animation:kpopIn .18s ease-out}
+.kpop label{font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.kpop div{display:flex;gap:6px}
+.kpop input{flex:1;min-width:0;height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px;outline:none}
+.kpop input:focus{border-color:rgba(233,192,122,.7)}
+.kpop button[type=submit]{height:38px;padding:0 16px;border:0;border-radius:99px;background:#e9c07a;color:#1b140a;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.kpop .undo{align-self:flex-start;padding:0;border:0;background:none;color:rgba(255,255,255,.55);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+@keyframes kpopIn{from{opacity:0;transform:translateY(-4px)}}
+/* 마녀 띠: 기록 카드 + 세로 초상 */
+.fstrip{position:relative;margin:-30px 0 64px}
+.fs-h{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:0 0 10px;font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.fs-h b{font-weight:400;color:rgba(255,255,255,.5);letter-spacing:.1em}
+.fs-view{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.fs-view.grab{cursor:grabbing}
+.fs-track{display:flex;align-items:center;gap:18px;width:max-content;padding:14px 10px 20px;will-change:transform}
+.fs-c{flex:none;display:flex;flex-direction:column;align-items:center;width:118px;padding:7px 7px 9px;border:0;background:#f3ead6;color:#2a1d12;font:inherit;cursor:inherit;box-shadow:0 10px 22px rgba(0,0,0,.5);transform:rotate(-2.2deg);transition:transform .25s}
+.fs-c:nth-child(even){transform:rotate(1.8deg)}
+.fs-c .f{display:block;width:104px;height:138px;overflow:hidden;filter:sepia(.12)}
+.fs-c .f img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.35);transform-origin:50% 30%;pointer-events:none}
+.fs-c .cap{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:7px}
+.fs-c .ep{font-size:11px;font-weight:700;letter-spacing:.04em;color:#8f2a1f;line-height:1.2}
+.fs-c b{font-family:var(--hand,inherit);font-size:16px;font-weight:700;line-height:1.15}
+.fs-c:hover{transform:rotate(0) translateY(-6px) scale(1.04)}
+@media(max-width:640px){.fstrip{margin:-20px 0 44px}.fs-c{width:100px}.fs-c .f{width:86px;height:116px}}
+.tl-n.ev .f{display:grid;place-items:center;background:radial-gradient(circle,#3a2f1e,#0b111d 72%);box-shadow:0 0 0 2px rgba(233,192,122,.75),0 0 0 7px rgba(6,10,18,.9),0 8px 18px rgba(0,0,0,.55)}
+.tl-n.ev .f i{width:18px;height:18px;transform:rotate(45deg);border:2px solid #e9c07a;background:rgba(233,192,122,.18)}
+.tl-n.ev b{color:#e9c07a}
+.tl-map.filt .tl-n.ev{opacity:.5}
 
 </style>
 <style id="sky">
@@ -1230,6 +1272,30 @@ body.sky-lock{overflow:hidden}
   .sky.deedon .who,.sky.deedon .song{display:none}
   .sky .jk .bt{font-size:12.5px}
 }
+/* 디스크 옆 정보 칸: 곡 목록 버튼과 음량을 바로 */
+.sky-orb.peek .cap,.sky-orb:hover .cap,.sky-orb:focus-within .cap{pointer-events:auto}
+.sky-orb .cap .ctr{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(233,192,122,.14)}
+.sky-orb .cap .list{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 8px;border:1px solid rgba(233,192,122,.4);border-radius:99px;background:rgba(233,192,122,.08);color:var(--sg);font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.sky-orb .cap .list svg{width:14px;height:14px;fill:currentColor}
+.sky-orb .cap .list:hover{background:rgba(233,192,122,.18);color:#fff3d8}
+.sky-orb .cap .mv{display:flex;align-items:center;gap:2px}
+.sky-orb .cap .mv button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:none;color:#9aa3b6;cursor:pointer}
+.sky-orb .cap .mv button:hover{color:#fff}
+.sky-orb .cap .mv svg{width:17px;height:17px;fill:currentColor}
+.sky-orb .cap .mv .voff,.sky-orb.muted .cap .mv .von{display:none}
+.sky-orb.muted .cap .mv .voff{display:inline}
+.sky-orb .cap input[type=range]{-webkit-appearance:none;appearance:none;width:84px;height:14px;margin:0;background:transparent;cursor:pointer}
+.sky-orb .cap input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--sg) var(--p,0%),rgba(255,255,255,.14) var(--p,0%))}
+.sky-orb .cap input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.14)}
+.sky-orb .cap input[type=range]::-moz-range-progress{height:2px;background:var(--sg)}
+.sky-orb .cap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4.5px;border-radius:50%;background:#fff3d8;box-shadow:0 0 8px var(--sg)}
+.sky-orb .cap input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#fff3d8}
+@media(hover:none){.sky-orb .cap .mv{display:none}}
+/* 곡 목록 화면: 낮은 화면에서도 재생·음량이 한눈에 들어오게. 재킷은 화면 높이에 맞춰 줄이고, 소개 글줄은 맨 아래로 */
+@media(min-width:821px){
+  .sky .jk{max-width:clamp(150px,calc(100vh - 430px),440px)}
+  .sky .now .line{order:9}
+}
 </style>
 <style id="pro">
 /* ============================================================
@@ -1367,6 +1433,16 @@ body.pr-lock{overflow:hidden}
 .pr .tx em{color:#ffcf6e;text-shadow:0 0 2px rgba(30,18,6,.95),0 1px 4px rgba(20,12,4,.85),0 0 14px rgba(0,0,0,.45)}
 /* 모바일: 협약서를 조금 작게, 위로 올려 아래 글줄과 겹치지 않게 */
 @media(max-width:640px){.pr .doc{top:33%;padding:24px 26px 22px}.pr .doc p{margin:7px 0}.pr .doc .la{margin-bottom:12px}.pr .doc .sig{margin-top:14px}}
+.pr .scroller{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pr .ff{position:absolute;left:50%;top:22px;z-index:7;transform:translateX(-50%);padding:6px 14px;border:1px solid rgba(233,192,122,.45);border-radius:99px;background:rgba(10,8,6,.55);color:#e9c07a;font-family:var(--type);font-size:12px;letter-spacing:.2em;opacity:0;transition:opacity .2s;pointer-events:none}
+.pr.fast .ff{opacity:1}
+.pr .bar{height:20px;background:none;cursor:pointer;touch-action:none}
+.pr .bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);transition:height .15s}
+.pr .bar i{position:absolute;left:0;bottom:0;height:3px;transition:height .15s}
+.pr .bar i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#ffe2a6;box-shadow:0 0 10px rgba(233,192,122,.8);transform:scale(0);transition:transform .15s}
+.pr .bar:hover::before,.pr .bar:hover i,.pr.seek .bar::before,.pr.seek .bar i{height:6px}
+.pr .bar:hover i::after,.pr.seek .bar i::after{transform:scale(1)}
+@media(hover:none){.pr .bar{height:28px}.pr .bar::before,.pr .bar i{height:4px}}
 </style>
 </head>
 <body class="locked paged">
@@ -1392,7 +1468,7 @@ body.pr-lock{overflow:hidden}
   <a class="brand" href="#top"><i></i>샹타네트</a>
   <ul id="links"></ul>
   <select class="lang" id="lang" aria-label="언어"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option><option value="zh-TW">繁體中文</option><option value="es">Español</option></select>
-  <a class="kchip" href="#pact" title="협약서 서명"><span class="t">관리인</span><b id="kname">미서명</b></a>
+  <a class="kchip" href="#sig" title="관리인 서명" role="button"><span class="t">관리인</span><b id="kname">미서명</b></a>
   <div class="prog" id="prog"></div>
 </nav>
 
@@ -1418,13 +1494,14 @@ body.pr-lock{overflow:hidden}
 
 <!-- 표류 -->
 <section id="drift">
+  <div class="fstrip" id="fstrip" aria-label="샹타네트의 마녀들"><p class="fs-h"><span>샹타네트의 마녀</span><b></b></p><div class="fs-view"><div class="fs-track" id="fsTrack"></div></div></div>
   <div class="wrap">
     <div class="intake" id="intake">
       <p class="tw">대륙에서 멀리 떨어진 남방 바다 한가운데, <mark class="kw">마녀들이 유배되는 다섯 개의 섬</mark>이 있다.</p>
-      <p class="tw"><mark class="kw">수장형</mark>을 받고 바다를 떠돌던 당신은 이곳에 떠밀려 왔다. 숨이 붙어 있는지도 알 수 없는 몸을, <mark class="kw">마녀들이 건져 올려</mark> 등대로 끌고 갔다.</p>
-      <p class="tw">이름은 젖은 외투 안감에 수놓여 있었다. 누군가 그것을 <mark class="kw">협약서</mark>에 옮겨 적었고, 누군가는 축 늘어진 <mark class="kw">당신의 검지</mark>를 잉크병에 담가 서명란 위로 끌고 갔다.</p>
+      <p class="tw"><mark class="kw">수장형</mark>을 받고 바다를 떠돌던 당신은 이곳에 떠밀려 왔다. 숨이 붙어 있는지도 알 수 없는 몸을, 마녀들이 건져 올려 등대로 끌고 갔다.</p>
+      <p class="tw">이름은 젖은 외투 안감에 수놓여 있었다. 누군가 그것을 <mark class="kw">협약서</mark>에 옮겨 적었고, 누군가는 축 늘어진 당신의 검지를 잉크병에 담가 서명란 위로 끌고 갔다.</p>
       <p class="say tw">“이 정도면 본인 서명이지.”</p>
-      <p class="tw">당신이 눈을 뜬 것은 잉크가 다 마른 뒤였다. 오래 비어 있던 <mark class="kw">관리인 자리</mark>에는 이미 <mark class="kw">당신의 이름</mark>이 적혀 있었다.</p>
+      <p class="tw">당신이 눈을 뜬 것은 잉크가 다 마른 뒤였다. 오래 비어 있던 <mark class="kw">관리인 자리</mark>에는 이미 당신의 이름이 적혀 있었다.</p>
     </div>
     <div class="toon-cta rv"><button type="button" class="toon-open" id="toonOpen"><span class="ic" aria-hidden="true"></span><span><b>첫 이야기, 웹툰으로 보기</b><small>등대에서 눈을 뜨기까지</small></span></button></div>
   </div>
@@ -1438,7 +1515,7 @@ body.pr-lock{overflow:hidden}
       <div class="dh"><span>SH-001 · 협약 원본</span><span>보관: 샹델 섬 등대</span><span>효력: 영구 (제12조)</span></div>
       <div class="seal" aria-hidden="true">A</div>
       <div class="title"><h3>샹타네트 협약</h3><small>Le Pacte de Chantanette</small></div>
-      <p class="pre">대륙의 왕관을 쓴 자들과, 제도의 마녀들을 대표하는 <mark class="kw">아스포델</mark>은 다음과 같이 약속한다. 이 약속의 문장은 <mark class="kw">클레마티스</mark>가 다듬었으며, 별과 바다가 그 증인이 된다.</p>
+      <p class="pre">대륙의 왕관을 쓴 자들과, 제도의 마녀들을 대표하는 <mark class="kw">아스포델</mark>은 다음과 같이 약속한다. 이 약속의 문장은 클레마티스가 다듬었으며, 별과 바다가 그 증인이 된다.</p>
       <ol class="arts" id="articles"></ol>
       <div class="sigs">
         <div class="sig"><label>마녀들을 대표하여</label><div class="line"><span class="name asph">Asphodel</span></div></div>
@@ -1458,8 +1535,8 @@ body.pr-lock{overflow:hidden}
       <figure class="slot" data-img="barrier" data-cap="조금씩 흔들리는 대결계"></figure>
       <ol>
         <li><b>서열 1위 공석</b><p>아스포델이 사라진 뒤 정점이 비었다. 협약 3조와 11조 때문에 관리인이 없는 동안 서열 다툼은 막혀 있었다. 관리인이 서명한 순간, 멈춰 있던 <mark class="kw">서열 싸움이 다시 움직이기 시작한다</mark>.</p></li>
-        <li><b>흔들리는 결계</b><p><mark class="kw">대결계가 조금씩 약해지고</mark> 있다. 마녀들은 관리인이 없어 결계석에 힘이 채워지지 않은 탓이라 여긴다. 그래서 떠내려온 인간을 그렇게 급하게 건져 서명시켰다. <mark class="kw">진짜 이유를 아는 마녀는 없다</mark>.</p></li>
-        <li><b>관리인 공석</b><p>마지막 관리인이 사표를 내고 떠난 뒤로 자리가 비어 있었다. 관리 사무소에는 <mark class="kw">밀린 청구서</mark>가 쌓여 있고, 몇몇 결계석은 <mark class="kw">몇 년째 힘이 채워지지 않았다</mark>.</p></li>
+        <li><b>흔들리는 결계</b><p><mark class="kw">대결계가 조금씩 약해지고</mark> 있다. 마녀들은 관리인이 없어 결계석에 힘이 채워지지 않은 탓이라 여긴다. 그래서 떠내려온 인간을 그렇게 급하게 건져 서명시켰다. 진짜 이유를 아는 마녀는 없다.</p></li>
+        <li><b>관리인 공석</b><p>마지막 관리인이 사표를 내고 떠난 뒤로 자리가 비어 있었다. 관리 사무소에는 <mark class="kw">밀린 청구서</mark>가 쌓여 있고, 몇몇 결계석은 몇 년째 힘이 채워지지 않았다.</p></li>
         <li><b>이송 중단</b><p>대결계 이후 이송선이 들어오지 못한다. 마녀들 말로는 자기들이 아는 마녀는 거의 다 들어왔다고 한다. 바꿔 말하면, <mark class="kw">아직 밖에 남은 마녀가 있다</mark>.</p></li>
       </ol>
     </div>
@@ -1485,7 +1562,7 @@ body.pr-lock{overflow:hidden}
           <div class="row"><span>전문 지식</span><b>없음. 결계석도 등대도 모른다.</b></div>
           <div class="row"><span>귀환</span><b>불가. 돌아가 봐야 죄인이다.</b></div>
         </div>
-        <p class="note">관리인을 만드는 것은 물건이 아니라 <mark class="kw">협약서의 서명</mark>이다. 서명한 순간부터 관리인의 허가는 말 한마디로도 효력을 갖는다. 협약이 관리인에게 주는 능력은 단 하나, <mark class="kw">결계석에 힘을 채우는 것</mark>뿐이다.</p>
+        <p class="note">관리인을 만드는 것은 물건이 아니라 협약서의 서명이다. 서명한 순간부터 관리인의 허가는 말 한마디로도 효력을 갖는다. 협약이 관리인에게 주는 능력은 단 하나, <mark class="kw">결계석에 힘을 채우는 것</mark>뿐이다.</p>
         <figure class="slot" data-img="office" data-cap="관리 사무소. 밀린 청구서가 산더미다."></figure>
       </div>
       <div class="doc todo">
@@ -1508,9 +1585,9 @@ body.pr-lock{overflow:hidden}
         <div class="lg-h"><span>Legend · 범례</span><span>축척 미상</span></div>
         <ol class="lg-list" id="lgList"></ol>
         <dl class="lg-note">
-          <div><dt>결계석</dt><dd>섬마다 하나씩, 모두 다섯 개. 하나로 이어져 <mark class="kw">대결계를 떠받친다</mark>. <mark class="kw">일요일 자정</mark>이면 전부 바닥난다.</dd></div>
-          <div><dt>모래톱 길</dt><dd><mark class="kw">썰물 때만</mark> 샹델과 에투알 사이에 드러난다. <mark class="kw">배 없이 건너는 유일한 길</mark>.</dd></div>
-          <div><dt>뱃길</dt><dd>슈에트는 샹델에서 <mark class="kw">가장 멀고</mark>, 폭풍이 잦아 자주 끊긴다.</dd></div>
+          <div><dt>결계석</dt><dd>섬마다 하나씩, 모두 다섯 개. 하나로 이어져 대결계를 떠받친다. <mark class="kw">일요일 자정</mark>이면 전부 바닥난다.</dd></div>
+          <div><dt>모래톱 길</dt><dd><mark class="kw">썰물 때만</mark> 샹델과 에투알 사이에 드러난다. 배 없이 건너는 유일한 길.</dd></div>
+          <div><dt>뱃길</dt><dd>슈에트는 샹델에서 가장 멀고, 폭풍이 잦아 자주 끊긴다.</dd></div>
         </dl>
         <p class="lg-route">결계석 순회는 <b>배로 제도 전체를 도는 여정</b>이다.</p>
       </aside>
@@ -1522,7 +1599,7 @@ body.pr-lock{overflow:hidden}
 <!-- 사고 연대표 -->
 <section id="timeline">
   <div class="wrap">
-    <div class="shead rv"><span class="no">05</span><span class="kind">Chronicle · 연대표</span><h2>사고 연대표</h2><p>마녀들이 대륙에서 사고를 치고 이 섬에 들어온 순서. 가장 오래된 사고에서 출발해 길을 따라가면, 마지막 칸에 당신이 있습니다.</p></div>
+    <div class="shead rv"><span class="no">05</span><span class="kind">Chronicle · 연대표</span><h2>사고 연대표</h2><p>마녀들이 대륙에서 사고를 치고 이 섬에 들어온 순서. 해는 아스포델이 섬에 들어온 해를 0년으로 세는 제도력으로 적었습니다. 길을 따라가면, 마지막 칸에 당신이 있습니다.</p></div>
     <div class="tl-board rv">
       <div class="tl-chips" id="tlChips" role="group" aria-label="섬별로 보기"></div>
       <div class="tl-map" id="tlMap"><svg class="tl-svg" id="tlSvg" aria-hidden="true"><path class="base"/><path class="dots"/><path class="lit"/></svg></div>
@@ -1551,9 +1628,9 @@ body.pr-lock{overflow:hidden}
       </div>
       <div class="txt">
         <h3>이름은 숨겨져 있지 않다</h3>
-        <p>마녀에게는 마녀로 거듭날 때 얻은 본래 이름, <mark class="kw">마녀명</mark>이 있다. 길고 낯선 이름이라 인간의 귀에는 이름처럼 들리지 않는다. 마녀가 대놓고 말해도 인간들은 그것이 <mark class="kw">이름인 줄 모른다</mark>.</p>
-        <p>마녀명이 길다 보니 마녀들끼리도 서로를 <mark class="kw">꽃 이름</mark>으로 부른다. 다만 <mark class="kw">칭호는 쓰지 않고</mark>, 관리인이 기록부대로 칭호를 부르면 싫어하거나 비웃는다.</p>
-        <p>기록지마다 <mark class="kw">지워진 칸</mark>이 하나 있다. 인간들이 고르지 않은 다른 꽃말, 마녀의 <mark class="kw">진짜 모습</mark>에 더 가까운 쪽이다.</p>
+        <p>마녀에게는 마녀로 거듭날 때 얻은 본래 이름, <mark class="kw">마녀명</mark>이 있다. 길고 낯선 이름이라 인간의 귀에는 이름처럼 들리지 않는다. 마녀가 대놓고 말해도 인간들은 그것이 이름인 줄 모른다.</p>
+        <p>마녀명이 길다 보니 마녀들끼리도 서로를 <mark class="kw">꽃 이름</mark>으로 부른다. 다만 칭호는 쓰지 않고, 관리인이 기록부대로 칭호를 부르면 싫어하거나 비웃는다.</p>
+        <p>기록지마다 <mark class="kw">지워진 칸</mark>이 하나 있다. 인간들이 고르지 않은 다른 꽃말, 마녀의 진짜 모습에 더 가까운 쪽이다.</p>
         <div class="stamps"><span><i class="stamp">마 녀 회</i>서신을 받고 섬에 모인 마녀</span></div>
       </div>
     </div>
@@ -1585,9 +1662,9 @@ body.pr-lock{overflow:hidden}
         <button type="button" class="theme" data-play="asphodel" style="--d:#6d5aa8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span> 테마곡 듣기</span></button>
         <div class="f"><span>마녀명</span><div><b style="font-family:var(--serif);letter-spacing:.04em">오르솔리안테마리스</b> <small style="display:inline-block;margin-left:4px;font-style:italic;font-size:13px;color:var(--faint)">Orsolianthemaris</small></div></div>
         <div class="f"><span>나이</span><div>2971세</div></div>
-        <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 <mark class="kw">최초의 마녀</mark>. 인간들에게 이 섬은 마녀들이 최후를 맞는 곳이고, 그녀는 그 끝에서 마녀들을 기다리는 자다. 그래서 <mark class="kw">종언</mark>이라는 칭호가 붙었다.</div></div>
-        <div class="f"><span>마녀들이 아는 것</span><div><mark class="kw">마녀회를 만들고</mark> 서신을 보내 마녀들을 이 섬으로 불러 모은 장본인. 샹타네트는 그녀가 만든 <mark class="kw">피난처</mark>이고, 인간들과 <mark class="kw">협약</mark>을 맺은 것도 그녀다.</div></div>
-        <div class="f"><span>섬에서의 모습</span><div>에투알 섬 별의 탑에서 오랫동안 제도를 사실상 다스렸다. 서열을 세우고 분쟁을 잠재웠다. 마녀들에게 그녀는 <mark class="kw">여왕이자 어머니</mark>이고, 몇몇에게는 <mark class="kw">원수</mark>다.</div></div>
+        <div class="f"><span>인간의 기록</span><div>마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 <mark class="kw">최초의 마녀</mark>. 인간들에게 이 섬은 마녀들이 최후를 맞는 곳이고, 그녀는 그 끝에서 마녀들을 기다리는 자다. 그래서 종언이라는 칭호가 붙었다.</div></div>
+        <div class="f"><span>마녀들이 아는 것</span><div>마녀회를 만들고 서신을 보내 마녀들을 이 섬으로 불러 모은 장본인. 샹타네트는 그녀가 만든 <mark class="kw">피난처</mark>이고, 인간들과 협약을 맺은 것도 그녀다.</div></div>
+        <div class="f"><span>섬에서의 모습</span><div>에투알 섬 별의 탑에서 오랫동안 제도를 사실상 다스렸다. 서열을 세우고 분쟁을 잠재웠다. 마녀들에게 그녀는 여왕이자 어머니이고, 몇몇에게는 <mark class="kw">원수</mark>다.</div></div>
         <div class="f"><span>현재</span><div>대결계 이후 모습을 감췄다. 별의 탑은 <mark class="kw">안에서 봉인</mark>되어 있다. 대부분의 마녀는 그녀가 떠났거나 죽었다고 생각한다.</div></div>
         <p class="hand memo">봉인이 안에서 걸려 있다면…<br>그녀는 아직 탑 안에 있다는 뜻 아닐까?<small>— 전임 관리인의 메모</small></p>
       </div>
@@ -1657,35 +1734,35 @@ var IMAGES=['barrier','office','star-tower'];
 var ARTICLES=[
   ['관리인','샹델 섬 등대에 보관된 이 협약서에 [[이름을 적은 인간]]을 관리인이라 한다. 관리인은 한 시기에 [[한 명뿐]]이다.'],
   ['해의 금지','제도의 마녀는 관리인에게 [[직접적인 해]]를 가하지 아니한다.'],
-  ['다툼의 금지','마녀는 관리인의 [[허가 없이]] 다른 마녀와 다투지 아니한다. [[서열을 정하는 일]] 또한 다툼으로 본다.'],
+  ['다툼의 금지','마녀는 관리인의 허가 없이 다른 마녀와 다투지 아니한다. [[서열을 정하는 일]] 또한 다툼으로 본다.'],
   ['제도의 경계','마녀는 관리인의 허가 없이 [[제도를 떠나지]] 아니한다.'],
-  ['문양','이 협약은 마녀의 몸에 [[문양으로 새겨진다]]. 문양은 [[관리인의 허가로만]] 느슨해지거나 조여진다.'],
-  ['협조의 의무','관리인은 마녀의 [[합당한 요구]]에 협조하여야 한다.'],
-  ['관리인의 직무','관리인은 샹델 섬의 등대와 항구를 돌보고, 제도의 [[결계석에 매주 한 번 힘을 채운다]]. 이 직무는 [[마녀가 대신할 수 없다]].'],
-  ['거처의 존중','관리인은 마녀의 거처에 [[청함 없이]] 들어가지 아니한다.'],
-  ['대륙의 의무','대륙은 [[무장한 자]]를 제도에 보내지 아니하며, 제도에 보낸 마녀를 [[다시 데려가지]] 아니한다.'],
-  ['사임','관리인은 [[스스로]] 그 직을 내려놓을 수 있다. 마녀는 관리인을 [[물릴 수 없다]].'],
-  ['공백','관리인이 없는 동안에도 이 협약은 유효하다. 다만 관리인의 허가를 요하는 일은 [[모두 허가되지 아니한 것]]으로 본다.'],
+  ['문양','이 협약은 마녀의 몸에 문양으로 새겨진다. 문양은 [[관리인의 허가로만]] 느슨해지거나 조여진다.'],
+  ['협조의 의무','관리인은 마녀의 합당한 요구에 협조하여야 한다.'],
+  ['관리인의 직무','관리인은 샹델 섬의 등대와 항구를 돌보고, 제도의 [[결계석에 매주 한 번 힘을 채운다]]. 이 직무는 마녀가 대신할 수 없다.'],
+  ['거처의 존중','관리인은 마녀의 거처에 청함 없이 들어가지 아니한다.'],
+  ['대륙의 의무','대륙은 무장한 자를 제도에 보내지 아니하며, 제도에 보낸 마녀를 [[다시 데려가지]] 아니한다.'],
+  ['사임','관리인은 스스로 그 직을 내려놓을 수 있다. 마녀는 관리인을 [[물릴 수 없다]].'],
+  ['공백','관리인이 없는 동안에도 이 협약은 유효하다. 다만 관리인의 허가를 요하는 일은 모두 허가되지 아니한 것으로 본다.'],
   ['효력','이 협약은 제도에 마녀가 한 명이라도 남아 있는 한 유효하며, 이를 [[맺은 자도 깰 수 없다]].']
 ];
 
 /* 연혁: [시기, 제목, 내용] */
 var HISTORY=[
-  ['i. 결성','마녀회','인간 사회에 섞여 살던 아스포델은 마녀를 배척하는 인간들에게 질렸다. 인간 세계를 날려 버리면 문명을 누릴 수 없고, 나라를 잠식하는 건 귀찮았다. 그래서 이름난 마녀들을 엮어 점조직 [[「마녀회」]]를 만들었다. 인간의 방해 없이 연구하며 [[편히 살자]]는 것이 그 취지였다.'],
-  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 마녀회 동료들에게 [[서신을 보냈다]]. 서신을 받은 마녀들은 [[일부러 잡혀 주거나]] 제 발로 이송선에 올랐다. 그들은 버려진 옛 마을들을 마법으로 고쳐 짓고 섬마다 살림을 차렸다. 아스포델은 섬마다 결계석을 하나씩 세워 인간의 배와 바다의 짐승이 함부로 들지 못하게 했다. 인간들이 감옥이라 믿은 그 섬은 사실 마녀들이 [[스스로 고른 피난처]]였다.'],
-  ['iii. 협약','관리인 파견','대륙에서 샹타네트를 위험하게 보는 눈이 생기자, 아스포델은 인간들의 불안을 덜어 주는 선에서 협약을 맺었다. 그 중심에는 결계석이 있었다. 결계석에 힘을 채우는 일을 [[인간 관리인]]에게 맡기면 마녀들이 결계를 멋대로 키울 수 없다는 것이 대륙의 계산이었다. 대륙은 담력과 지식과 기술을 갖춘 관리인을 꾸준히 보냈다. 그러나 누구도 [[1년을 버티지 못하고]] 사직했다.'],
-  ['iv. 불안','샹타네트 위험론','관리인이 줄줄이 떠나자 불안은 다시 커졌다. 대륙에서 가장 위험한 마녀들이 한곳에 모여 있는데 [[지켜보는 사람조차 없다]]는 것이다. 그들이 손을 잡으면 어떻게 되느냐는 말이 퍼졌고, [[샹타네트를 쳐야 한다]]는 목소리가 커졌다.'],
-  ['v. 결계','대결계','아스포델은 사력을 다해 다섯 섬의 결계석을 하나로 잇고 [[제도 전체를 덮는 결계]]를 쳤다. 무장한 세력은 넘을 수 없지만, 마녀들의 바깥 활동까지 막는 [[양날의 검]]이었다. [[이송선도 끊겼다]].'],
-  ['vi. 지금','아스포델의 실종','대결계 이후 아스포델은 모습을 감췄다. 그녀의 탑은 [[안에서 봉인]]되었고, 결계석에 힘을 채울 관리인도 오지 않았다. 그날부터 [[결계가 조금씩 흔들리기]] 시작했다.']
+  ['i. 결성','마녀회','인간 사회에 섞여 살던 아스포델은 마녀를 배척하는 인간들에게 질렸다. 인간 세계를 날려 버리면 문명을 누릴 수 없고, 나라를 잠식하는 건 귀찮았다. 그래서 이름난 마녀들을 엮어 점조직 [[「마녀회」]]를 만들었다. 인간의 방해 없이 연구하며 편히 살자는 것이 그 취지였다.'],
+  ['ii. 유배','스스로 걸어 들어간 섬','먼저 샹타네트에 들어간 아스포델은 “마녀를 샹타네트로 보내자”는 소문을 흘리고, 마녀회 동료들에게 서신을 보냈다. 서신을 받은 마녀들은 [[일부러 잡혀 주거나]] 제 발로 이송선에 올랐다. 그들은 버려진 옛 마을들을 마법으로 고쳐 짓고 섬마다 살림을 차렸다. 아스포델은 섬마다 결계석을 하나씩 세워 인간의 배와 바다의 짐승이 함부로 들지 못하게 했다. 인간들이 감옥이라 믿은 그 섬은 사실 마녀들이 스스로 고른 피난처였다.'],
+  ['iii. 협약','관리인 파견','대륙에서 샹타네트를 위험하게 보는 눈이 생기자, 아스포델은 인간들의 불안을 덜어 주는 선에서 협약을 맺었다. 그 중심에는 결계석이 있었다. 결계석에 힘을 채우는 일을 인간 관리인에게 맡기면 마녀들이 결계를 멋대로 키울 수 없다는 것이 대륙의 계산이었다. 대륙은 담력과 지식과 기술을 갖춘 관리인을 꾸준히 보냈다. 그러나 누구도 [[1년을 버티지 못하고]] 사직했다.'],
+  ['iv. 불안','샹타네트 위험론','관리인이 줄줄이 떠나자 불안은 다시 커졌다. 대륙에서 가장 위험한 마녀들이 한곳에 모여 있는데 지켜보는 사람조차 없다는 것이다. 그들이 손을 잡으면 어떻게 되느냐는 말이 퍼졌고, [[샹타네트를 쳐야 한다]]는 목소리가 커졌다.'],
+  ['v. 결계','대결계','아스포델은 사력을 다해 다섯 섬의 결계석을 하나로 잇고 제도 전체를 덮는 결계를 쳤다. 무장한 세력은 넘을 수 없지만, 마녀들의 바깥 활동까지 막는 [[양날의 검]]이었다. 이송선도 끊겼다.'],
+  ['vi. 지금','아스포델의 실종','대결계 이후 아스포델은 모습을 감췄다. 그녀의 탑은 안에서 봉인되었고, 결계석에 힘을 채울 관리인도 오지 않았다. 그날부터 [[결계가 조금씩 흔들리기]] 시작했다.']
 ];
 
 /* 관리인 업무: [이름, 근거, 내용, 마녀와 엮이는 지점(손글씨 메모)] */
 var DUTIES=[
-  ['결계석 충전','제7조','결계석의 힘은 [[일요일 자정]]마다 비워진다. 그 전에 [[다섯 섬의 결계석을 모두]] 돌며 힘을 채운다. 마녀가 대신할 수 없다.','여러 섬을 돌아다닐 이유. 누가 손댄 흔적이 있으면 단서다.'],
+  ['결계석 충전','제7조','결계석의 힘은 [[일요일 자정]]마다 비워진다. 그 전에 다섯 섬의 결계석을 모두 돌며 힘을 채운다. 마녀가 대신할 수 없다.','여러 섬을 돌아다닐 이유. 누가 손댄 흔적이 있으면 단서다.'],
   ['등대와 항구','제7조','샹델 섬의 [[등대 불]]을 지키고 항구를 보수한다.','아무것도 모른다. 배우려면 누군가를 찾아가야 한다.'],
-  ['다툼 허가','제3조','마녀끼리 겨루거나 서열을 다투려면 [[허가]]를 내린다. 무엇이 다툼인지도 가린다.','“이건 다툼이 아니라 친선이에요.” — 매번 듣는 말'],
-  ['문양 조정','제5조','청구서에 서명하면 적힌 범위와 기한만큼 [[문양이 느슨해진다]]. 허가를 넘거나 협약을 어긴 마녀의 문양은 [[조일 수 있다]].','마녀는 말로 받아 내 빈틈을 늘리려 하고, 관리인은 서면으로 묶으려 한다.'],
-  ['협조','제6조','마녀의 [[합당한 요구]]에 따른다.','합당한지는 누가 정하지? 관심 없던 마녀들도 이때는 온다.'],
+  ['다툼 허가','제3조','마녀끼리 겨루거나 서열을 다투려면 허가를 내린다. 무엇이 다툼인지도 가린다.','“이건 다툼이 아니라 친선이에요.” — 매번 듣는 말'],
+  ['문양 조정','제5조','청구서에 서명하면 적힌 범위와 기한만큼 [[문양이 느슨해진다]]. 허가를 넘거나 협약을 어긴 마녀의 문양은 조일 수 있다.','마녀는 말로 받아 내 빈틈을 늘리려 하고, 관리인은 서면으로 묶으려 한다.'],
+  ['협조','제6조','마녀의 합당한 요구에 따른다.','합당한지는 누가 정하지? 관심 없던 마녀들도 이때는 온다.'],
   ['출도 허가','제4조','제도를 떠나겠다는 청구를 [[허가하거나 물린다]].','허가해도 결계 때문에 못 나간다. 그래도 받아 두려는 마녀가 있다.'],
   ['수용 기록부 열람','관례','죄목, 이송 경위, [[전임 관리인의 메모]]를 열람한다.','기록과 마녀의 말이 다를 때 파고들 것.']
 ];
@@ -1693,25 +1770,25 @@ var DUTIES=[
 /* 다섯 섬. x, y는 해도 위 표시 위치(%), c는 밤바다 위 색, d는 종이 위 색 */
 var ISLES={
   chandelle:{ko:'샹델',fr:'Chandelle',mean:'촛불',role:'관리인의 섬',tone:'조용함, 쓸쓸함',c:'#f3b45a',d:'#94570f',x:13,y:84.5,
-    lead:'관리인이 사는 섬. 제도에서 [[등대가 있는 곳은 여기뿐]]이고, 그 불이 [[결계의 중심]]이다.',
-    places:['등대, 관리 사무소, 항구, 관리인 관저가 있다. 사무소에는 처리하지 못한 [[청구서가 쌓여]] 있다.','[[마녀는 살지 않는다]]. 볼일이 있을 때만 건너온다.','관저에는 [[전임 관리인들의 물건]]이 남아 있다. 서랍 속 일지, 벽의 낙서, 다 쓰지 못한 사표 같은 것들이다.'],
-    terrain:'제도 남서쪽 끝의 작은 섬. 등대가 바깥 바다 쪽을 비추고 있어서, 바다를 떠도는 것은 대개 이 섬에 먼저 닿는다. 에투알과는 얕은 바다로 떨어져 있고, 썰물 때 [[모래톱 길]]이 드러난다. 관리인이 [[배 없이]] 다른 섬에 갈 수 있는 길은 이것 하나다.'},
+    lead:'관리인이 사는 섬. 제도에서 등대가 있는 곳은 여기뿐이고, 그 불이 [[결계의 중심]]이다.',
+    places:['등대, 관리 사무소, 항구, 관리인 관저가 있다. 사무소에는 처리하지 못한 [[청구서가 쌓여]] 있다.','마녀는 살지 않는다. 볼일이 있을 때만 건너온다.','관저에는 전임 관리인들의 물건이 남아 있다. 서랍 속 일지, 벽의 낙서, 다 쓰지 못한 사표 같은 것들이다.'],
+    terrain:'제도 남서쪽 끝의 작은 섬. 등대가 바깥 바다 쪽을 비추고 있어서, 바다를 떠도는 것은 대개 이 섬에 먼저 닿는다. 에투알과는 얕은 바다로 떨어져 있고, 썰물 때 [[모래톱 길]]이 드러난다. 관리인이 배 없이 다른 섬에 갈 수 있는 길은 이것 하나다.'},
   etoile:{ko:'에투알',fr:'Étoile',mean:'별',role:'고위 마녀의 섬',tone:'우아한 암투',c:'#b9c4ff',d:'#3b478c',x:46,y:44,
-    lead:'제도에서 [[가장 크고 높은 섬]]. 꼭대기에 아스포델이 별을 읽던 천문탑, [[별의 탑]]이 있다.',
-    places:['별의 탑은 [[안에서 봉인]]되어 있다. 탑 아래로 마녀들의 저택과 유리 온실, 다과회를 여는 정원이 이어진다.','이름난 마녀들이 많이 산다. 겉으로는 서로 예를 갖추지만 사이가 좋은 편은 아니다.','비어 있는 [[서열 1위]]를 두고 신경전이 가장 심한 섬이다.'],
+    lead:'제도에서 가장 크고 높은 섬. 꼭대기에 아스포델이 별을 읽던 천문탑, [[별의 탑]]이 있다.',
+    places:['별의 탑은 안에서 봉인되어 있다. 탑 아래로 마녀들의 저택과 유리 온실, 다과회를 여는 정원이 이어진다.','이름난 마녀들이 많이 산다. 겉으로는 서로 예를 갖추지만 사이가 좋은 편은 아니다.','비어 있는 [[서열 1위]]를 두고 신경전이 가장 심한 섬이다.'],
     terrain:'제도 한가운데에 있다. 서쪽 별의 탑 아래에 호수가 있고, 맑은 밤에는 별이 비친다. 남쪽에 크게 파인 만이 있고, 저택들이 그 만을 따라 늘어서 있다.'},
   lierre:{ko:'리에르',fr:'Lierre',mean:'담쟁이',role:'마녀 마을',tone:'로코, 유쾌함',c:'#7fd6b2',d:'#2b6a4f',x:79,y:36,
     lead:'마녀들이 [[가장 많이 모여 사는 마을 섬]]. 오래된 돌집들이 담쟁이로 덮여 있다.',
-    places:['시장 광장, 메리골드의 빵집, 약초밭, 공방 골목이 있다. 공방 골목에서는 [[실험 사고]]가 잦다.','늘 시끄럽고, 이웃끼리 서로의 일에 잘 끼어든다.','관리인에게 오는 [[청구서는 대부분]] 이 섬에서 나온다.'],
+    places:['시장 광장, 메리골드의 빵집, 약초밭, 공방 골목이 있다. 공방 골목에서는 [[실험 사고]]가 잦다.','늘 시끄럽고, 이웃끼리 서로의 일에 잘 끼어든다.','관리인에게 오는 청구서는 대부분 이 섬에서 나온다.'],
     terrain:'제도 북동쪽. 해안선이 들쭉날쭉하고 안쪽에 석호가 있다. 주변의 작은 섬들을 다리와 징검돌로 이어 골목처럼 쓴다.'},
   salicorne:{ko:'살리코른',fr:'Salicorne',mean:'함초',role:'항구 마을',tone:'활기찬 활극',c:'#e0c58e',d:'#7a5b22',x:74,y:75,
     lead:'갯벌과 염전 위에 생긴 항구 마을. 제도의 [[먹을거리와 물자]]는 대부분 이 섬에서 나온다.',
     places:['염전 마을, 아침 어시장, 난파선을 고친 선술집 겸 여관, 축제 때 아잘레아가 춤추는 모래톱 무대가 있다.','낮에는 일하고 밤에는 마신다. 제도에서 가장 시끄러운 섬이다.','[[문양 완화 청구가 가장 많이]] 들어오는 곳이다. 축제가 있는 날은 특히 많다.'],
     terrain:'제도 남동쪽. 땅 두 덩어리가 좁은 목으로 이어진 낮은 섬이다. 그 목이 갯벌과 염전이라 [[밀물이 들면 섬이 둘로 나뉜다]]. 항구는 동쪽, 모래톱 무대는 목 한가운데에 있다.'},
   chouette:{ko:'슈에트',fr:'Chouette',mean:'부엉이',role:'학문의 섬',tone:'몽환, 미스터리',c:'#b49cf0',d:'#57398a',x:23,y:21,
-    lead:'밤이 길고 거의 늘 [[안개]]가 끼는 섬. [[마녀회의 연구]]는 대부분 이 섬에서 이루어진다.',
-    places:['옛 성당을 고친 서고와 기록 보관소, 밤에 피는 약초를 기르는 온실과 약방, 등불을 단 골목과 야시장이 있다.','다른 섬보다 조용하다. 마녀들은 주로 서고와 공방에 틀어박혀 지낸다.','섬 안쪽에 [[아무도 들어가지 못하는 구역]]이 있고, 슈에트의 [[결계석은 그 한가운데]]에 있다. 그 구역이 무엇을 막고 있는지는 알려져 있지 않다.'],
-    terrain:'제도 북서쪽 끝. 다른 섬들과 넓은 바다로 떨어져 있다. 샹델과는 정반대 모서리라 관리인에게는 [[가장 먼 섬]]이고, 폭풍이 잦아 [[뱃길이 자주 끊긴다]].'}
+    lead:'밤이 길고 거의 늘 [[안개]]가 끼는 섬. 마녀회의 연구는 대부분 이 섬에서 이루어진다.',
+    places:['옛 성당을 고친 서고와 기록 보관소, 밤에 피는 약초를 기르는 온실과 약방, 등불을 단 골목과 야시장이 있다.','다른 섬보다 조용하다. 마녀들은 주로 서고와 공방에 틀어박혀 지낸다.','섬 안쪽에 아무도 들어가지 못하는 구역이 있고, 슈에트의 [[결계석은 그 한가운데]]에 있다. 그 구역이 무엇을 막고 있는지는 알려져 있지 않다.'],
+    terrain:'제도 북서쪽 끝. 다른 섬들과 넓은 바다로 떨어져 있다. 샹델과는 정반대 모서리라 관리인에게는 가장 먼 섬이고, 폭풍이 잦아 [[뱃길이 자주 끊긴다]].'}
 };
 var ISLE_ORDER=['chandelle','etoile','lierre','salicorne','chouette'];
 
@@ -1744,7 +1821,7 @@ var WITCHES=[
    aside:'말투와 기억까지 똑같은 분신을 여럿 만든다. 분신은 저마다 생각하고 따로 움직인다.',
    deed:'심심풀이로 분신 셋을 만들어, 서로 원수인 세 왕국의 궁정 마법사가 되었다. 세 왕에게 세 번 충성을 맹세했다. 한 해쯤 지나자 세 왕이 약속이나 한 듯 그녀의 미모를 탐내며 정부 자리를 내밀었다. 그녀는 셋 모두에게 웃으며 정중히 거절했다. 그날부터 세 나라의 기밀이 조금씩 서로에게 흘러갔고, 칠 년 동안 전쟁이 두 번 났다.',
    caught:'네 번째 왕국의 궁정에 모습을 드러낸 날, 그곳에는 세 왕국의 사절이 먼저 와 있었다. 원수였던 세 나라가 처음으로 한자리에 선 것이다. 그녀는 그 광경을 한참 바라보다가 저항 없이 손목을 내주었다. 압송되는 내내 사절들에게는 한마디도 하지 않았다.'},
-  {k:'aster',ep:'이별',nm:'아스터',la:'Aster',isle:'etoile',by:'club',arr:'마녀회 · 자진 출두',good:'엉뚱 · 몽환 · 덤덤',age:586,hid:'믿음직한 사랑',art:'별의 귓속말',
+  {k:'aster',ep:'이별',nm:'아스터',la:'Aster',isle:'etoile',by:'club',arr:'마녀회 · 자진 출두',good:'엉뚱 · 몽환 · 덤덤',age:415,hid:'믿음직한 사랑',art:'별의 귓속말',
    aside:'별이 속삭이는 말을 듣는다. 무엇이 언제 들릴지는 그녀도 고를 수 없지만, 들린 말은 틀린 적이 없다.',
    deed:'언덕 위 오두막에 살며 별에게서 들은 말을 마을에 전했다. 소문을 들은 왕은 그녀에게 광대 옷을 입혀 연회 때마다 예언을 시키고 웃음거리로 삼았다. 그녀는 무표정한 얼굴로 재상에게는 금고가 빌 거라고, 왕비에게는 정원사를 조심하라고 일러 주었다. 왕에게는 다음 봄을 왕좌에서 맞지 못할 거라고 했다. 그 말들은 한 해 안에 모두 맞았다.',
    caught:'기사단이 성문을 나서기도 전에 그녀가 먼저 성문 앞에 나와 앉아 있었다. 오늘이 잡혀가는 날이라고 별이 그랬다는 것이다. 이송선에 오르기 전 그녀는 기사단장에게 남쪽 섬의 날씨를 물었다. 아무도 대답하지 못하자 괜찮다고, 가서 별에게 물어보면 된다고 했다.'},
@@ -1752,7 +1829,7 @@ var WITCHES=[
    aside:'한 땅의 하늘에서 해를 거두어 간다. 거둔 해는 그녀가 돌려주기 전까지 뜨지 않는다.',
    deed:'약혼자가 공작가의 딸과 새로 혼약했다는 소식을 들었다. 그녀가 받은 것은 마녀를 아내로 맞을 수는 없다는 짧은 편지 한 장이었다. 그날부터 한 해 동안 그 공작령에는 해가 뜨지 않았다. 해가 돌아온 뒤에도 그곳의 아침은 다른 땅보다 한참 늦게 온다. 공작가는 그해 혼례를 미뤘다.',
    caught:'범인을 짐작할 수 있는 사람은 하나뿐이었다. 결혼식 날 아침, 옛 약혼자는 교단을 찾아가 그녀의 이름과 사는 곳, 그녀가 즐겨 쓰는 주문까지 모두 털어놓았다. 교단 기사들이 문을 열었을 때, 그녀는 그의 혼례에 쓸 빵을 굽고 있었다. 오븐의 불은 기사들이 끌 때까지 꺼지지 않았다.'},
-  {k:'dahlia',ep:'변덕',nm:'달리아',la:'Dahlia',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'감성 · 창의 · 열정',age:724,hid:'감사',art:'변덕스러운 풍경',
+  {k:'dahlia',ep:'변덕',nm:'달리아',la:'Dahlia',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'감성 · 창의 · 열정',age:660,hid:'감사',art:'변덕스러운 풍경',
    aside:'눈에 보이는 풍경을 마음 가는 대로 바꾼다. 도시 하나쯤은 하룻밤에 바꿔 놓을 수 있다.',
    deed:'어느 봄밤, 한 도시를 통째로 꽃밭으로 바꿨다. 지붕마다 넝쿨이 오르고 광장 분수에서는 꽃잎이 솟았다. 이튿날 아침, 시장 상인 하나가 꽃가루 때문에 장사를 망쳤다고 투덜거렸다. 그녀는 그 말을 듣자마자 꽃밭을 모래로 덮었다. 도시 사람들은 하룻밤 사이에 집과 우물을 모두 잃었다.',
    caught:'세 번째로 도시를 바꾸려 했으나 어떤 모양으로 할지 정하지 못했다. 한 달 동안 도시 밖 언덕에 앉아 그림을 그렸다 찢기를 되풀이했다. 그동안 교단은 도시 둘레에 결계 말뚝을 하나씩 박아 넣었고, 마지막 말뚝이 박히고 나서야 그녀는 고개를 들었다.'},
@@ -1760,11 +1837,11 @@ var WITCHES=[
    aside:'숨이 닿는 거리 안의 모든 것을 잠재운다. 그녀가 깊이 잠들수록 그 거리는 넓어진다.',
    deed:'이웃 왕국이 전쟁을 준비하며 이레 밤낮으로 종을 울렸다. 그 종소리가 숲속 그녀의 낮잠을 깨웠다. 그녀는 돌아누우며 왕국 전체를 재웠다. 이레 동안 아무도 깨어나지 않았고 다친 사람도 없었다. 다만 그동안 들판의 밀이 익어 떨어졌고, 그해 겨울 왕국은 굶주렸다. 깨어난 왕은 나라 안의 종을 모두 녹여 버리라 명했다.',
    caught:'자고 있었다. 깨워도 일어나지 않아서, 병사들은 침대째 들어 이송선에 실었다. 항해하는 동안 폭풍이 두 번 지나갔지만 그녀는 한 번도 눈을 뜨지 않았다. 섬에 닿아 침대를 내릴 때에야 하품을 하며 여기가 어디냐고 물었다.'},
-  {k:'iris',ep:'흉보',nm:'아이리스',la:'Iris',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'쾌활 · 발랄 · 기민',age:527,hid:'좋은 소식',art:'바람의 전언',
+  {k:'iris',ep:'흉보',nm:'아이리스',la:'Iris',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'쾌활 · 발랄 · 기민',age:260,hid:'좋은 소식',art:'바람의 전언',
    aside:'바람에 말을 실어 어디로든 보내고, 바람이 실어 오는 말을 듣는다. 남의 필체도 흉내 낸다.',
    deed:'국경의 낡은 종탑에 숨어 살며 바람이 실어 오는 소문을 듣는 것이 낙이었다. 어느 해 겨울, 바람은 여섯 나라가 손잡고 마녀 사냥에 나선다는 밀약을 실어 왔다. 그녀는 여섯 왕궁에 같은 날 선전포고 편지를 보냈다. 필체도 인장도 진짜와 다를 바 없었다. 그해 봄, 동맹군은 서로를 향해 진군했다.',
    caught:'교단의 추적관들은 여섯 통의 편지에 남은 마력의 흔적을 거슬러 국경의 낡은 종탑에 이르렀다. 그녀는 일곱 번째 편지를 쓰고 있었다. 문이 열린 뒤에도 마지막 문장을 다 적고서야 펜을 놓았다. 그 편지는 발송되지 않았고, 수신인이 누구였는지는 기록에 없다.'},
-  {k:'mandragora',ep:'비명',nm:'만드라고라',la:'Mandragora',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'선량 · 섬세 · 배려',age:552,hid:'보호',art:'죽음의 비명소리',
+  {k:'mandragora',ep:'비명',nm:'만드라고라',la:'Mandragora',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'선량 · 섬세 · 배려',age:325,hid:'보호',art:'죽음의 비명소리',
    aside:'목소리에 죽음을 싣는다. 그녀가 의식을 담아 소리 내어 한 말을 들은 자는 그 자리에서 숨이 멎는다.',
    deed:'한 왕이 그녀를 숲에서 끌어내 전장의 무기로 쓰려 했다. 쇠사슬로 묶어 적진 앞에 세우고, 비명을 지르라 명했다. 그녀는 적진이 아니라 왕의 진영 쪽으로 고개를 돌렸다. 비명이 멎었을 때 들판에는 어느 쪽 군대도 서 있지 않았다. 그날 이후 그녀는 한 번도 큰 소리로 말한 적이 없다.',
    caught:'그녀는 시체로 덮인 들판 한가운데 그대로 앉아 있었다. 사흘 동안 아무도 다가가지 못했다. 나흘째, 교단은 귀가 들리지 않는 수도사들만 골라 보냈다. 그녀는 스스로 사슬을 풀어 그들에게 건네고, 조용한 곳으로 데려가 달라고 흙 위에 적었다.'},
@@ -1776,7 +1853,7 @@ var WITCHES=[
    aside:'실로 지은 것이라면 무엇이든 한 땀에 짓고 한 올에 푼다. 그녀가 실밥을 당기면 옷도 돛도 그물도 술술 풀려 내린다.',
    deed:'왕도 뒷골목에서 작은 수선집을 했다. 왕실이 공주의 혼례복을 맡겼다. 옷을 받아 간 왕실은 마녀의 손을 탄 옷이라는 소문이 돌자, 값 대신 병사를 보내 가게를 불태웠다. 혼례 날, 그 옷을 입은 공주가 제단 앞에 서자 실밥 한 올이 풀렸다. 곧 식장 안 모든 옷의 솔기가 술술 풀려 내렸다. 하객들은 실 더미 위에 알몸으로 서 있었다.',
    caught:'기사단은 불탄 가게 터에서 그녀를 찾았다. 그녀는 잿더미에 앉아 기사들의 망토를 하나하나 짚으며 잔소리를 늘어놓았다. 이 솔기는 곧 터지겠네요, 여기는 덧대셔야 해요. 기사들은 그녀가 제 손을 묶은 밧줄의 매듭까지 고쳐 묶은 뒤에야 길을 나설 수 있었다.'},
-  {k:'azalea',ep:'광란',nm:'아잘레아',la:'Azalea',isle:'salicorne',by:'club',arr:'마녀회 · 자진 승선',good:'나른 · 음침 · 엉뚱',age:669,hid:'절제',art:'울고 웃는 눈',
+  {k:'azalea',ep:'광란',nm:'아잘레아',la:'Azalea',isle:'salicorne',by:'club',arr:'마녀회 · 자진 승선',good:'나른 · 음침 · 엉뚱',age:580,hid:'절제',art:'울고 웃는 눈',
    aside:'그녀가 한쪽 눈을 감고 바라보면, 뜬 눈의 빛깔에 따라 상대가 울거나 웃는다. 검은 눈은 그칠 줄 모르는 눈물을, 자홍빛 눈은 멈출 수 없는 웃음을 부르며, 그녀가 눈을 깜빡여야 비로소 그친다.',
    deed:'수도 변두리 공동묘지의 낡은 납골당에 살았다. 선왕이 죽자 왕실은 그곳을 왕의 묘로 쓰겠다며 그녀의 베개와 인형을 내던졌다. 장례 날, 그녀는 납골당 지붕에 앉아 한쪽 눈을 감았다. 관 앞의 귀족들이 배를 잡고 웃기 시작했고, 웃음은 사흘 동안 그치지 않았다. 선왕을 조롱한 죄로 서로를 고발한 끝에, 왕국은 둘로 갈라졌다.',
    caught:'섬에는 오래 사는 마녀가 많다는 서신이 납골당 문틈에 꽂혀 있었다. 인간 친구는 늘 먼저 떠났다. 그녀는 아끼는 베개와 인형을 챙겨 제 발로 이송선에 올랐다. 항해 내내 선원들이 이따금 까닭 없이 웃음을 터뜨렸다는 기록이 남아 있다.'},
@@ -1784,11 +1861,11 @@ var WITCHES=[
    aside:'탐나는 것이 있는 곳이라면 문과 벽과 거리를 모두 건너뛰어, 단숨에 그 앞에 선다.',
    deed:'대륙 다섯 왕국의 성유물이 하룻밤 사이에 사라졌다. 가장 가까운 두 성당 사이도 말을 달려 열흘 거리였다. 성당의 문은 모두 잠겨 있었고, 경비병들은 아무것도 보지 못했다. 빈 제단마다 글록시니아 한 송이가 놓여 있었을 뿐이다. 훗날 이유를 묻는 심문관에게 그녀는 예뻐서 가져갔다고만 답했다.',
    caught:'그녀를 잡은 자는 없다. 다섯 왕국이 내건 현상금은 해마다 올랐지만, 그녀를 보았다는 사람조차 나오지 않았다. 그러다 아스포델의 서신이 닿았다. 그녀가 초대에 응해 스스로 섬에 온 것은 아스포델의 고유 마녀술, 결계술을 탐내 배우기 위해서였다.'},
-  {k:'cineraria',ep:'잿더미',nm:'시네라리아',la:'Cineraria',isle:'salicorne',by:'club',arr:'마녀회 · 압송',good:'명랑 · 긍정 · 소탈',age:508,hid:'항상 빛남',art:'잿불의 손길',
+  {k:'cineraria',ep:'잿더미',nm:'시네라리아',la:'Cineraria',isle:'salicorne',by:'club',arr:'마녀회 · 압송',good:'명랑 · 긍정 · 소탈',age:145,hid:'항상 빛남',art:'잿불의 손길',
    aside:'닿는 것을 태워 재로 만든다. 그 재 속에는 그녀가 꺼 주기 전까지 불씨가 남는다.',
    deed:'성채 도시의 영주가 그녀를 마녀로 고발했다. 그녀는 숲 가장자리에서 약초를 팔며 조용히 살았을 뿐이었다. 영주의 병사들이 그녀의 오두막에 불을 지른 밤, 그녀는 불길 속에서 걸어 나와 도시로 향했다. 성벽은 그녀가 지나간 길을 따라 차례로 무너졌다. 새벽이 오기 전에 성채 도시는 잿빛 들판이 되었다.',
    caught:'다 타 버린 성문 앞 돌계단에 앉아 해가 뜨기를 기다리고 있었다. 토벌대가 도착한 것은 사흘 뒤였다. 그녀는 그동안 한 번도 자리를 뜨지 않았고, 병사들이 다가오자 오랜 친구를 만난 듯 반갑게 손을 흔들었다. 토벌대장은 보고서에 그녀가 웃고 있었다고 적었다.'},
-  {k:'impatiens',ep:'불가침',nm:'임파티엔스',la:'Impatiens',isle:'salicorne',by:'club',arr:'마녀회 · 압송',good:'기품 · 과감 · 다정',age:628,hid:'첫눈이 올 때까지',art:'산산조각',
+  {k:'impatiens',ep:'불가침',nm:'임파티엔스',la:'Impatiens',isle:'salicorne',by:'club',arr:'마녀회 · 압송',good:'기품 · 과감 · 다정',age:520,hid:'첫눈이 올 때까지',art:'산산조각',
    aside:'눈에 담은 것을 안에서부터 터뜨린다. 그녀가 손가락을 한 번 튕기면 바위든 성벽이든 산산이 부서져 무너진다.',
    deed:'변두리 마을에 머물며 열병에 걸린 아이들을 몰래 고쳐 주었다. 고맙다는 말에는 지나가다 들른 것뿐이라고 쏘아붙였다. 소문을 들은 영주는 마녀를 숨겨 준 죄로 마을에 세금을 매기고 그녀의 약초밭을 불태웠다. 그날 밤 그녀가 손가락을 튕길 때마다 성문과 성벽과 탑이 차례로 터져 무너졌다. 갈라진 곳간에서 쏟아진 곡식은 마을까지 흘러내렸다.',
    caught:'마을 사람들은 그녀가 다시는 오지 않을 거라고 했다. 기사단은 그래도 마을에 진을 치고 기다렸다. 석 달 뒤 열이 오른 아이 하나 때문에 그녀가 돌아왔다. 그녀는 약을 다 먹이고 나서야 손목을 내주었다. 끌려가는 내내 그 약은 하루 세 번이라고 몇 번이나 소리쳤다.'},
@@ -1829,23 +1906,23 @@ var WITCHES=[
 
 /* 색인: [낱말, 뜻] */
 var GLOSSARY=[
-  ['샹타네트 제도','남방 바다 한가운데 다섯 개의 큰 섬과 작은 암초섬들. 인간에게는 마녀의 [[유배지]], 마녀에게는 [[피난처]].'],
-  ['아스포델','샹타네트를 만든 대마녀이자 마녀회의 수장. 대결계 이후 [[소재 불명]].'],
-  ['마녀회','아스포델이 만든 [[점조직]]. 서신을 받고 섬에 모인 이름난 마녀들. 제도의 마녀는 거의 모두 마녀회에 속한다.'],
+  ['샹타네트 제도','남방 바다 한가운데 다섯 개의 큰 섬과 작은 암초섬들. 인간에게는 마녀의 유배지, 마녀에게는 [[피난처]].'],
+  ['아스포델','샹타네트를 만든 대마녀이자 마녀회의 수장. 대결계 이후 소재 불명.'],
+  ['마녀회','아스포델이 만든 점조직. 서신을 받고 섬에 모인 이름난 마녀들. 제도의 마녀는 거의 모두 마녀회에 속한다.'],
   ['관리인','협약서에 이름을 적은 인간. 한 시기에 한 명뿐이며, [[지금은 당신]]이다.'],
   ['샹타네트 협약','아스포델이 마녀들을 대표해 대륙과 맺은 열두 조의 약속. [[맺은 자도 깰 수 없다]].'],
-  ['대결계','아스포델이 다섯 섬의 결계석을 이어 제도 전체에 친 결계. 무장한 자는 넘을 수 없다. 지금 [[조금씩 흔들리고]] 있다.'],
-  ['결계석','아스포델이 다섯 섬에 하나씩 세운 돌. 처음에는 섬마다 작은 결계를 쳤고, 지금은 하나로 이어져 대결계를 떠받친다. 협약에 따라 [[관리인만이]] 힘을 채울 수 있고, [[일요일 자정]]마다 힘이 비워진다.'],
-  ['문양','마녀의 몸에 새겨진 협약의 표식. 평소에는 보이지 않고, 마녀가 마법으로 불러내야 드러난다. 인간들은 [[죄의 낙인]]이라 부른다.'],
+  ['대결계','아스포델이 다섯 섬의 결계석을 이어 제도 전체에 친 결계. 무장한 자는 넘을 수 없다. 지금 조금씩 흔들리고 있다.'],
+  ['결계석','아스포델이 다섯 섬에 하나씩 세운 돌. 처음에는 섬마다 작은 결계를 쳤고, 지금은 하나로 이어져 대결계를 떠받친다. 협약에 따라 관리인만이 힘을 채울 수 있고, [[일요일 자정]]마다 힘이 비워진다.'],
+  ['문양','마녀의 몸에 새겨진 협약의 표식. 평소에는 보이지 않고, 마녀가 마법으로 불러내야 드러난다. 인간들은 죄의 낙인이라 부른다.'],
   ['청구서','마녀가 협약에 따라 관리인의 허가나 협조를 요구하며 내는 서류. 관리인이 서명하면 적힌 범위와 기한만큼 [[문양이 느슨해진다]].'],
   ['마녀명','마녀로 거듭날 때 얻은 본래 이름. 길고 낯설어 인간은 [[이름인 줄 모른다]]. 마녀들끼리 일부 알고 있지만 잘 부르지 않는다.'],
-  ['칭호','인간이 마녀의 이름 앞에 붙인 말. 꽃말 가운데 [[가장 나쁜 것]]을 골랐고, 마땅한 것이 없으면 좋은 꽃말을 뒤집거나 꽃의 전설과 이름에서 가져왔다. 이름과 함께 본명이 아닌 일종의 예명이다. 마녀들끼리는 쓰지 않는다.'],
+  ['칭호','인간이 마녀의 이름 앞에 붙인 말. 꽃말 가운데 가장 나쁜 것을 골랐고, 마땅한 것이 없으면 좋은 꽃말을 뒤집거나 꽃의 전설과 이름에서 가져왔다. 이름과 함께 본명이 아닌 일종의 예명이다. 마녀들끼리는 쓰지 않는다.'],
   ['숨은 꽃말','기록에 적히지 않은 [[진짜 꽃말]]. 마녀의 진짜 모습은 그쪽에 있다.'],
   ['서열','강함에 따른 마녀들의 순위. [[1위는 비어 있다]]. 정하는 일도 다툼이다.'],
   ['별의 탑','에투알 섬 꼭대기, 아스포델이 별을 읽던 천문탑. [[안에서 봉인]]되어 있다.'],
   ['샹델의 등대','제도에서 유일하게 불을 밝히는 곳. 그 불빛이 [[결계의 중심]]이기도 하다.'],
-  ['이송선','대륙에서 마녀와 관리인을 실어 오던 배. [[대결계 이후 끊겼다]].'],
-  ['수장형','죄인을 돌에 묶어 바다에 가라앉히는 형벌. 당신은 [[밧줄이 풀려 살아남았고]], 판자에 매달려 이곳까지 떠내려왔다.']
+  ['이송선','대륙에서 마녀와 관리인을 실어 오던 배. 대결계 이후 끊겼다.'],
+  ['수장형','죄인을 돌에 묶어 바다에 가라앉히는 형벌. 당신은 밧줄이 풀려 살아남았고, 판자에 매달려 이곳까지 떠내려왔다.']
 ];
 
 /* ============================================================
@@ -1936,6 +2013,23 @@ var GLOSSARY=[
     if(e.target.closest('.undo')){keeper='';store('chantKeeper',null);paintKeeper(false)}
   });
   paintKeeper(false);
+  /* 우상단 '관리인' 칩: 누르면 그 자리에서 바로 이름을 적는다 */
+  var chip=$('.kchip'),kpop=null;
+  function kclose(){if(kpop){kpop.remove();kpop=null}}
+  chip.addEventListener('click',function(e){
+    e.preventDefault();if(kpop){kclose();return}
+    var r=chip.getBoundingClientRect();
+    kpop=document.createElement('form');kpop.className='kpop';
+    kpop.style.top=(r.bottom+8)+'px';kpop.style.right=Math.max(8,innerWidth-r.right)+'px';
+    kpop.innerHTML='<label>관리인 서명</label><div><input maxlength="16" aria-label="관리인 이름" placeholder="이름"><button type="submit">서명</button></div>'+(keeper?'<button type="button" class="undo">서명 지우기</button>':'');
+    document.body.appendChild(kpop);
+    var inp=kpop.querySelector('input');inp.value=keeper;inp.focus();inp.select();
+    kpop.addEventListener('submit',function(ev){ev.preventDefault();var v=inp.value.trim();if(!v)return;keeper=v;store('chantKeeper',v);paintKeeper(true);kclose()});
+    kpop.addEventListener('click',function(ev){if(ev.target.closest('.undo')){keeper='';store('chantKeeper',null);paintKeeper(false);kclose()}});
+    kpop.addEventListener('keydown',function(ev){if(ev.key==='Escape')kclose()});
+  });
+  document.addEventListener('pointerdown',function(e){if(kpop&&!kpop.contains(e.target)&&!chip.contains(e.target))kclose()});
+  addEventListener('scroll',function(){if(kpop&&document.activeElement!==kpop.querySelector('input'))kclose()},{passive:true});
 
   /* 죄목: 관리인이 직접 적는다 */
   var crime=$('#crime');
@@ -2273,20 +2367,32 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
 (function(){
   var FACE={lisianthus:'clematis'}; /* 클레마티스는 내부 키가 예전 이름(lisianthus) */
   var ASPH={k:'asphodel',nm:'아스포델',ep:'종언',la:'Asphodel',age:2971,isle:'etoile',deed:'마녀들을 이끌고 왕국들과 맞선 위험인물. 스스로 유배지로 걸어 들어간 최초의 마녀. 마녀회를 만들고 서신을 보내 마녀들을 이 섬으로 불러 모았으며, 인간들과 협약을 맺었다. 대결계 이후 행방이 끊겼다.',ax:true};
-  var list=WITCHES.slice().concat([ASPH]).sort(function(a,b){return b.age-a.age});
+  /* 제도력: 아스포델이 섬에 들어온 해가 0년, 지금은 1200년. 마녀마다 들어온 해(=사고를 친 해) */
+  var NOW=1200,YEAR={asphodel:0,ranunculus:4,chamomile:9,anemone:15,belladonna:26,lavender:44,lisianthus:63,aconite:85,camellia:120,rosemary:175,nymphaea:210,lobelia:260,digitalis:318,hellebore:380,amaryllis:455,gloxinia:520,marigold:590,hortensia:640,dahlia:700,azalea:760,impatiens:830,aster:905,mandragora:990,iris:1080,cineraria:1185};
+  var EVENTS=[
+    {ev:'pact',y:236,nm:'협약',sub:'사건',h:'샹타네트 협약과 첫 관리인',go:['#pact','협약서 열람 →'],tx:'섬에 모인 마녀가 열 명을 넘자 대륙이 떨었다. 아스포델은 대륙의 왕들과 협약을 맺고, 결계석에 힘을 채우는 일을 인간 관리인에게 맡겼다. 이듬해인 제도력 237년, 첫 관리인이 샹델 섬 등대에 부임했다.'},
+    {ev:'last',y:1190,nm:'마지막 관리인',sub:'사건',h:'마지막 관리인이 떠나다',tx:'950여 년 동안 관리인이 오고 떠났다. 1년을 버틴 사람은 거의 없었다. 제도력 1190년, 마지막 관리인마저 짐을 쌌다. 대륙에서는 지켜보는 사람 없는 마녀들을 쳐야 한다는 말이 다시 들끓었다.'},
+    {ev:'ward',y:1192,nm:'대결계',sub:'사건',h:'대결계와 별의 탑 봉인',go:['#case','미결 파일 열람 →'],tx:'아스포델은 남은 힘을 모두 부어 다섯 섬의 결계석을 하나로 이었다. 무장한 자는 건너오지 못하고, 마녀도 나가지 못한다. 이송선이 끊겼다. 그리고 별의 탑은 안에서 잠겼다.'}
+  ];
+  function yr(w){return YEAR[w.k]==null?null:YEAR[w.k]}
+  var list=WITCHES.slice().concat([ASPH]).sort(function(a,b){var x=yr(a),z=yr(b);if(x==null)return -1;if(z==null)return 1;return x-z});
   var END={end:true};
-  var stops=list.concat([END]);
+  var stops=list.slice();
+  EVENTS.forEach(function(e){var i=0;while(i<stops.length&&!(yr(stops[i])>e.y))i++;stops.splice(i,0,e)});
+  stops.push(END);
   var map=document.getElementById('tlMap'),svg=document.getElementById('tlSvg'),card=document.getElementById('tlCard'),chips=document.getElementById('tlChips');
   var pBase=svg.querySelector('.base'),pDots=svg.querySelector('.dots'),pLit=svg.querySelector('.lit');
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
   /* 칸(노드) */
+  var cnt=0;
   var nodes=stops.map(function(w,i){
     var b=document.createElement('button');b.type='button';b.dataset.i=i;b.style.setProperty('--n',i);
-    if(w.end){b.className='tl-n end';b.innerHTML='<span class="f"><i></i></span><b>그리고 지금</b><small>관리인 표류</small>';}
+    if(w.ev){b.className='tl-n ev';b.innerHTML='<span class="f"><i></i></span><b>'+esc(w.nm)+'</b><small>제도력 '+w.y+'년</small>';}
+    else if(w.end){b.className='tl-n end';b.innerHTML='<span class="f"><i></i></span><b>그리고 지금</b><small>관리인 표류</small>';}
     else{
       var d=ISLES[w.isle];b.className='tl-n'+(w.ax?' ax':'');b.dataset.isle=w.isle;b.style.setProperty('--c',d.c);
-      b.innerHTML='<span class="o">'+('0'+(i+1)).slice(-2)+'</span><span class="f"><img src="img/face/'+(FACE[w.k]||w.k)+'.webp" alt="" width="128" height="128" loading="lazy"></span><b>'+esc(w.nm)+'</b><small>'+w.age+'세</small>';
+      var y=yr(w);cnt++;b.innerHTML='<span class="o">'+('0'+cnt).slice(-2)+'</span><span class="f"><img src="img/face/'+(FACE[w.k]||w.k)+'.webp" alt="" width="128" height="128" loading="lazy"></span><b>'+esc(w.nm)+'</b><small>'+(y==null?'제도력 이전':y+'년')+'</small>';
     }
     map.appendChild(b);return b;
   });
@@ -2333,35 +2439,73 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     pLit.style.strokeDashoffset=0;pLit.dataset.l=L;
   }
 
+  /* 카드 아래: 이전·다음 사고로 넘기기 (기록지 열람과 따로) */
+  function nm(j){var w=stops[j];return w.end?'그리고 지금':w.nm}
+  function step(i){
+    return '<div class="tl-step">'+(i>0?'<button type="button" data-go="'+(i-1)+'"><small>이전 사고</small>← '+esc(nm(i-1))+'</button>':'<span></span>')+
+      (i<stops.length-1?'<button type="button" data-go="'+(i+1)+'"><small>다음 사고</small>'+esc(nm(i+1))+' →</button>':'<span></span>')+'</div>';
+  }
   function show(i,scroll){
     var w=stops[i];cur=i;
     nodes.forEach(function(n,j){n.classList.toggle('on',j===i);n.classList.toggle('past',j<i)});
     lit(i,true);
-    if(w.end){
-      card.innerHTML='<div class="endc"><div class="dh"><span>연대표 · 마지막 칸</span><span>샹델 섬</span><span>지금</span></div>'+
+    if(w.ev){
+      card.innerHTML='<div class="endc"><div class="dh"><span>제도력 '+w.y+'년</span><span>'+(NOW-w.y)+'년 전</span><span>샹타네트 제도</span></div>'+
+        '<h3><small>'+esc(w.sub)+'</small>'+esc(w.h)+'</h3><p class="deed">'+esc(w.tx)+'</p>'+(w.go?'<a class="go" href="'+w.go[0]+'">'+esc(w.go[1])+'</a>':'')+step(i)+'</div>';
+    }else if(w.end){
+      card.innerHTML='<div class="endc"><div class="dh"><span>제도력 '+NOW+'년</span><span>샹델 섬</span><span>지금</span></div>'+
         '<h3><small>그리고 지금</small>관리인</h3><p class="deed">수장형을 받고 바다를 떠돌던 인간 하나가 샹델 섬에 떠밀려 왔다. 마녀들은 그를 건져 올려 등대로 끌고 갔고, 오래 비어 있던 관리인 자리에 그의 이름을 적었다. 스물다섯 개의 사고 끝에, 이 기록부의 마지막 줄은 아직 비어 있다.</p>'+
-        '<a class="go" href="#keeper">관리인 신상 기록 →</a></div>';
+        '<a class="go" href="#keeper">관리인 신상 기록 →</a>'+step(i)+'</div>';
     }else{
       var d=ISLES[w.isle],ep=w.ep+(/[한진]$/.test(w.ep)?'':'의');
       var src=w.ax?'img/witch/asphodel.webp?v=3':'img/witch/'+w.k+'.webp?v=6';
       var pk=FACE[w.k]||w.k;
       card.innerHTML='<div class="art"><figure class="paint"><img src="img/deed/'+pk+'.webp" alt="'+esc(w.nm)+'의 사고를 그린 기록화" onerror="this.parentNode.classList.add(\'none\')"><span class="ph">기록화 준비 중<em>img/deed/'+pk+'.webp</em></span></figure>'+
         '<figure class="pic"><img src="'+src+'" alt="'+esc(w.nm)+'" width="720" height="720"></figure></div><div class="tx">'+
-        '<div class="dh"><span>연대표 · '+(i+1)+'번째 사고</span><span>'+esc(d.ko)+' 섬</span><span>현재 '+w.age+'세</span></div>'+
+        (function(){var y=yr(w);return y==null?'<div class="dh"><span>제도력 이전</span><span>사고 기록 없음</span><span>'+esc(d.ko)+' 섬 · 현재 '+w.age+'세</span></div>':'<div class="dh"><span>제도력 '+y+'년</span><span>사고 당시 '+(w.age-(NOW-y))+'세 · '+(NOW-y)+'년 전</span><span>'+esc(d.ko)+' 섬 · 현재 '+w.age+'세</span></div>'})()+
         '<h3><small>'+esc(ep)+'</small>'+esc(w.nm)+'</h3><p class="deed">'+esc(w.deed)+'</p>'+
-        (w.ax?'<a class="go" href="#case">미결 파일 열람 →</a>':'<button class="go" type="button" data-k="'+w.k+'">기록지 열람 →</button>')+'</div>';
+        (w.ax?'<a class="go" href="#case">미결 파일 열람 →</a>':'<button class="go" type="button" data-k="'+w.k+'">기록지 열람 →</button>')+step(i)+'</div>';
     }
     card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
     if(scroll){var r=card.getBoundingClientRect();if(r.top>innerHeight*.75||r.bottom<0)card.scrollIntoView({behavior:'smooth',block:'center'})}
   }
   map.addEventListener('click',function(e){var b=e.target.closest('.tl-n');if(b)show(+b.dataset.i,true)});
-  card.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b&&window.openRec)openRec(b.dataset.k)});
+  card.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){show(+g.dataset.go,false);return}var b=e.target.closest('[data-k]');if(b&&window.openRec)openRec(b.dataset.k)});
 
   /* 화면에 들어올 때마다 칸들이 차례로 올라옴 */
   function replay(){map.classList.remove('go');void map.offsetWidth;map.classList.add('go')}
   var rT=0;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(layout,80)});
   addEventListener('hashchange',function(){if(location.hash==='#timeline')setTimeout(function(){layout();replay()},30)});
   layout();show(0,false);if(location.hash==='#timeline')replay();
+})();
+</script>
+<script>
+/* ── 마녀 띠: 기록 카드에 세로 초상. 저절로 흐르고, 잡고 좌우로 끌 수 있다. 누르면 기록지 ── */
+(function(){
+  var box=document.getElementById('fstrip');if(!box)return;
+  var view=box.querySelector('.fs-view'),t=box.querySelector('.fs-track');
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function ep(e){return /(한|진)$/.test(e)?e:e+'의'}
+  var one=WITCHES.map(function(w,i){var d=ISLES[w.isle];
+    return '<button type="button" class="fs-c" data-k="'+w.k+'" style="--c:'+d.c+'" title="'+esc(ep(w.ep))+' '+esc(w.nm)+'"><span class="f"><img src="img/witch/'+w.k+'.webp" alt="" loading="lazy" draggable="false"></span><span class="cap"><small class="ep">'+esc(ep(w.ep))+'</small><b>'+esc(w.nm)+'</b></span></button>'}).join('');
+  t.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
+  box.querySelector('.fs-h b').textContent=WITCHES.length+'인';
+  var x=0,vel=0,speed=-26,drag=false,moved=0,sx=0,sOff=0,lx=0,lt=0,hover=false,last=0;
+  function wrap(){var h=t.scrollWidth/2||1;x=((x%h)-h)%h}
+  function frame(now){
+    var dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(!drag){if(Math.abs(vel)>5){x+=vel*dt;vel*=Math.pow(.04,dt)}else{vel=0;if(!hover)x+=speed*dt}}
+    wrap();t.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+    requestAnimationFrame(frame);
+  }
+  view.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
+  view.addEventListener('pointerleave',function(){hover=false});
+  view.addEventListener('pointerdown',function(e){if(e.button>0)return;drag=true;moved=0;sx=lx=e.clientX;sOff=x;lt=performance.now();vel=0;view.classList.add('grab')});
+  addEventListener('pointermove',function(e){if(!drag)return;var now=performance.now(),dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));if(moved>6&&!view.hasPointerCapture(e.pointerId)){try{view.setPointerCapture(e.pointerId)}catch(z){}}x=sOff+dx;var d=now-lt;if(d>0)vel=vel*.6+((e.clientX-lx)/d*1000)*.4;lx=e.clientX;lt=now});
+  function up(){if(!drag)return;drag=false;view.classList.remove('grab');if(performance.now()-lt>90)vel=0}
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  view.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();return}var b=e.target.closest('[data-k]');if(b&&window.openRec)openRec(b.dataset.k)},true);
+  requestAnimationFrame(frame);
 })();
 </script>
 <script>
@@ -2377,10 +2521,20 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     var i=document.createElement('i');pbg.appendChild(i);layer[p]=i;
     var im=new Image();im.onload=function(){i.style.backgroundImage='url(img/bg-'+p+'.webp)'};im.onerror=function(){i.style.backgroundImage='url(img/'+FALLBACK[p]+'.webp)'};im.src='img/bg-'+p+'.webp';
   });
+  /* 화면 끝: 이전·다음 기록으로 넘기는 화살표 */
+  var KEYS=Object.keys(PAGES);
+  function lab(p){var a=document.querySelector('#links a[href="#'+p+'"]');return p==='top'?'첫 화면':(a?a.textContent.replace(/^\s*\d+\s*/,''):p)}
+  KEYS.forEach(function(p,i){
+    var ids=PAGES[p],sec=document.getElementById(ids[ids.length-1]);if(!sec)return;
+    var nav=document.createElement('nav');nav.className='pgnav';nav.setAttribute('aria-label','기록 넘기기');
+    nav.innerHTML=(i>0?'<a class="pv" href="#'+KEYS[i-1]+'">← '+lab(KEYS[i-1])+'</a>':'<span></span>')+
+      (i<KEYS.length-1?'<a class="nx" href="#'+KEYS[i+1]+'">'+lab(KEYS[i+1])+' →</a>':'<span></span>');
+    (sec.querySelector('.wrap')||sec).appendChild(nav);
+  });
   document.body.classList.add('paged');
   var cur=null;
   function go(hash){
-    var id=(hash||'').replace('#','')||'top',p=owner[id]||'top';
+    var id=(hash||'').replace('#','')||'top',tg=document.getElementById(id),pg=tg&&tg.closest('[data-pg]'),p=owner[id]||(pg?pg.dataset.pg:'top');
     if(p!==cur){
       cur=p;document.body.dataset.page=p;
       [].forEach.call(document.querySelectorAll('[data-pg]'),function(e){var on=e.dataset.pg===p;e.classList.toggle('cur',on);e.classList.remove('enter');if(on){void e.offsetWidth;e.classList.add('enter')}});
@@ -2414,7 +2568,8 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
 
   /* ── 둥근 재킷 ── */
   var orb=document.createElement('div');orb.className='sky-orb';orb.setAttribute('aria-label','테마곡 플레이어');
-  orb.innerHTML='<div class="cap" aria-live="polite"><small id="soWho"></small><b id="soSong"></b><span class="t" id="soTm"></span></div>'+
+  orb.innerHTML='<div class="cap" aria-live="polite"><small id="soWho"></small><b id="soSong"></b><span class="t" id="soTm"></span>'+
+    '<span class="ctr"><button type="button" class="list" id="soList">'+I.stars+'곡 목록</button><span class="mv"><button type="button" id="soMute" aria-label="음소거">'+I.von+'</button><input type="range" id="soVol" min="0" max="100" aria-label="음량"></span></span></div>'+
     '<div class="wrapO"><button type="button" class="orb" id="soPlay" aria-label="재생"><img id="soJk" alt="">'+
     '<span class="pp">'+P+'</span></button><svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="48"/><circle class="fg" id="soRing" cx="50" cy="50" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>'+
     '<button type="button" class="sb stars" id="soOpen" aria-label="별자리 곡 목록 열기">'+I.stars+'</button>'+
@@ -2491,7 +2646,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     $('skShuf').classList.toggle('on',sh&&sh.classList.contains('on'));
     $('skRep').classList.toggle('on',rp&&rp.classList.contains('on'));$('skRep').querySelector('i').textContent=rp?rp.querySelector('i').textContent:'';
     if(rp)$('skRep').setAttribute('aria-label',rp.getAttribute('aria-label'));
-    $('skVol').value=au.muted?0:Math.round(au.volume*100);
+    var vv=au.muted?0:Math.round(au.volume*100);$('skVol').value=vv;$('soVol').value=vv;$('soVol').style.setProperty('--p',vv+'%');orb.classList.toggle('muted',au.muted||au.volume===0);
     tick();
   }
   function tick(){
@@ -2508,7 +2663,8 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   $('soNext').onclick=$('skNext').onclick=function(){act('next')};
   $('skShuf').onclick=function(){act('shuffle');sync()};
   $('skRep').onclick=function(){act('repeat');sync()};
-  $('skMute').onclick=function(){act('mute')};
+  $('skMute').onclick=$('soMute').onclick=function(){act('mute')};
+  $('soVol').oninput=function(){this.style.setProperty('--p',this.value+'%');vol.value=this.value;vol.dispatchEvent(new Event('input'))};
   $('skVol').oninput=function(){vol.value=this.value;vol.dispatchEvent(new Event('input'))};
   var skSeeking=false;
   $('skSeek').oninput=function(){skSeeking=true;this.style.setProperty('--p',(this.value/10)+'%');seek.value=this.value;seek.dispatchEvent(new Event('input'))};
@@ -2530,7 +2686,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var lastFocus;
   function open(){lastFocus=document.activeElement;sky.classList.add('open');document.body.classList.add('sky-lock');orb.classList.add('hide');layout();sync();setTimeout(function(){$('skX').focus();var c=field.querySelector('.cur');if(c&&innerWidth<=820)c.scrollIntoView({block:'center'})},50)}
   function close(){sky.classList.remove('open');document.body.classList.remove('sky-lock');orb.classList.remove('hide');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-  $('soOpen').onclick=open;$('skX').onclick=close;
+  $('soOpen').onclick=$('soList').onclick=open;$('skX').onclick=close;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sky.classList.contains('open'))close()});
   addEventListener('resize',function(){if(sky.classList.contains('open'))layout()});
   /* 다른 페이지의 '테마곡 듣기' 버튼, 새 기록지 등이 열릴 때 */
@@ -2549,11 +2705,11 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
      스크롤 위치(화면 단위 T)가 곧 시간. 화면은 관성으로 T를 따라가고,
      모든 장면 요소의 위치·투명도는 T로 계산한다. 장면끼리는 겹치며 넘어간다. */
   var FACES=['edelweiss','anemone','aconite','belladonna','digitalis','aster','marigold','dahlia','chamomile','iris','mandragora','ranunculus','lobelia','azalea','gloxinia','cineraria','impatiens','hortensia','nymphaea','lavender','camellia','hellebore','clematis','amaryllis'];
-  var CH=[['대륙',0],['마녀회',8.5],['유배',17.9],['협약',25.9],['대결계',35.4],['지금',41.4]];
-  var TOTAL=49;
+  var CH=[['대륙',0],['마녀회',8.5],['유배',17.9],['협약',25.9],['대결계',31.9],['지금',37.9]];
+  var TOTAL=43.8;
   /* 그림은 처음 짠 시간축(T)으로 움직인다. 글줄이 늘어난 구간만 늘여서 새 시간축(N)에 잇는다 */
-  var KN=[[0,0],[2.0,3.6],[5.3,8.4],[7.4,11.5],[9.6,13.7],[12.3,17.6],[13.3,18.6],[15.4,23.4],[15.9,23.9],[17.9,25.9],[20.4,28.6],[23.1,35.6],[23.9,36.4],[25.7,39.2],[26.3,39.8],[28.5,42.0],[29.0,42.5],[30.8,46.2],[33.6,49.0]];
-  function O(n){for(var i=1;i<KN.length;i++)if(n<=KN[i][1]){var a=KN[i-1],b=KN[i];return a[0]+(b[0]-a[0])*(n-a[1])/(b[1]-a[1])}return KN[KN.length-1][0]+(n-49)}
+  var KN=[[0,0],[2.0,3.6],[5.3,8.4],[7.4,11.5],[9.6,13.7],[12.3,17.6],[13.3,18.6],[15.4,23.4],[15.9,23.9],[17.9,25.9],[20.4,28.6],[23.1,32.1],[23.9,32.9],[25.7,35.7],[26.3,36.3],[28.5,38.5],[29.0,39.0],[30.8,41.0],[33.6,43.8]];
+  function O(n){for(var i=1;i<KN.length;i++)if(n<=KN[i][1]){var a=KN[i-1],b=KN[i];return a[0]+(b[0]-a[0])*(n-a[1])/(b[1]-a[1])}var z=KN[KN.length-1];return z[0]+(n-z[1])}
   /* 임시 편지 아이콘 */
   var LETTER='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44"><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6eddb"/><stop offset="1" stop-color="#e6d6b6"/></linearGradient></defs><rect x="1" y="1" width="62" height="42" rx="3" fill="url(#p)" stroke="#a88c62" stroke-width="1.2"/><path d="M2.5 41 L25 21 M61.5 41 L39 21" stroke="#c9b28a" stroke-width="1.1" fill="none"/><path d="M2 2.5 L32 26 L62 2.5" fill="#efe2c6" stroke="#a88c62" stroke-width="1.2" stroke-linejoin="round"/><circle cx="32" cy="26" r="6.4" fill="#a3302a"/><circle cx="32" cy="26" r="6.4" fill="none" stroke="#7a1f1a" stroke-width=".8"/><circle cx="32" cy="26" r="3.4" fill="none" stroke="#e48a7f" stroke-width=".8"/></svg>');
 
@@ -2570,9 +2726,9 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var html=''+
   '<div class="L" id="pA"><div class="glow"></div><div class="flame"></div></div>'+
   '<div class="L" id="pHaze"><div class="haze"></div></div>'+
-  '<div class="L" id="pB1"><div class="bg" style="background-image:url(img/deed/lavender.webp)"></div></div>'+
-  '<div class="L" id="pB2"><div class="bg" style="background-image:url(img/deed/aconite.webp)"></div></div>'+
-  '<div class="L" id="pB3"><div class="bg" style="background-image:url(img/deed/nymphaea.webp)"></div></div>'+
+  '<div class="L" id="pB1"><div class="bg" style="background-image:url(img/pro-deed-lavender.webp)"></div></div>'+
+  '<div class="L" id="pB2"><div class="bg" style="background-image:url(img/pro-deed-aconite.webp)"></div></div>'+
+  '<div class="L" id="pB3"><div class="bg" style="background-image:url(img/pro-deed-nymphaea.webp)"></div></div>'+
   '<div class="L" id="pBs"><div class="shade"></div></div>'+
   '<div class="L" id="pC"><div class="art"><div class="cam"><img src="img/pro-asphodel.webp" alt=""></div></div><div class="vig"></div><div class="dim"></div></div>'+
   '<div class="L" id="pFog"><div class="fog"></div></div>'+
@@ -2582,7 +2738,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   '<div class="L" id="pH"><p class="tally">KEEPER\'S OFFICE · RESIGNATIONS</p>'+[0,1,2,3,4].map(function(k){return '<div class="note" id="pN'+k+'"><b>사 직 서</b>'+lines(7)+'<span class="st">RESIGNED</span></div>'}).join('')+'</div>'+
   '<div class="L" id="pFl"><div class="flash"></div></div>'+
   '<div class="L" id="pI"><div class="pic" id="pIp" style="transform-origin:50% 82%"><img src="img/pro-barrier.webp" alt=""></div><div class="shade"></div></div>'+
-  '<div class="L" id="pJ"><div class="pic" id="pJp" style="transform-origin:53.6% 18%"><img src="img/pro-tower.webp" alt=""></div><div class="shade"></div></div>'+
+  '<div class="L" id="pJ"><div class="pic" id="pJp" style="transform-origin:49.5% 29%"><img src="img/pro-tower.webp" alt=""></div><div class="shade"></div></div>'+
   '<div class="L" id="pK"><div class="pic" id="pKp" style="transform-origin:62.5% 40%"><img src="img/pro-office.webp" alt=""><i class="lamp" style="left:62.5%;top:40%"></i></div><div class="waver"></div><div class="shade"></div></div>'+
   '<div class="L" id="pLp"><div class="lp"></div></div>'+
   '<div class="L" id="pL"><div class="pic" id="pLpic" style="transform-origin:57.9% 26.8%"><img src="img/pro-lighthouse.webp" alt=""><i class="lamp" style="left:57.9%;top:26.8%"></i></div><div class="shade"></div></div>'+
@@ -2601,17 +2757,14 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
    ['t5c','','수십 년에 한 척, 수백 년에 한 척,<br><em>이송선</em>이 <em>천 년이 넘도록</em> 남쪽 바다로 향했다.'],
    ['t6a','hi','<span class="gr">인간들은 감옥을 지었다고 믿었다.</span>'],
    ['t6b','hi','<br><br><em>마녀들은 그곳을 피난처라 불렀다.</em>'],
-   ['t7','','마녀가 한 섬에 모인다는 사실에 대륙이 떨었다.<br>아스포델은 <em>인간 관리인</em>을 받는 <em>협약</em>을 맺었다.'],
+   ['t7','','마녀가 한 섬에 모인다는 사실에 대륙이 떨었다.<br>아스포델은 <em>인간 관리인</em>을 받는 <em>협약을 맺었다.</em>'],
    ['t8a','','<em>관리인</em>들이 하나둘 섬에 왔다.<br><em>1년</em>을 버틴 사람은 거의 없었다.'],
-   ['t8b','','어떤 관리인은 마녀가 무서워<br>숙소 밖으로 <em>한 발짝도</em> 나오지 않았다.'],
-   ['t8c','','어떤 관리인은 마녀를 길들이겠다며<br><em>규칙서</em>부터 펼쳐 들었다.'],
    ['t8d','','겁쟁이는 장난 몇 번에 <em>짐을 쌌고</em><br>허세꾼은 마녀들 등쌀에 <em>울면서</em> 떠났다.'],
    ['t9a','','관리인마저 떠난 섬을 두고<br>대륙의 <em>위험론</em>이 <em>다시 들끓었다.</em>'],
    ['t9b','','아스포델은 제도 전체를 <em>대결계</em>로 덮었다.'],
    ['t10','','그리고 <em>별의 탑</em>을 안에서 걸어 잠그고<br><em>자취를 감췄다.</em>'],
-   ['t11a','','<em>협약을 지킬 인간</em>이 사라진 지<br>여러 해가 <em>흘렀다.</em>'],
-   ['t11b','','지키는 사람 없는 협약이 삐걱대기 시작했다.<br><em>결계</em>도 함께 <em>흔들렸다.</em>'],
-   ['t12','l12','바로 그때 <em>한 사람</em>이 바다에서 <em>떠밀려 왔다.</em>']
+   ['t11b','','<em>지키는 사람 없는 협약</em>이 삐걱대고<br><em>결계</em>도 함께 <em>흔들렸다.</em>'],
+   ['t12','l12','바로 그때 <em>한 사람</em>이<br>바다에서 <em>떠밀려 왔다.</em>']
   ].map(function(t){return '<p class="tx '+t[1]+'" id="'+t[0]+'">'+t[2]+'</p>'}).join('')+
   '<div class="go" id="pGo"><button type="button" class="pri" data-pr="toon">당신의 이야기, 웹툰으로 보기</button><button type="button" data-pr="close">제도로 들어가기</button></div>';
 
@@ -2619,7 +2772,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   el.innerHTML='<div class="stage">'+html+'</div><div class="scroller" tabindex="-1"><div class="track"></div></div>'+
     '<p class="hd"><b>PROLOGUE</b> · 샹타네트 연혁</p>'+
     '<nav class="dots" aria-label="챕터">'+CH.map(function(c,i){return '<button type="button" data-ch="'+i+'" aria-label="'+c[0]+'"><span>'+c[0]+'</span></button>'}).join('')+'</nav>'+
-    '<div class="ctl"><div class="snd"><button type="button" class="mu" data-pr="mute" aria-label="음소거"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="von" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/><path class="voff" d="M3 9v6h4l5 5V4L7 9H3Zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7Z"/></svg></button><input type="range" class="pv" min="0" max="100" aria-label="음량"></div><button type="button" class="auto" data-pr="auto">▶ AUTO</button><button type="button" data-pr="close">SKIP</button></div>'+
+    '<div class="ff" aria-hidden="true">▶▶ 2배속</div><div class="ctl"><div class="snd"><button type="button" class="mu" data-pr="mute" aria-label="음소거"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="von" d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/><path class="voff" d="M3 9v6h4l5 5V4L7 9H3Zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7Z"/></svg></button><input type="range" class="pv" min="0" max="100" aria-label="음량"></div><button type="button" class="auto" data-pr="auto">▶ AUTO</button><button type="button" data-pr="close">SKIP</button></div>'+
     '<p class="hint" id="pHint">SCROLL</p><div class="bar"><i id="pBar"></i></div>';
   document.body.appendChild(el);
   var $=function(id){return document.getElementById(id)};
@@ -2629,7 +2782,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var TX={};
   [].forEach.call(el.querySelectorAll('.tx'),function(p){
     var walk=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=walk.nextNode())nodes.push(n);
-    nodes.forEach(function(t){var f=document.createDocumentFragment();t.textContent.split(/(\s+)/).forEach(function(s){if(!s)return;if(/^\s+$/.test(s)){f.appendChild(document.createTextNode(' '));return}var w=document.createElement('span');w.className='w';var i=document.createElement('i');i.textContent=s;w.appendChild(i);f.appendChild(w)});t.parentNode.replaceChild(f,t)});
+    nodes.forEach(function(t){var f=document.createDocumentFragment();t.textContent.split(/([ \t\r\n]+)/).forEach(function(s){if(!s)return;if(/^[ \t\r\n]+$/.test(s)){f.appendChild(document.createTextNode(' '));return}var w=document.createElement('span');w.className='w';var i=document.createElement('i');i.textContent=s;w.appendChild(i);f.appendChild(w)});t.parentNode.replaceChild(f,t)});
     TX[p.id]={el:p,w:[].slice.call(p.querySelectorAll('.w>i'))};
   });
   /* a~b 동안 단어가 차례로 올라오고, c~d 동안 차례로 위로 빠진다 */
@@ -2644,13 +2797,13 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   function tf(e,s){e.style.transform=s}
 
   /* ── 자리 계산 ── */
-  var PT,kOx=0,deskP=[0,0],lantern=[0,0],lampP=[0,0],W,H,hand=[0,0],ring=[],mob,notesPos;
+  var ringC=[0,0],PT,kOx=0,deskP=[0,0],lantern=[0,0],lampP=[0,0],W,H,hand=[0,0],ring=[],mob,notesPos;
   function layout(){
     W=sc.clientWidth;H=sc.clientHeight;mob=W<=720;
     track.style.height=(TOTAL*H+H)+'px';
     var a=el.querySelector('.art').getBoundingClientRect();hand=[a.left+a.width*.375,a.top+a.height*.41];
     var fh=mob?17:24,fy=el.querySelector('.fly').getBoundingClientRect().top,bot=el.querySelector('#t4b').getBoundingClientRect().top-fy-14-fh,top=fh+18;var cx=W/2,rx=Math.min(300,W*.4),ry=Math.min(196,H*.24,(bot-top)/2),cy=Math.max(top+ry,Math.min(H*(mob?.36:.42),bot-ry));
-    ring=FACES.map(function(_,i){var t=i/FACES.length*Math.PI*2-Math.PI/2,r=i%2?1:.78;return [cx+Math.cos(t)*rx*r,cy+Math.sin(t)*ry*r]});
+    ringC=[cx,cy];$('pSeal').style.top=cy+'px';ring=FACES.map(function(_,i){var t=i/FACES.length*Math.PI*2-Math.PI/2,r=i%2?1:.78;return [cx+Math.cos(t)*rx*r,cy+Math.sin(t)*ry*r]});
     var pw=Math.max(W*1.08,H*1.62),ph=pw/1.5,pl=(W-pw)/2,pt=(H-ph)/2;PT=function(x,y){return [pl+pw*x,pt+ph*y]};
     lantern=PT(.531,.56);lampP=PT(.579,.268);kOx=mob?-pw*.1:0;deskP=PT(.625,.40);deskP[0]+=kOx;
     var k=mob?.6:1;notesPos=[[-30,6,-7],[26,-8,5],[-14,-12,-3],[34,2,8],[2,-4,-2]].map(function(p){return [p[0]*k,p[1],p[2]]});
@@ -2684,13 +2837,13 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
       lt.style.opacity=ltO.toFixed(3);
       lt.style.transform='translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px) rotate('+wob.toFixed(1)+'deg) rotateY('+(ry+flip*90).toFixed(1)+'deg) scale('+sz.toFixed(3)+')';
       /* 원이 조이며 봉랍 속으로 */
-      var pull=seg(T,11.8+i*.012,12.6+i*.012),cx=W/2,cy=H*(mob?.36:.42);
+      var pull=seg(T,11.8+i*.012,12.6+i*.012),cx=ringC[0],cy=ringC[1];
       var fx=mix(tg[0],cx,pull),fy=mix(tg[1],cy,pull);
       fc.style.opacity=(flip*(1-seg(T,12.2,12.7))).toFixed(3);
       fc.style.transform='translate('+fx.toFixed(1)+'px,'+fy.toFixed(1)+'px) rotateY('+((1-flip)*-90).toFixed(1)+'deg) scale('+mix(1,.3,pull).toFixed(3)+')';
     }
     var sealIn=seg(T,10.3,10.9),sealShrink=seg(T,12.3,13.0);
-    var se=$('pSeal'),sc0=[W/2,H*(mob?.36:.42)],mv=seg(T,12.3,13.0);se.style.opacity=(sealIn*(1-seg(T,12.8,13.2))).toFixed(3);tf(se,'translate('+((lantern[0]-sc0[0])*mv).toFixed(1)+'px,'+((lantern[1]-sc0[1])*mv).toFixed(1)+'px) scale('+(mix(.6,1,sealIn)*mix(1,.12,sealShrink)).toFixed(3)+')');
+    var se=$('pSeal'),sc0=ringC,mv=seg(T,12.3,13.0);se.style.opacity=(sealIn*(1-seg(T,12.8,13.2))).toFixed(3);tf(se,'translate('+((lantern[0]-sc0[0])*mv).toFixed(1)+'px,'+((lantern[1]-sc0[1])*mv).toFixed(1)+'px) scale('+(mix(.6,1,sealIn)*mix(1,.12,sealShrink)).toFixed(3)+')');
     var dt0=$('pDot');op('pDot',bell(T,12.7,13.1,13.6,14.3));tf(dt0,'translate('+lantern[0].toFixed(1)+'px,'+lantern[1].toFixed(1)+'px)');
     /* 봉랍이 지도 위의 한 점이 되고, 카메라가 뒤로 빠진다 */
     op('pE',bell(T,12.5,13.3,15.1,15.9));
@@ -2738,15 +2891,12 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     say('t6b',N,24.7,25.2,25.5,25.9);
     say('t7',N,26.3,26.9,28.0,28.4);
     say('t8a',N,28.9,29.4,30.2,30.5);
-    say('t8b',N,30.6,31.1,31.9,32.2);
-    say('t8c',N,32.3,32.8,33.4,33.7);
-    say('t8d',N,33.8,34.3,35.0,35.3);
-    say('t9a',N,36.4,36.9,37.5,37.8);
-    say('t9b',N,37.9,38.4,39.0,39.3);
-    say('t10',N,39.9,40.5,41.5,41.9);
-    say('t11a',N,42.6,43.1,43.7,44.0);
-    say('t11b',N,44.0,44.5,45.4,45.7);
-    say('t12',N,47.1,47.7,99,100);
+    say('t8d',N,30.6,31.1,31.9,32.2);
+    say('t9a',N,32.9,33.4,34.0,34.3);
+    say('t9b',N,34.4,34.9,35.5,35.8);
+    say('t10',N,36.4,37.0,38.0,38.4);
+    say('t11b',N,39.1,39.6,40.6,40.9);
+    say('t12',N,41.9,42.5,99,100);
     /* 틀 */
     $('pHint').style.opacity=(1-seg(N,.1,.6)).toFixed(3);
     $('pBar').style.width=(N/TOTAL*100).toFixed(2)+'%';
@@ -2755,12 +2905,12 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   }
 
   /* ── 관성 루프 ── */
-  var cur=0,want=0,raf=0,last=0,auto=false,pos=0,openNow=false;
+  var cur=0,want=0,raf=0,last=0,auto=false,pos=0,openNow=false,fast=false;
   function aim(){want=clamp(sc.scrollTop/H,0,TOTAL)}
   function tick(now){
     raf=0;if(!openNow)return;
     var dt=Math.min(.05,(now-(last||now))/1000);last=now;
-    if(auto){pos+=dt*H*.5;sc.scrollTop=pos;if(sc.scrollTop>=TOTAL*H-1){stopAuto()}}
+    if(auto){pos+=dt*H*.5*(fast?2:1);sc.scrollTop=pos;if(sc.scrollTop>=TOTAL*H-1){stopAuto()}}
     aim();var gap=want-cur;
     if(Math.abs(gap)>.0005)cur+=gap*(1-Math.exp(-dt*(auto?14:7)));else cur=want;
     render(cur);
@@ -2781,7 +2931,26 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     else if(a==='mute'){var m=document.querySelector('#pl [data-act="mute"]');if(m)m.click()}
     else if(a==='toon'){close();var t=document.getElementById('toonOpen');if(t)setTimeout(function(){t.click()},400)}
   });
-  ['wheel','touchstart'].forEach(function(k){sc.addEventListener(k,function(){if(auto)stopAuto()},{passive:true})});
+  /* 화면을 꾹 누르고 있으면 2배속. 손을 떼면 원래대로 (자동 재생이 꺼져 있었으면 다시 멈춤) */
+  var holdT=0,held=false,wasAuto=false,hx=0,hy=0;
+  function holdEnd(){clearTimeout(holdT);if(!held)return;held=false;fast=false;el.classList.remove('fast');if(!wasAuto)stopAuto()}
+  sc.addEventListener('pointerdown',function(e){
+    if(e.button>0||e.target.closest('button,a,input,.ctl,.dots'))return;
+    hx=e.clientX;hy=e.clientY;clearTimeout(holdT);
+    holdT=setTimeout(function(){held=true;wasAuto=auto;if(!auto)startAuto();fast=true;el.classList.add('fast')},280);
+  });
+  sc.addEventListener('pointermove',function(e){if(!held&&Math.abs(e.clientX-hx)+Math.abs(e.clientY-hy)>10)clearTimeout(holdT)});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(k){sc.addEventListener(k,holdEnd)});
+  sc.addEventListener('contextmenu',function(e){if(held||holdT)e.preventDefault()});
+  /* 하단 바: 누르거나 끌면 그 지점으로 이동 (쇼츠처럼). 자동 재생 중이면 그 자리부터 이어서 재생 */
+  var bar=el.querySelector('.bar'),seeking=false;
+  function seek(e){var r=bar.getBoundingClientRect(),t=clamp((e.clientX-r.left)/r.width,0,1)*TOTAL;sc.scrollTop=t*H;cur=want=t;pos=sc.scrollTop;render(t)}
+  bar.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();seeking=true;el.classList.add('seek');try{bar.setPointerCapture(e.pointerId)}catch(x){}seek(e)});
+  bar.addEventListener('pointermove',function(e){if(seeking)seek(e)});
+  ['pointerup','pointercancel'].forEach(function(k){bar.addEventListener(k,function(){seeking=false;el.classList.remove('seek')})});
+  /* 직접 굴리면 자동 재생을 멈춘다 */
+  sc.addEventListener('wheel',function(){if(auto)stopAuto()},{passive:true});
+  sc.addEventListener('touchmove',function(){if(auto&&!held){clearTimeout(holdT);stopAuto()}},{passive:true});
   document.addEventListener('keydown',function(e){if(!openNow)return;if(e.key==='Escape')close();else if(auto&&/Arrow|Page|Home|End| /.test(e.key))stopAuto()});
   addEventListener('resize',function(){if(!openNow)return;var t=cur;layout();sc.scrollTop=t*H;cur=want=t;render(t)});
   window.WitchPrologue={open:open,close:close,_go:function(t){sc.scrollTop=t*H;cur=want=t;render(t)}};
@@ -2803,7 +2972,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var seal=document.getElementById('enter');
   if(seal&&pau)seal.addEventListener('click',function(){if(!pau.paused)return;var b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.play='asphodel';b.innerHTML='<span></span>';document.body.appendChild(b);b.click();b.remove()});
   /* 그림은 미리 불러 둔다 */
-  ['img/pro-asphodel.webp','img/pro-ship.webp','img/pro-barrier.webp','img/pro-tower.webp','img/pro-office.webp','img/pro-lighthouse.webp','img/deed/lavender.webp','img/deed/aconite.webp','img/deed/nymphaea.webp'].forEach(function(s){var i=new Image();i.src=s});
+  ['img/pro-asphodel.webp','img/pro-ship.webp','img/pro-barrier.webp','img/pro-tower.webp','img/pro-office.webp','img/pro-lighthouse.webp','img/pro-deed-lavender.webp','img/pro-deed-aconite.webp','img/pro-deed-nymphaea.webp'].forEach(function(s){var i=new Image();i.src=s});
 })();
 </script>
 </body>
