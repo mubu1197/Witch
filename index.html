@@ -1013,6 +1013,8 @@ body.has-pl footer{padding-bottom:170px}
 .tl-card{grid-template-columns:1fr}
 .tl-card .art .pic{right:-10px;width:min(27%,290px)}
 .tl-card .art{padding-bottom:40px}
+/* PC: 그림과 글을 한 화면에 나란히 */
+@media(min-width:861px){.tl-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.tl-card .tx .dh{flex-wrap:wrap;row-gap:4px}}
 
 
 /* ============================================================
@@ -2022,7 +2024,7 @@ var WITCHES=[
    caught:'자고 있었다. 깨워도 일어나지 않아서, 병사들은 침대째 들어 이송선에 실었다. 항해하는 동안 폭풍이 두 번 지나갔지만 그녀는 한 번도 눈을 뜨지 않았다. 섬에 닿아 침대를 내릴 때에야 하품을 하며 여기가 어디냐고 물었다.'},
   {k:'iris',ep:'흉보',nm:'아이리스',la:'Iris',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'쾌활 · 발랄 · 기민',age:260,hid:'좋은 소식',art:'바람의 전언',
    aside:'바람에 말을 실어 어디로든 보내고, 바람이 실어 오는 말을 듣는다. 남의 필체도 흉내 낸다.',
-   deed:'국경의 낡은 종탑에 숨어 살며 바람이 실어 오는 소문을 듣는 것이 낙이었다. 어느 해 겨울, 바람은 여섯 나라가 손잡고 마녀 사냥에 나선다는 밀약을 실어 왔다. 그녀는 여섯 왕궁에 같은 날 선전포고 편지를 보냈다. 필체도 인장도 진짜와 다를 바 없었다. 그해 봄, 동맹군은 서로를 향해 진군했다.',
+   deed:'국경의 낡은 종탑에 숨어 살며 바람이 실어 오는 소문을 듣는 것이 낙이었다. 어느 해 겨울, 바람은 여섯 나라가 손잡고 마녀 사냥에 나선다는 밀약을 실어 왔다. 그녀는 여섯 왕궁에 같은 날 선전포고 편지를 보냈다. 필체도 인장도 진짜와 다를 바 없었다. 이듬해 봄, 동맹군은 서로를 향해 진군했다.',
    caught:'교단의 추적관들은 여섯 통의 편지에 남은 마력의 흔적을 거슬러 국경의 낡은 종탑에 이르렀다. 그녀는 일곱 번째 편지를 쓰고 있었다. 문이 열린 뒤에도 마지막 문장을 다 적고서야 펜을 놓았다. 그 편지는 발송되지 않았고, 수신인이 누구였는지는 기록에 없다.'},
   {k:'mandragora',ep:'비명',nm:'만드라고라',la:'Mandragora',isle:'lierre',by:'club',arr:'마녀회 · 압송',good:'선량 · 섬세 · 배려',age:325,hid:'보호',art:'죽음의 비명소리',
    aside:'목소리에 죽음을 싣는다. 그녀가 의식을 담아 소리 내어 한 말을 들은 자는 그 자리에서 숨이 멎는다.',
@@ -2592,27 +2594,27 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
     nodes.forEach(function(n){n.classList.toggle('hit',!!k&&n.dataset.isle===k)});
   });
 
-  /* 배치: 줄마다 방향을 바꿔 가며 지그재그 */
+  /* 배치: 모든 줄을 왼쪽에서 오른쪽으로 읽고, 줄 끝에서 다음 줄 첫 칸으로 돌아 내려간다 */
   var pts=[],cols=7,rowH=150;
   function layout(){
     var W=map.clientWidth;
     cols=W>=1040?7:W>=820?6:W>=620?5:W>=460?4:3;
     rowH=W>=620?156:136;
     var pad=W>=620?78:52,top=W>=620?54:46,colW=(W-pad*2)/(cols-1),k=rowH*.68;
-    pts=stops.map(function(w,i){var r=Math.floor(i/cols),c=i%cols;return [pad+(r%2?cols-1-c:c)*colW,top+r*rowH]});
+    pts=stops.map(function(w,i){var r=Math.floor(i/cols),c=i%cols;return [pad+c*colW,top+r*rowH]});
     var rows=Math.ceil(stops.length/cols);
     map.style.height=(top+(rows-1)*rowH+98)+'px';
     svg.setAttribute('viewBox','0 0 '+W+' '+map.clientHeight);
     nodes.forEach(function(n,i){n.style.left=pts[i][0]+'px';n.style.top=pts[i][1]+'px'});
-    var d=pathTo(stops.length-1,k);pBase.setAttribute('d',d);pDots.setAttribute('d',d);
-    map._k=k;lit(cur,false);
+    var d=pathTo(stops.length-1,Math.min(pad-10,44));pBase.setAttribute('d',d);pDots.setAttribute('d',d);
+    map._k=Math.min(pad-10,44);lit(cur,false);
   }
   function pathTo(n,k){
     var d='M'+pts[0][0]+' '+pts[0][1];
     for(var i=1;i<=n;i++){
       var a=pts[i-1],b=pts[i];
       if(a[1]===b[1])d+=' L'+b[0]+' '+b[1];
-      else{var right=Math.floor((i-1)/cols)%2===0,x=a[0]+(right?k:-k);d+=' C'+x+' '+a[1]+' '+x+' '+b[1]+' '+b[0]+' '+b[1]}
+      else{var ym=a[1]+(b[1]-a[1])*.62,r=k;d+=' C'+(a[0]+r)+' '+a[1]+' '+(a[0]+r)+' '+ym+' '+a[0]+' '+ym+' L'+b[0]+' '+ym+' C'+(b[0]-r)+' '+ym+' '+(b[0]-r)+' '+b[1]+' '+b[0]+' '+b[1]}
     }
     return d;
   }
