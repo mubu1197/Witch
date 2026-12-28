@@ -302,7 +302,7 @@ function intro(){
   var ready=!S.tower&&total()>=CFG.tower;
   stage.innerHTML='<div class="card"><div class="k">CHANDELLE · '+S.day+'일째 아침 우편</div><h1>청구서 심사</h1>'+
     '<p>등대 문 밑으로 청구서가 밀려 들어왔다.<br>오늘은 '+CFG.day+'장이다.</p>'+
-    '<p>허가하든 기각하든 조항을 고쳐 허가하든 당신 마음이다.<br>다만 마녀들은 결과를 꼭 한마디씩 한다.</p>'+
+    '<p>허가든 기각이든 조항을 고친 허가든 당신 마음이다.<br>다만 마녀들은 결과를 듣고 꼭 한마디씩 한다.</p>'+
     (ready?'<p class="note">에투알 섬 꼭대기에서 오래 꺼져 있던 빛이 보인다.</p>':'')+
     '<button type="button" id="go">봉투 뜯기</button><button type="button" class="sm" id="rl">관계 보기</button>'+
     '<div class="lv">함께 지낸 마녀 '+ks.length+'명 · 연인 '+Object.keys(S.lover).length+'명</div>'+
