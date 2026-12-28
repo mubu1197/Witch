@@ -165,6 +165,10 @@ button{font:inherit;cursor:pointer}
 .cut .hint{margin-top:26px;font-family:var(--type);font-size:11px;letter-spacing:.2em;color:#6f7890}
 .cut .done{margin-top:20px;font-family:var(--hand);font-size:26px;color:#e9c07a}
 .card .lv{margin-top:10px;font-size:13px;color:#7a6a53}
+/* 개발자 도구: 주소 끝에 #dev=비밀말 을 붙여 열었을 때만 보인다 */
+.card .dev{margin-top:16px;padding:12px;border:1px dashed #a3352f;border-radius:10px;text-align:center}
+.card .dev b{display:block;margin-bottom:8px;font-family:var(--type);font-size:11px;letter-spacing:.2em;color:#a3352f}
+.card .dev button{margin:3px;height:34px;padding:0 12px;border-radius:99px;border:1px solid #a3352f;background:transparent;color:#a3352f;font-size:13px}
 .card .sm{background:none;color:#7a6a53;border:1px solid #c9b993;height:38px;font-size:13px;margin-left:6px;transition:background .2s,color .2s,border-color .2s}
 .card .sm.warn{background:#a3352f;border-color:#a3352f;color:#fbf6ea;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
@@ -269,7 +273,7 @@ function parse(txt){
       return;
     }
     if(kind==='청구서'){
-      if(key==='제목')cur.t=v;else if(key==='근거')cur.art=v;else if(key==='기한')cur.due=v;else if(key==='전달')cur.via=v;
+      if(key==='조건')cur.lover=v.trim()==='연인';else if(key==='제목')cur.t=v;else if(key==='근거')cur.art=v;else if(key==='기한')cur.due=v;else if(key==='전달')cur.via=v;
       else if(key==='멘트')cur.memo.push(v);else if(key==='허가')cur.ok.push(v);else if(key==='기각')cur.no.push(v);
       else if(key==='조항'){var q=v.split('|');cur.mods.push({n:q[0].trim(),add:(q[1]||'').trim(),say:[]})}
       else if(key==='반응'&&cur.mods.length)cur.mods[cur.mods.length-1].say.push(v);
@@ -307,9 +311,16 @@ function intro(){
     '<button type="button" id="go">봉투 뜯기</button><button type="button" class="sm" id="rl">관계 보기</button>'+
     '<div class="lv">함께 지낸 마녀 '+ks.length+'명 · 연인 '+Object.keys(S.lover).length+'명</div>'+
     (S.fav&&W[S.fav]?'<div class="fvl">단골 · '+esc(W[S.fav].nm)+'</div>':'')+
-    (S.day>1?'<button type="button" class="sm" id="rs" style="margin-top:10px">기록 처음부터</button>':'')+'</div>';
+    (S.day>1?'<button type="button" class="sm" id="rs" style="margin-top:10px">기록 처음부터</button>':'')+
+    (DEV?'<div class="dev"><b>DEV · 개발자 도구</b><button type="button" id="dvL">모두 연인으로</button><button type="button" id="dvP">연인 청구서 몰아 보기</button><button type="button" id="dvX">도구 끄기</button></div>':'')+'</div>';
   $('go').onclick=function(){if(ready)towerEvent(start);else start()};
   $('rl').onclick=openRel;
+  if(DEV){
+    $('dvL').onclick=function(){ORDER.forEach(function(k){S.lover[k]=1;S.aff[k]=Math.max(S.aff[k]||0,CFG.stages[CFG.stages.length-1][1])});if(!S.tower)S.tower=2;save();intro()};
+    /* 연인 청구서 26장을 하루치로 한꺼번에 본다 */
+    $('dvP').onclick=function(){deck=ORDER.map(function(k){return C.find(function(c){return c.k===k&&c.lover})}).filter(Boolean);idx=0;dayAff={};tally={ok:0,mod:0,no:0};show()};
+    $('dvX').onclick=function(){DEV=false;try{localStorage.removeItem('chantDev')}catch(e){}intro()};
+  }
   /* 기록 지우기: 한 번 누르면 경고, 4초 안에 한 번 더 누르면 지운다 */
   if($('rs')){var rs=$('rs'),armed=0;rs.onclick=function(){
     if(!armed){armed=setTimeout(function(){armed=0;rs.classList.remove('warn');rs.textContent='기록 처음부터';var n=$('rsN');if(n)n.remove()},4000);
@@ -318,7 +329,8 @@ function intro(){
     clearTimeout(armed);S=blank();ORDER.forEach(function(k){S.aff[k]=0});save();intro()}}
 }
 function start(){
-  var byK={};C.forEach(function(c){if(W[c.k])(byK[c.k]=byK[c.k]||[]).push(c)});
+  /* 조건: 연인 청구서는 그 마녀와 연인일 때만 섞는다 */
+  var byK={};C.forEach(function(c){if(W[c.k]&&(!c.lover||S.lover[c.k]))(byK[c.k]=byK[c.k]||[]).push(c)});
   /* 아스포델 첫 청구서(탑 계단 부축)는 해금 직후 한 번만. 평소에는 나머지 중에서 */
   var once=byK.asphodel?byK.asphodel[0]:null;
   if(byK.asphodel)byK.asphodel=byK.asphodel.slice(1);
@@ -347,6 +359,8 @@ function start(){
   S.bag=bag;S.prev=picked.concat(first?['asphodel']:[]);S.lastC=S.lastC||{};
   deck=shuffle(picked).map(function(k){
     var list=byK[k],li=S.lastC[k],opts=list.map(function(_,i){return i}).filter(function(i){return list.length<2||i!==li}),i=pick(opts);
+    /* 연인 청구서가 있으면 절반 확률로 그걸 고른다 (지난번에 냈으면 쉰다) */
+    var lv=list.findIndex(function(x){return x.lover});if(lv>=0&&lv!==li&&Math.random()<.5)i=lv;
     S.lastC[k]=i;return list[i];
   });
   if(first)deck.unshift(first);
@@ -521,10 +535,21 @@ function fromDat(){
   for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K.charCodeAt(i%K.length)^(i*7&255);
   return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
 }
+/* 개발자 도구 열기: claim.html#dev=비밀말. 비밀말은 적지 않고 해시만 둔다 */
+var DEV=false;try{DEV=localStorage.getItem('chantDev')==='1'}catch(e){}
+var devGate=Promise.resolve();
+var dm=location.hash.match(/^#dev=(.+)$/);
+if(dm&&window.crypto&&crypto.subtle){
+  devGate=crypto.subtle.digest('SHA-256',new TextEncoder().encode(decodeURIComponent(dm[1]))).then(function(b){
+    var h=[].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+    if(h==='632aedf5b22872f315300e1dbe87a78e329f737493497c6c6bec2a4ca5fcc033'){DEV=true;try{localStorage.setItem('chantDev','1')}catch(e){}}
+    history.replaceState(null,'',location.pathname+location.search);
+  }).catch(function(){});
+}
 var local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 (local?fetch(encodeURI('미니게임_청구서_대사.txt'),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}):Promise.reject())
 .catch(fromDat).then(function(t){
-  parse(t);load();intro();
+  parse(t);load();return devGate.then(intro);
 }).catch(function(){
   stage.innerHTML='<div class="card"><h1>청구서를 못 불러왔어요</h1><p>잠시 뒤에 다시 열어 주세요.</p></div>';
 });
