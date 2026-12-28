@@ -165,10 +165,6 @@ button{font:inherit;cursor:pointer}
 .cut .hint{margin-top:26px;font-family:var(--type);font-size:11px;letter-spacing:.2em;color:#6f7890}
 .cut .done{margin-top:20px;font-family:var(--hand);font-size:26px;color:#e9c07a}
 .card .lv{margin-top:10px;font-size:13px;color:#7a6a53}
-/* 개발자 도구: 주소 끝에 #dev=비밀말 을 붙여 열었을 때만 보인다 */
-.card .dev{margin-top:16px;padding:12px;border:1px dashed #a3352f;border-radius:10px;text-align:center}
-.card .dev b{display:block;margin-bottom:8px;font-family:var(--type);font-size:11px;letter-spacing:.2em;color:#a3352f}
-.card .dev button{margin:3px;height:34px;padding:0 12px;border-radius:99px;border:1px solid #a3352f;background:transparent;color:#a3352f;font-size:13px}
 .card .sm{background:none;color:#7a6a53;border:1px solid #c9b993;height:38px;font-size:13px;margin-left:6px;transition:background .2s,color .2s,border-color .2s}
 .card .sm.warn{background:#a3352f;border-color:#a3352f;color:#fbf6ea;animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
@@ -224,7 +220,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <main class="stage" id="stage"></main>
 
-<script src="claim.dat.js?v=11ac56b4"></script>
+<script src="claim.dat.js?v=3b80be67"></script>
 <script>
 (function(){
 var KEEPER='관리인';try{KEEPER=localStorage.getItem('chantKeeper')||'관리인'}catch(e){}
@@ -312,17 +308,9 @@ function intro(){
     '<div class="lv">함께 지낸 마녀 '+ks.length+'명 · 연인 '+Object.keys(S.lover).length+'명</div>'+
     (S.fav&&W[S.fav]?'<div class="fvl">단골 · '+esc(W[S.fav].nm)+'</div>':'')+
     (S.day>1?'<button type="button" class="sm" id="rs" style="margin-top:10px">기록 처음부터</button>':'')+
-    (DEV?'<div class="dev"><b>DEV · 개발자 도구</b><button type="button" id="dvL">모두 연인으로</button><button type="button" id="dvP">연인 청구서 몰아 보기</button><button type="button" id="dvX">도구 끄기</button></div>':'')+'</div>';
+'</div>';
   $('go').onclick=function(){if(ready)towerEvent(start);else start()};
   $('rl').onclick=openRel;
-  if(DEV){
-    $('dvL').onclick=function(){ORDER.forEach(function(k){S.lover[k]=1;S.aff[k]=Math.max(S.aff[k]||0,CFG.stages[CFG.stages.length-1][1])});if(!S.tower)S.tower=2;save();intro()};
-    /* 연인 청구서 26장을 하루치로 한꺼번에 본다 */
-    $('dvP').onclick=function(){deck=ORDER.map(function(k){return C.find(function(c){return c.k===k&&c.lover})}).filter(Boolean);
-      if(!deck.length){this.textContent='연인 청구서를 못 찾았어요. 새로고침해 주세요';return}
-      idx=0;dayAff={};tally={ok:0,mod:0,no:0};show()};
-    $('dvX').onclick=function(){DEV=false;try{localStorage.removeItem('chantDev')}catch(e){}intro()};
-  }
   /* 기록 지우기: 한 번 누르면 경고, 4초 안에 한 번 더 누르면 지운다 */
   if($('rs')){var rs=$('rs'),armed=0;rs.onclick=function(){
     if(!armed){armed=setTimeout(function(){armed=0;rs.classList.remove('warn');rs.textContent='기록 처음부터';var n=$('rsN');if(n)n.remove()},4000);
@@ -537,21 +525,10 @@ function fromDat(){
   for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K.charCodeAt(i%K.length)^(i*7&255);
   return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
 }
-/* 개발자 도구 열기: claim.html#dev=비밀말. 비밀말은 적지 않고 해시만 둔다 */
-var DEV=false;try{DEV=localStorage.getItem('chantDev')==='1'}catch(e){}
-var devGate=Promise.resolve();
-var dm=location.hash.match(/^#dev=(.+)$/);
-if(dm&&window.crypto&&crypto.subtle){
-  devGate=crypto.subtle.digest('SHA-256',new TextEncoder().encode(decodeURIComponent(dm[1]))).then(function(b){
-    var h=[].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
-    if(h==='632aedf5b22872f315300e1dbe87a78e329f737493497c6c6bec2a4ca5fcc033'){DEV=true;try{localStorage.setItem('chantDev','1')}catch(e){}}
-    history.replaceState(null,'',location.pathname+location.search);
-  }).catch(function(){});
-}
 var local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 (local?fetch(encodeURI('미니게임_청구서_대사.txt'),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}):Promise.reject())
 .catch(fromDat).then(function(t){
-  parse(t);load();return devGate.then(intro);
+  parse(t);load();intro();
 }).catch(function(){
   stage.innerHTML='<div class="card"><h1>청구서를 못 불러왔어요</h1><p>잠시 뒤에 다시 열어 주세요.</p></div>';
 });
