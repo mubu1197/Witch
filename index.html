@@ -1585,7 +1585,7 @@ body.pr-lock{overflow:hidden}
 
 <!-- 표류 -->
 <section id="drift">
-  <div class="fstrip" id="fstrip" aria-label="샹타네트의 마녀들"><p class="fs-h"><span>샹타네트의 마녀</span><b></b></p><div class="fs-view"><div class="fs-track" id="fsTrack"></div></div></div>
+  <div class="fstrip" id="fstrip" aria-label="샹타네트의 마녀들"><p class="fs-h"><span>샹타네트의 마녀</span></p><div class="fs-view"><div class="fs-track" id="fsTrack"></div></div></div>
   <div class="wrap">
     <div class="intake" id="intake">
       <p class="tw">대륙에서 멀리 떨어진 남방 바다 한가운데, <mark class="kw">마녀들이 유배되는 다섯 개의 섬</mark>이 있다.</p>
@@ -2677,10 +2677,10 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var view=box.querySelector('.fs-view'),t=box.querySelector('.fs-track');
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function ep(e){return /(한|진)$/.test(e)?e:e+'의'}
-  var one=WITCHES.map(function(w,i){var d=ISLES[w.isle];
+  var LIST=WITCHES.concat([{k:'asphodel',ep:'종언',nm:'아스포델',isle:'etoile'}]);
+  var one=LIST.map(function(w,i){var d=ISLES[w.isle];
     return '<button type="button" class="fs-c" data-k="'+w.k+'" style="--c:'+d.c+'" title="'+esc(ep(w.ep))+' '+esc(w.nm)+'"><span class="f"><img src="img/witch/'+w.k+'.webp" alt="" loading="lazy" draggable="false"></span><span class="cap"><small class="ep">'+esc(ep(w.ep))+'</small><b>'+esc(w.nm)+'</b></span></button>'}).join('');
   t.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
-  box.querySelector('.fs-h b').textContent=WITCHES.length+'인';
   var x=0,vel=0,speed=-26,drag=false,moved=0,sx=0,sOff=0,lx=0,lt=0,hover=false,last=0;
   function wrap(){var h=t.scrollWidth/2||1;x=((x%h)-h)%h}
   function frame(now){
@@ -2695,7 +2695,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   addEventListener('pointermove',function(e){if(!drag)return;var now=performance.now(),dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));if(moved>6&&!view.hasPointerCapture(e.pointerId)){try{view.setPointerCapture(e.pointerId)}catch(z){}}x=sOff+dx;var d=now-lt;if(d>0)vel=vel*.6+((e.clientX-lx)/d*1000)*.4;lx=e.clientX;lt=now});
   function up(){if(!drag)return;drag=false;view.classList.remove('grab');if(performance.now()-lt>90)vel=0}
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  view.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();return}var b=e.target.closest('[data-k]');if(b&&window.openRec)openRec(b.dataset.k)},true);
+  view.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();return}var b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='asphodel'){location.hash='#case';return}if(window.openRec)openRec(b.dataset.k)},true);
   requestAnimationFrame(frame);
 })();
 </script>
