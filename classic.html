@@ -216,6 +216,30 @@ html.toon-on,html.toon-on body{overflow:hidden}
 .arts .h{margin-bottom:4px}
 .arts b{font-weight:800;font-size:17px;color:var(--ink)}
 .arts p{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink)}
+.sigil{margin-top:0}
+.sigil-fold{max-width:840px;margin:34px auto 0;scroll-margin-top:84px}
+.sigil-fold.sub{margin-top:12px}
+.sigil-fold>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 20px;border:1px solid rgba(243,180,90,.35);border-radius:6px;background:rgba(10,17,29,.72);color:var(--sea-title);cursor:pointer;transition:background .2s,border-color .2s}
+.sigil-fold>summary::-webkit-details-marker{display:none}
+.sigil-fold>summary:hover{background:rgba(243,180,90,.1);border-color:var(--lamp)}
+.sigil-fold>summary .k{flex:none;font-family:var(--type);font-size:12px;letter-spacing:.12em;color:var(--lamp)}
+.sigil-fold>summary b{flex:1;font-size:16px;font-weight:800}
+.sigil-fold>summary .t{flex:none;font-size:13px;color:var(--sea-mute)}
+.sigil-fold>summary .t::after{content:" ▾"}
+.sigil-fold[open]>summary{margin-bottom:14px}
+.sigil-fold[open]>summary .t::after{content:" ▴"}
+.sigil .slot.lore{--r:16/9;max-width:660px;margin:22px auto 6px}
+.see{display:inline-block;font-family:var(--type);font-size:13px;color:var(--red);text-decoration:none;border-bottom:1px dotted currentColor}
+.arts .see{display:inline-block;margin-top:6px;font-family:var(--type);font-size:13px;color:var(--red);text-decoration:none;border-bottom:1px dotted currentColor}
+.stages .h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stages li.now .n::after{content:"지금";display:block;margin-top:4px;font-size:11px;letter-spacing:.1em;color:var(--faint)}
+.stages .bar{flex:none;width:90px;height:5px;background:linear-gradient(90deg,var(--red) calc(var(--v)*20%),rgba(120,95,55,.18) 0);border-radius:3px}
+.sigil .keep{max-width:660px;margin:26px auto 0;padding:18px 20px;border:1px dashed var(--rule);background:rgba(255,255,255,.25)}
+.sigil .keep h4{margin:0 0 10px;font-size:17px;font-weight:800;color:var(--ink)}
+.sigil .keep ul{list-style:none;margin:0;padding:0}
+.sigil .keep li{display:grid;grid-template-columns:64px 1fr;column-gap:14px;padding:8px 0;font-size:16px;line-height:1.85;color:var(--ink)}
+.sigil .keep li b{font-family:var(--type);font-weight:400;font-size:14px;color:var(--red);padding-top:2px}
+@media(max-width:640px){.stages .bar{width:44px}.sigil .keep li{grid-template-columns:52px 1fr;column-gap:10px}}
 .sigs{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:34px;padding-top:26px;border-top:3px double var(--rule)}
 .sig label{display:block;font-family:var(--type);font-size:12px;letter-spacing:.08em;color:var(--faint)}
 .sig .line{position:relative;height:58px;border-bottom:1px solid var(--ink2);display:flex;align-items:flex-end}
@@ -773,6 +797,52 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
       </div>
     </div>
     <p class="margin-note rv">조항은 일부러 모호하게 쓰여 있다. 마녀들은 그 빈틈으로 산다.</p>
+    <details class="sigil-fold rv" id="sigilFold">
+      <summary><span class="k">SH-001-A</span><b>제5조 세칙 · 문양의 단계</b><span class="t">펼쳐 보기</span></summary>
+    <div class="doc pact sigil" id="sigil">
+      <div class="dh"><span>SH-001-A · 제5조 세칙</span><span>문양의 단계</span><span>관리인 열람용</span></div>
+      <div class="title"><h3>문양</h3><small>Le Sceau</small></div>
+      <p class="pre">문양은 협약이 마녀의 몸에 새긴 표식의 이름이다. 손목이나 쇄골 같은 자리에 새겨져 있지만 평소에는 보이지 않는다. 마녀가 마법을 쓰면 그 자리에 빛으로 떠오른다. 인간들은 죄의 낙인이라 부른다. 문양은 <mark class="kw">다섯 단계</mark>로 마녀의 힘을 누르며, 숫자가 낮을수록 힘이 풀린다.</p>
+      <figure class="slot lore" data-img="lore-sigil" data-cap="마법을 쓰자 손목에 떠오른 문양"></figure>
+      <ol class="arts stages">
+        <li><span class="n">5단계</span><div><div class="h"><b>숙련된 인간 마법사</b><i class="bar" style="--v:1"></i></div><p>마녀술은 봉인된다. 관리인이 없던 동안 모든 마녀가 이 단계에 묶여 있었다(제11조).</p></div></li>
+        <li><span class="n">4단계</span><div><div class="h"><b>그보다 강한 마법사</b><i class="bar" style="--v:2"></i></div><p>힘은 한결 세지지만 마녀술은 여전히 봉인된다.</p></div></li>
+        <li class="now"><span class="n">3단계</span><div><div class="h"><b>마녀술이 잠깐씩</b><i class="bar" style="--v:3"></i></div><p>마녀술을 짧게 터뜨릴 수 있다. 오래 이어 쓰지는 못한다. 관리인이 계약서에 서명한 날, 모든 마녀의 문양이 이 단계까지 풀렸다.</p></div></li>
+        <li><span class="n">2단계</span><div><div class="h"><b>거의 온전한 힘</b><i class="bar" style="--v:4"></i></div><p>나라 하나를 뒤흔들 정도에는 조금 못 미친다.</p></div></li>
+        <li><span class="n">1단계</span><div><div class="h"><b>온전한 힘</b><i class="bar" style="--v:5"></i></div><p>마녀가 대륙에서 사고를 치던 그때의 힘이다. 문양은 옅은 자국으로만 남는다.</p></div></li>
+      </ol>
+      <div class="keep">
+        <h4>관리인의 권한</h4>
+        <ul>
+          <li><b>푼다</b>청구서에 서명하면 적힌 목적과 범위와 기한만큼 문양이 느슨해진다. 관리인은 장소나 시간 같은 조건을 덧붙여 허가할 수 있다.</li>
+          <li><b>조인다</b>허가를 넘어서거나 협약을 어긴 마녀의 문양은 관리인이 조일 수 있다.</li>
+          <li><b>말로</b>말 한마디로 내린 허가도 효력이 있지만 범위가 흐릿하다. 마녀들이 굳이 말로 허가를 받아 내려는 이유다.</li>
+        </ul>
+      </div>
+    </div>
+    </details>
+    <details class="sigil-fold sub rv" id="stoneFold">
+      <summary><span class="k">SH-001-B</span><b>제7조 세칙 · 결계석</b><span class="t">펼쳐 보기</span></summary>
+    <div class="doc pact sigil">
+      <div class="dh"><span>SH-001-B · 제7조 세칙</span><span>결계석</span><span>관리인 열람용</span></div>
+      <div class="title"><h3>결계석</h3><small>La Pierre</small></div>
+      <p class="pre">결계석은 아스포델이 다섯 섬에 하나씩 세운 돌이다. 처음에는 섬마다 작은 결계를 쳐서 인간의 배와 바다의 짐승을 막았다. 대결계 이후로는 다섯 돌이 하나로 이어져 <mark class="kw">제도 전체를 덮는 결계</mark>를 떠받친다.</p>
+      <figure class="slot lore" data-img="lore-stone" data-cap="섬 하나에 하나씩 선 결계석"></figure>
+      <ol class="arts">
+        <li><span class="n">세운 이</span><div><div class="h"><b>아스포델</b></div><p>제도력 원년, 마녀들보다 먼저 샹타네트에 들어와 돌을 세웠다. 1192년에는 사력을 다해 다섯 돌을 이어 대결계를 쳤다.</p></div></li>
+        <li><span class="n">힘</span><div><div class="h"><b>일요일 자정마다 비워진다</b></div><p>다섯 돌의 힘은 한 주를 버틴다. 그 전에 채우지 않으면 그만큼 대결계가 약해진다.</p></div></li>
+        <li><span class="n">채우는 이</span><div><div class="h"><b>관리인 하나뿐</b></div><p>협약이 관리인에게 준 능력은 이것 하나다. 결계석을 인간 손에 맡겨야 마녀들이 결계를 멋대로 키우지 못한다는 것이 대륙의 계산이었다.</p></div></li>
+        <li><span class="n">지금</span><div><div class="h"><b>몇 년째 빈 돌</b></div><p>관리인이 없던 동안 몇몇 결계석은 몇 년째 채워지지 않았다. 마녀들은 대결계가 흔들리는 이유를 여기서 찾는다.</p></div></li>
+      </ol>
+      <div class="keep">
+        <h4>관리인이 할 일</h4>
+        <ul>
+          <li><b>돈다</b>배를 타고 다섯 섬을 차례로 돈다. 일요일 자정 전에 다섯 돌을 모두 채워야 한다.</li>
+          <li><b>채운다</b>결계석에 손바닥을 대면 그 자리에서 힘이 채워진다. 마력이 없는 관리인도 협약의 서명만으로 할 수 있는 일이다.</li>
+        </ul>
+      </div>
+    </div>
+    </details>
   </div>
 </section>
 
@@ -948,9 +1018,10 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
       <div class="doc">
         <div class="dh"><span>SH-008 · 업무 지시</span><span>담당: 관리인</span><span>일요일 자정 전</span></div>
         <p>결계석의 힘은 일요일 자정마다 비워진다. 그 전에 다섯 섬을 돌며 결계석에 힘을 채워야 한다. 제7조에 따라 마녀가 대신할 수 없는 일이다.</p>
-        <p>결계석 표면에는 문양이 새겨져 있다. 손끝으로 문양을 한 번에 따라 그으면 돌이 다시 깨어난다. 섬마다 문양의 성질이 조금씩 다르다.</p>
+        <p>결계석은 손바닥을 대기만 해도 힘이 채워진다. 그래도 굳이 표면에 새겨진 문양을 손끝으로 한 번에 따라 그어 보는 관리인도 있다. 섬마다 문양의 성질이 조금씩 다르다.</p>
         <p>청구서를 들어주느라 흔들린 대결계도 여기서 다시 붙잡을 수 있다. 그 섬에 사는 마녀들이 옆에서 한마디씩 거든다.</p>
-        <div class="go"><a class="toon-open" href="stone.html"><span class="ic" aria-hidden="true"></span><span><b>결계석 갱신 시작하기</b><small>다섯 섬 · 열다섯 문양 · 미니게임</small></span></a></div>
+        <p><a class="see" href="#stoneFold">세칙 보기 · 결계석 ↓</a></p>
+        <div class="go"><a class="toon-open" href="stone.html"><span class="ic" aria-hidden="true"></span><span><b>결계석 갱신 시작하기</b><small>다섯 섬 · 쉰 문양 · 미니게임</small></span></a></div>
       </div>
     </div>
     <script>if(/[?&]t=stone/.test(location.search))addEventListener('load',function(){setTimeout(function(){var h=document.getElementById('dpStoneH');if(h)h.scrollIntoView({block:'start'})},400)});</script>
@@ -1013,7 +1084,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 /* 이미지 칸: img/ 폴더에 넣은 파일 이름(.webp 앞부분)을 적으면 그 칸이 채워집니다.
    칸 이름 — barrier(현황), office(관리인), star-tower(미결)
    예) var IMAGES=['barrier','office']; */
-var IMAGES=['barrier','office','star-tower'];
+var IMAGES=['barrier','office','star-tower','lore-sigil','lore-stone'];
 
 /* 협약 조항: [제목, 본문] */
 var ARTICLES=[
@@ -1099,7 +1170,7 @@ var WITCHES=[
    deed:'스승이 화형대에 오른 날, 그녀는 교구 경계의 언덕에 서서 주문 한 줄을 읊었다. 그날 밤부터 교구의 땅에는 투구꽃만이 자라났고, 꽃가루가 바람을 타고 마을을 덮었다. 사흘 뒤 교구에는 숨 쉬는 것이 하나도 남지 않았다. 보랏빛 꽃은 여전히 그 땅을 뒤덮고 있어, 교단조차 그 경계를 넘지 못한다.',
    caught:'성기사단이 세 차례 토벌대를 보냈고, 세 차례 모두 돌아오지 못했다. 네 번째 토벌대가 경계에 닿았을 때, 그녀는 꽃밭 한가운데 서서 지팡이를 내려놓았다. 복수가 끝났으니 더 머물 이유가 없다는 것이 그녀가 남긴 유일한 진술이다.'},
   {k:'belladonna',ep:'유혹',nm:'벨라도나',la:'Belladonna',isle:'etoile',by:'club',arr:'마녀회 · 압송',good:'여유 · 도도 · 분방',age:2006,hid:'침묵',art:'매혹의 미소',
-   aside:'그녀의 미소를 본 상대의 마음을 제 쪽으로 기울게 한다. 걸린 자는 그녀를 위해 스스로 움직인다.',
+   aside:'그녀가 마음먹고 지은 미소를 본 상대의 마음을 제 쪽으로 기울게 한다. 걸린 자는 그녀를 위해 스스로 움직인다.',
    deed:'수도 외곽의 포도밭에 살았다. 사냥길에 그녀를 본 황자들은 그녀를 두고 다투기 시작했다. 늙은 황제는 그 얼굴을 알아보았다. 젊은 날 그가 사랑한 여자 그대로였다. 황실은 늙지 않는 마녀가 황자들을 홀렸다며 그녀를 별궁에 가두었다. 그날 그녀는 처음으로 웃었다. 결투는 한 해 내내 이어졌고, 끝났을 때 제위를 이을 사람이 남아 있지 않았다.',
    caught:'제국이 무너지는 마지막 날까지 별궁 발코니에서 포도주를 기울이며 구경했다. 반란군이 성문을 넘고 궁정이 불길에 휩싸이는 것까지 지켜본 뒤, 볼거리가 끝나자 천천히 계단을 내려왔다. 기다리던 병사들에게는 먼저 손목을 내밀었다.'},
   {k:'digitalis',ep:'불성실',nm:'디기탈리스',la:'Digitalis',isle:'etoile',by:'club',arr:'마녀회 · 압송',good:'능청 · 재치 · 영리',age:1146,hid:'숨길 수 없는 연정',art:'갈라진 그림자',
@@ -1139,7 +1210,7 @@ var WITCHES=[
    deed:'왕도 뒷골목에서 작은 수선집을 했다. 왕실이 공주의 혼례복을 맡겼다. 옷을 받아 간 왕실은 마녀의 손을 탄 옷이라는 소문이 돌자, 값 대신 병사를 보내 가게를 불태웠다. 혼례 날, 그 옷을 입은 공주가 제단 앞에 서자 실밥 한 올이 풀렸다. 곧 식장 안 모든 옷의 솔기가 술술 풀려 내렸다. 하객들은 실 더미 위에 알몸으로 서 있었다.',
    caught:'기사단은 불탄 가게 터에서 그녀를 찾았다. 그녀는 잿더미에 앉아 기사들의 망토를 하나하나 짚으며 잔소리를 늘어놓았다. 이 솔기는 곧 터지겠네요, 여기는 덧대셔야 해요. 기사들은 그녀가 제 손을 묶은 밧줄의 매듭까지 고쳐 묶은 뒤에야 길을 나설 수 있었다.'},
   {k:'azalea',ep:'광란',nm:'아잘레아',la:'Azalea',isle:'salicorne',by:'club',arr:'마녀회 · 자진 승선',good:'나른 · 음침 · 엉뚱',age:580,hid:'절제',art:'기쁨과 슬픔',
-   aside:'그녀가 한쪽 눈을 감고 바라보면, 뜬 눈의 빛깔에 따라 상대가 울거나 웃는다. 검은 눈은 그칠 줄 모르는 눈물을, 자홍빛 눈은 멈출 수 없는 웃음을 부르며, 그녀가 눈을 깜빡여야 비로소 그친다.',
+   aside:'그녀가 한쪽 눈을 감고 바라보면, 뜬 눈의 빛깔에 따라 상대가 울거나 웃는다. 검은 눈은 그칠 줄 모르는 눈물을, 자홍빛 눈은 멈출 수 없는 웃음을 부르며, 그녀가 눈을 깜빡여야 비로소 그친다. 그녀가 마음먹고 쓸 때만 일어나는 일이다.',
    deed:'수도 변두리 공동묘지의 낡은 납골당에 살았다. 선왕이 죽자 왕실은 그곳을 왕의 묘로 쓰겠다며 그녀의 베개와 인형을 내던졌다. 장례 날, 그녀는 납골당 지붕에 앉아 한쪽 눈을 감았다. 관 앞의 귀족들이 배를 잡고 웃기 시작했고, 웃음은 사흘 동안 그치지 않았다. 선왕을 조롱한 죄로 서로를 고발한 끝에, 왕국은 둘로 갈라졌다.',
    caught:'섬에는 오래 사는 마녀가 많다는 서신이 납골당 문틈에 꽂혀 있었다. 인간 친구는 늘 먼저 떠났다. 그녀는 아끼는 베개와 인형을 챙겨 제 발로 이송선에 올랐다. 항해 내내 선원들이 이따금 까닭 없이 웃음을 터뜨렸다는 기록이 남아 있다.'},
   {k:'gloxinia',ep:'욕망',nm:'글록시니아',la:'Gloxinia',isle:'salicorne',by:'club',arr:'마녀회 · 자진 입도',good:'대범 · 유쾌 · 예리',age:862,hid:'화려한 모습',art:'탐욕의 발걸음',
@@ -1198,7 +1269,7 @@ var GLOSSARY=[
   ['샹타네트 협약','아스포델이 마녀들을 대표해 대륙과 맺은 열두 조의 약속. [[맺은 자도 깰 수 없다]].'],
   ['대결계','아스포델이 다섯 섬의 결계석을 이어 제도 전체에 친 결계. 무장한 자는 넘을 수 없다. 지금 조금씩 흔들리고 있다.'],
   ['결계석','아스포델이 다섯 섬에 하나씩 세운 돌. 처음에는 섬마다 작은 결계를 쳤고, 지금은 하나로 이어져 대결계를 떠받친다. 협약에 따라 관리인만이 힘을 채울 수 있고, [[일요일 자정]]마다 힘이 비워진다.'],
-  ['문양','마녀의 몸에 새겨진 협약의 표식. 평소에는 보이지 않고, 마녀가 마법으로 불러내야 드러난다. 인간들은 죄의 낙인이라 부른다.'],
+  ['문양','협약이 마녀의 몸에 새긴 표식. 다섯 단계로 마녀의 힘을 누르며 [[숫자가 낮을수록 힘이 풀린다]]. 5단계에서는 마녀술이 봉인되고, 1단계에서는 온전한 힘이 돌아온다. 관리인만 풀거나 조일 수 있다. 손목이나 쇄골 같은 자리에 있으며, 평소에는 보이지 않다가 마녀가 마법을 쓰면 떠오른다. 인간들은 죄의 낙인이라 부른다.'],
   ['청구서','마녀가 협약에 따라 관리인의 허가나 협조를 요구하며 내는 서류. 관리인이 서명하면 적힌 범위와 기한만큼 [[문양이 느슨해진다]].'],
   ['마녀명','마녀로 거듭날 때 얻은 본래 이름. 길고 낯설어 인간은 [[이름인 줄 모른다]]. 마녀들끼리 일부 알고 있지만 잘 부르지 않는다.'],
   ['칭호','인간이 마녀의 이름 앞에 붙인 말. 꽃말 가운데 가장 나쁜 것을 골랐고, 마땅한 것이 없으면 좋은 꽃말을 뒤집거나 꽃의 전설과 이름에서 가져왔다. 이름과 함께 본명이 아닌 일종의 예명이다. 마녀들끼리는 쓰지 않는다.'],
@@ -1272,7 +1343,8 @@ var GLOSSARY=[
   })();
 
   /* 협약 */
-  $('#articles').innerHTML=ARTICLES.map(function(a,i){return '<li><span class="n">제'+(i+1)+'조</span><div><div class="h"><b>'+esc(a[0])+'</b></div><p>'+esc(a[1])+'</p></div></li>'}).join('');
+  $('#articles').innerHTML=ARTICLES.map(function(a,i){return '<li><span class="n">제'+(i+1)+'조</span><div><div class="h"><b>'+esc(a[0])+'</b></div><p>'+esc(a[1])+'</p>'+(i===4?'<a class="see" href="#sigilFold">세칙 보기 · 문양의 단계 ↓</a>':i===6?'<a class="see" href="#stoneFold">세칙 보기 · 결계석 ↓</a>':'')+'</div></li>'}).join('');
+  document.addEventListener('click',function(e){var a=e.target.closest('a.see');if(!a)return;var h=a.getAttribute('href'),d=document.querySelector(h);if(!d||d.tagName!=='DETAILS')return;e.preventDefault();d.open=true;if(d.offsetParent===null){location.hash=h}else{d.scrollIntoView({behavior:'smooth',block:'start'})}});
 
   /* 서명 */
   var keeper=store('chantKeeper')||'';

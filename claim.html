@@ -12,7 +12,7 @@
 :root{--serif:'Nanum Myeongjo',serif;--hand:'Song Myung','Nanum Myeongjo',serif;--type:'Courier Prime','Nanum Myeongjo',monospace;--lamp:#e9c07a;--ink:#2a231c;--red:#a3352f}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{min-height:100svh;font-family:var(--serif);color:#e9e3d6;background:#06080e;overflow-x:hidden}
+body{min-height:100svh;word-break:keep-all;overflow-wrap:break-word;font-family:var(--serif);color:#e9e3d6;background:#06080e;overflow-x:hidden}
 /* 책상 배경: img/desk.webp 가 있으면 그 그림, 없으면 나뭇결 그라데이션 */
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(img/desk.webp) center/cover,repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,220,170,.03) 9px 11px,transparent 11px 23px),linear-gradient(178deg,#3a2416,#24150c 55%,#160d07)}
 body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(4,3,2,.55));z-index:-1}
