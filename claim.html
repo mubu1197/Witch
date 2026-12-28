@@ -224,7 +224,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <main class="stage" id="stage"></main>
 
-<script src="claim.dat.js"></script>
+<script src="claim.dat.js?v=11ac56b4"></script>
 <script>
 (function(){
 var KEEPER='관리인';try{KEEPER=localStorage.getItem('chantKeeper')||'관리인'}catch(e){}
@@ -318,7 +318,9 @@ function intro(){
   if(DEV){
     $('dvL').onclick=function(){ORDER.forEach(function(k){S.lover[k]=1;S.aff[k]=Math.max(S.aff[k]||0,CFG.stages[CFG.stages.length-1][1])});if(!S.tower)S.tower=2;save();intro()};
     /* 연인 청구서 26장을 하루치로 한꺼번에 본다 */
-    $('dvP').onclick=function(){deck=ORDER.map(function(k){return C.find(function(c){return c.k===k&&c.lover})}).filter(Boolean);idx=0;dayAff={};tally={ok:0,mod:0,no:0};show()};
+    $('dvP').onclick=function(){deck=ORDER.map(function(k){return C.find(function(c){return c.k===k&&c.lover})}).filter(Boolean);
+      if(!deck.length){this.textContent='연인 청구서를 못 찾았어요. 새로고침해 주세요';return}
+      idx=0;dayAff={};tally={ok:0,mod:0,no:0};show()};
     $('dvX').onclick=function(){DEV=false;try{localStorage.removeItem('chantDev')}catch(e){}intro()};
   }
   /* 기록 지우기: 한 번 누르면 경고, 4초 안에 한 번 더 누르면 지운다 */
