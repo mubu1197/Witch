@@ -2578,7 +2578,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   var nodes=stops.map(function(w,i){
     var b=document.createElement('button');b.type='button';b.dataset.i=i;b.style.setProperty('--n',i);
     if(w.ev){b.className='tl-n ev';b.innerHTML='<span class="f"><i></i></span><b>'+esc(w.nm)+'</b><small>제도력 '+w.y+'년</small>';}
-    else if(w.end){b.className='tl-n end';b.innerHTML='<span class="f"><i></i></span><b>그리고 지금</b><small>관리인 표류</small>';}
+    else if(w.end){b.className='tl-n end';b.innerHTML='<span class="f"><i></i></span><b>그리고 지금</b><small>제도력 1200년</small>';}
     else{
       var d=ISLES[w.isle];b.className='tl-n'+(w.ax?' ax':'');b.dataset.isle=w.isle;b.style.setProperty('--c',d.c);
       var y=yr(w);cnt++;b.innerHTML='<span class="o">'+('0'+cnt).slice(-2)+'</span><span class="f"><img src="img/face/'+(FACE[w.k]||w.k)+'.webp?v=3" alt="" width="128" height="128" loading="lazy"></span><b>'+esc(w.nm)+'</b><small>'+(y==null?'제도력 이전':y+'년')+'</small>';
@@ -2645,7 +2645,7 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
         '<h3><small>'+esc(w.sub)+'</small>'+esc(w.h)+'</h3><p class="deed">'+esc(w.tx)+'</p>'+(w.go?'<a class="go" href="'+w.go[0]+'">'+esc(w.go[1])+'</a>':'')+step(i)+'</div>';
     }else if(w.end){
       card.innerHTML=evArt('now')+'<div class="tx"><div class="dh"><span>제도력 '+NOW+'년</span><span>샹델 섬</span><span>지금</span></div>'+
-        '<h3><small>그리고 지금</small>관리인</h3><p class="deed">수장형을 받고 바다를 떠돌던 인간 하나가 샹델 섬에 떠밀려 왔다. 마녀들은 그를 건져 올려 등대로 끌고 갔고, 오래 비어 있던 관리인 자리에 그의 이름을 적었다. 스물다섯 개의 사고 끝에, 이 기록부의 마지막 줄은 아직 비어 있다.</p>'+
+        '<h3><small>그리고 지금</small>당신</h3><p class="deed">수장형을 받고 바다를 떠돌던 인간 하나가 샹델 섬에 떠밀려 왔다. 마녀들은 그를 건져 올려 등대로 끌고 갔고, 오래 비어 있던 관리인 자리에 그의 이름을 적었다. 스물다섯 개의 사고 끝에, 이 기록부의 마지막 줄은 아직 비어 있다.</p>'+
         '<a class="go" href="#keeper">관리인 신상 기록 →</a>'+step(i)+'</div>';
     }else{
       var d=ISLES[w.isle],ep=w.ep+(/[한진]$/.test(w.ep)?'':'의');
