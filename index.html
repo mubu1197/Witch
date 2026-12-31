@@ -710,6 +710,49 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-web
 .duty .go{margin-top:12px}
 .dsub{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid rgba(233,192,122,.22);font-family:var(--hand,inherit);font-weight:400;font-size:22px;color:#f3ecdc}
 .dsub span{font-family:var(--type);font-size:11px;letter-spacing:.24em;color:var(--lamp)}
+/* 전임 관리인 기록철: 겹친 종이에서 한 장 뽑기 */
+.kj{max-width:760px;margin:56px auto 0;--step:52px}
+.kj-stack{position:relative;height:calc(var(--n)*var(--step) + 230px)}
+.kj-sh,.kj-cover{position:absolute;left:0;right:0;background:var(--paper) var(--grain);color:var(--ink);box-shadow:0 -1px 0 rgba(255,255,255,.35) inset,0 -6px 14px rgba(0,0,0,.28),0 2px 4px rgba(0,0,0,.3)}
+.kj-sh{top:calc(var(--i)*var(--step));z-index:var(--i);height:200px;display:flex;align-items:flex-start;gap:14px;padding:13px 22px 0;border:0;border-radius:3px 3px 0 0;text-align:left;cursor:pointer;transform:rotate(var(--r));transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .2s}
+.kj-sh::after{content:"";position:absolute;left:0;right:0;top:calc(var(--step) - 8px);border-top:1px solid rgba(122,106,83,.25)}
+.kj-sh .no{flex:none;font-family:var(--type);font-size:12px;letter-spacing:.1em;color:var(--red);padding-top:5px}
+.kj-sh b{flex:1;min-width:0;font-family:var(--hand);font-weight:400;font-size:20px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kj-sh .yr{flex:none;font-family:var(--type);font-size:12px;color:var(--faint);padding-top:5px}
+.kj-sh:hover,.kj-sh:focus-visible{transform:translateY(-12px) rotate(var(--r));filter:brightness(1.04);outline:none}
+.kj-sh.pull{z-index:30;transition:transform .5s cubic-bezier(.5,0,.75,0),opacity .45s .1s;transform:translateY(-140%) rotate(-2deg);opacity:0}
+.kj-cover{top:calc(var(--n)*var(--step));z-index:20;padding:22px 26px 24px;border-radius:3px;pointer-events:none;border-top:3px double var(--rule)}
+.kj-cover small{font-family:var(--type);font-size:11px;letter-spacing:.2em;color:var(--faint)}
+.kj-cover h4{margin:6px 0 10px;font-family:var(--hand);font-weight:400;font-size:26px}
+.kj-cover p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink2);word-break:keep-all}
+.kj-cover em{display:block;margin-top:12px;font-style:normal;font-size:13px;color:var(--red)}
+/* 기록지 */
+.kjrec .kj-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.kjrec .kj-id small{font-family:var(--type);font-size:13px;letter-spacing:.14em;color:var(--red)}
+.kjrec .kj-id h3{margin:4px 0 0;font-family:var(--hand);font-weight:400;font-size:clamp(30px,5vw,40px);line-height:1.2}
+.kjrec .kj-id .stamp{display:inline-block;margin-top:16px;padding:4px 12px;border:2px solid var(--red);border-radius:3px;font-family:var(--type);font-size:13px;letter-spacing:.12em;color:var(--red);transform:rotate(-6deg);opacity:.85}
+.kjrec .kj-q{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--kp);background:rgba(255,255,255,.35);font-family:var(--hand);font-size:20px;line-height:1.55;color:var(--kp)}
+.kjrec .f .wt{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.kjrec .f .wt img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--rule)}
+.kjrec .f .wt:hover{text-decoration-color:var(--ink)}
+.kjrec .f.nt div{color:var(--ink2)}
+.kjrec .wts{display:flex;flex-wrap:wrap;gap:6px 16px}
+.kjrec .log s{text-decoration-thickness:1.5px;opacity:.7}
+.kjrec .log{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.kjrec .log::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--rule)}
+.kjrec .log li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:9px 0 9px 22px}
+.kjrec .log li::before{content:"";position:absolute;left:1px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--kp)}
+.kjrec .log time{font-family:var(--type);font-size:12.5px;color:var(--faint);padding-top:3px}
+.kjrec .log p{margin:0;font-family:var(--hand);font-size:17.5px;line-height:1.7;color:var(--kp);word-break:keep-all}
+@media(max-width:700px){
+  .kj{--step:46px}
+  .kj-stack{height:calc(var(--n)*var(--step) + 270px)}
+  .kj-sh{padding:12px 14px 0;gap:10px}
+  .kj-sh b{font-size:17px}
+  .kj-sh .yr{display:none}
+  .kjrec .kj-top{grid-template-columns:1fr;gap:6px}
+  .kjrec .log li{grid-template-columns:1fr;padding-left:22px}
+}
 #dpStoneH{margin-top:64px;scroll-margin-top:90px}
 .duty.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .duty.flip .stn{order:2}
@@ -1853,6 +1896,10 @@ body.pr-lock{overflow:hidden}
         <div class="go"><a class="toon-open" href="stone.html"><span class="ic" aria-hidden="true"></span><span><b>결계석 갱신 시작하기</b><small>다섯 섬 · 쉰 문양 · 미니게임</small></span></a></div>
       </div>
     </div>
+    <h3 class="dsub rv" id="kjH"><span>남은 서류</span>전임 관리인 기록철</h3>
+    <div class="kj rv" id="kj">
+      <div class="kj-stack" id="kjStack" style="--n:8"><button type="button" class="kj-sh" data-i="0" style="--i:0;--r:-.6deg"><span class="no">No. 0001</span><b>명단에 없는 여자</b><span class="yr">제도력 237년 · 11개월</span></button><button type="button" class="kj-sh" data-i="1" style="--i:1;--r:.5deg"><span class="no">No. 0117</span><b>거짓 없는 뜰</b><span class="yr">제도력 404년 · 2개월</span></button><button type="button" class="kj-sh" data-i="2" style="--i:2;--r:-.3deg"><span class="no">No. 0233</span><b>이틀</b><span class="yr">제도력 512년 · 3주</span></button><button type="button" class="kj-sh" data-i="3" style="--i:3;--r:.7deg"><span class="no">No. 0281</span><b>오 분</b><span class="yr">제도력 612년 · 19일</span></button><button type="button" class="kj-sh" data-i="4" style="--i:4;--r:-.5deg"><span class="no">No. 0388</span><b>분홍색 제복</b><span class="yr">제도력 689년 · 40일</span></button><button type="button" class="kj-sh" data-i="5" style="--i:5;--r:.3deg"><span class="no">No. 0457</span><b>몇 번째</b><span class="yr">제도력 803년 · 12일</span></button><button type="button" class="kj-sh" data-i="6" style="--i:6;--r:-.7deg"><span class="no">No. 0502</span><b>웃음이 멈추지 않던 아침</b><span class="yr">제도력 870년 · 3개월</span></button><button type="button" class="kj-sh" data-i="7" style="--i:7;--r:.4deg"><span class="no">No. 0613</span><b>다음 사람에게</b><span class="yr">제도력 1190년 · 8개월</span></button><div class="kj-cover"><small>CHANDELLE · ARCHIVES DU GARDIEN</small><h4>전임 관리인 기록철</h4><p>샹델 관저의 서랍과 벽장에서 나온 일지를 몇 권 골라 묶었다. 제도력 237년부터 1190년까지 관리인은 육백 명 넘게 다녀갔고, 1년을 채운 사람은 없다. 이름은 지우고 부임 순서대로 번호만 남겼다.</p><em>보고 싶은 서류를 골라 뽑아 보세요.</em></div></div>
+    </div>
     <script>if(/[?&]t=stone/.test(location.search))addEventListener('load',function(){setTimeout(function(){var h=document.getElementById('dpStoneH');if(h)h.scrollIntoView({block:'start'})},400)});</script>
   </div>
 </section>
@@ -2549,6 +2596,50 @@ document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG'||e
   body.addEventListener('click',function(e){if(e.target===body)close()});
   document.addEventListener('keydown',function(e){if(!box.hidden&&e.key==='Escape')close()});
   var sel=document.getElementById('lang');if(sel)sel.addEventListener('change',function(){setTimeout(function(){if(!box.hidden){cur='';build()}else cur=''},0)});
+})();
+</script>
+<script>
+/* ── 전임 관리인 기록철 ── */
+(function(){
+  var KJ=[{"no": "0001", "t": "명단에 없는 여자", "y": "제도력 237년", "ten": "11개월", "who": "대륙 왕궁 서기관", "why": "본국 소환", "ws": ["edelweiss", "anemone"], "left": "인계 문서 한 묶음. 끝까지 다 쓰지 못했다.", "note": "최장 재임. 1년을 채운 관리인은 아직 없다.", "q": "회신이 필요한 것이 아니라 회신 받는 일이 즐거운 것으로 보임.", "pen": "#2d3c6e", "ent": [["부임 첫날", "맑음. 바람 셈. 협약서 서명. 등대 점등 확인함. 이송 명부와 대조한 결과 명부 외 인원 1명. 젊은 여자. 이름을 물었으나 답하지 않음. 추후 재확인할 것."], ["사흘째", "에투알 순시. 아네모네라는 마녀가 차를 내옴. 말씨가 공손하여 궁정의 부인을 대하는 듯하였음. 찻잔을 받는 동안 내게 몇 번이나 고맙다고 하였는데 무엇이 고마운지는 끝내 알 수 없었음. 관저에 돌아와 보니 서류 가방 안쪽 주머니에 말린 꽃잎이 한 장 들어 있었음. 넣은 기억 없음."], ["열이틀째", "안개. 리에르 가는 길에서 길을 잃음. 명부 외 그 여자가 나타나 길을 일러 줌. 스스로를 소녀라 칭함. 나이를 물으니 세어 본 적이 없다 하였음. 농인지 판단 보류."], ["넉 달째", "누적 청구서 백십여 장. 전부 회신함. 회신을 받은 마녀는 이튿날 또 청구서를 보냄. 회신이 필요한 것이 아니라 회신 받는 일이 즐거운 것으로 보임. 본국 보고서에는 민원 다수로 기재함."], ["열한 달째", "소환 명령 수령. 짐을 꾸리는 동안 그 여자가 문간에 앉아 있었음. 다음에 오는 이에게도 길을 알려 주겠다 함. 인계 문서를 쓰는 중인데 적어 둘 것이 너무 많음."]]}, {"no": "0117", "t": "거짓 없는 뜰", "y": "제도력 404년", "ten": "2개월", "who": "교단 사제", "why": "건강 악화", "ws": ["rosemary", "hellebore"], "left": "종이배로 접힌 일과표 한 장", "note": "그날 뜰에서 한 말은 모두 사실이다.", "q": "마녀에게 축복을 받았다. 이것을 어떻게 고해해야 하는가.", "pen": "#5a2a2a", "ent": [["부임 첫날", "신께 감사드린다. 마침내 이 죄 많은 섬에 발을 디뎠다. 마녀들에게 일과표를 나누어 주었다. 새벽 기도로 시작해 저녁 참회로 끝나는 하루다. 모두 받아 갔다. 반항하는 자는 없었다. 생각보다 수월할지도 모르겠다."], ["나흘째", "새벽 기도에 아무도 오지 않았다. 항구에 나가 보니 일과표가 전부 종이배가 되어 떠 있었다. 하나같이 잘 접었다."], ["엿새째", "슈에트의 헬레보루스라는 마녀가 찾아와 함께 기도해도 되겠느냐고 물었다. 기꺼이 허락했다. 그녀는 나보다 기도문을 길고 정확하게 외웠다. 내가 한 구절을 빠뜨리자 조용히 이어 주기까지 했다. 기도가 끝나자 관리인님이 무사하시기를 빌었다고 했다. 마녀에게 축복을 받았다. 이것을 어떻게 고해해야 하는가."], ["아흐레째", "살리코른의 로즈메리가 차를 청했다. [s]교화[/s] 대화의 기회로 여겼다. 그녀는 뜰 울타리에 손을 얹더니 차 마시는 동안만이니 괜찮지 않겠느냐고 물었다. 나는 허락한다고 했다. 무엇을 허락하는지 묻지 않았다."], ["같은 날 밤", "적기가 부끄럽다. 세 시간을 떠들었다. 기도문 셋째 장을 끝까지 외지 못한다는 것. 교구로 돌아가기 싫다는 것. 주교님 설교가 지루하다는 것. 그런 말이 차와 함께 줄줄 나왔다. 그녀는 웃으면서 과자 접시를 내 쪽으로 밀어 주었다. 과자가 맛있다는 말은 여섯 번 했다고 한다."], ["두 달째", "소환을 청한다. 사유는 건강 악화. 이 종이 위에서는 거짓을 쓸 수 있다. 신이시여, 용서하소서."]]}, {"no": "0233", "t": "이틀", "y": "제도력 512년", "ten": "3주", "who": "왕립 학원 연구원", "why": "연구 복귀", "ws": ["chamomile", "amaryllis"], "left": "누군가 덮어 준 담요 한 장. 수면 일지 사본은 아마릴리스가 가져갔다.", "note": "그 주의 리에르 결계석은 하루 늦게 갱신됐다.", "q": "누가 누구를 관찰하는지 헷갈림.", "pen": "#2f4a3e", "ent": [["둘째 날", "관찰 1. 수면 약 두 시간. 원인은 창밖 소리. 바람 소리인지 웃음소리인지 판별 불가. 판별하려고 귀를 기울이면 잠이 더 달아남."], ["넷째 날", "슈에트에서 아마릴리스라는 마녀를 만남. 내 눈 밑을 들여다보더니 좋은 표본이라며 수면 일지를 써 달라고 함. 누가 누구를 관찰하는지 헷갈림. 일단 수락. 쓸 일지가 하나 늘었다."], ["여섯째 날", "수면 약 한 시간. 침대 밑 확인 세 번. 아마릴리스에게 낼 일지에는 네 번이라고 적었다. 한 번은 확인하다가 깜빡 졸았으니 어느 쪽이 맞는지 모르겠다."], ["아홉째 날", "리에르 결계석 옆 바위에 마녀 하나가 기대 자고 있었다. 깨울까 봐 돌아가는데 그녀가 눈을 반쯤 떴다. 관리인님 얼굴이 엉망이에요, 하고는 하품을 했다. 그 뒤로 기억이 없다."], ["열한째 날", "결계석 옆 풀밭에서 깼다. 이틀이 지나 있었다. 몸에 담요가 덮여 있었다. 두통 없음. 어깨 결림 없음. 부임 이래 가장 상태가 좋다. 오후에 아마릴리스가 와서 일지를 가져가며 이틀 치가 비었다고 불평했다."], ["셋째 주", "귀환 신청. 사유는 연구 복귀. 아마릴리스가 일지 사본을 한 부 달라고 해서 밤새 베껴 주었다."]]}, {"no": "0281", "t": "오 분", "y": "제도력 612년", "ten": "19일", "who": "왕국 하급 관리", "why": "건강 악화", "ws": ["ranunculus", "marigold"], "left": "선반 위에 둔 꿀 한 병. 뚜껑은 열지 않았다.", "note": "빵 바구니는 사흘 동안 세 번 왔다. 개구리였던 시간은 오 분이다.", "q": "오 분이었다고 한다. 나한테는 그게 하루 같았다.", "pen": "#4a4030", "ent": [["첫날", "어머니께 편지를 쓰려다 그만두었다. 쓸 말이 없어서가 아니라 무엇부터 써야 할지 몰라서다. 섬은 [s]생각보다 괜찮다[/s] 아직 잘 모르겠다. 문에는 빗장을 두 번 걸었다. 창문은 못을 박을까 하다가 망치가 없어 의자를 괴었다. 밤에 누가 문을 세 번 두드렸다. 숨을 죽이고 있으니 조금 뒤 발소리가 멀어졌다."], ["이튿날", "문 앞에 바구니가 있었다. 빵 두 덩이와 꿀 한 병. 쪽지에는 단정한 글씨로 '리에르 빵집에서 왔어요. 따뜻할 때 드세요.'라고 적혀 있었다. 따뜻할 때 먹지 못했다. 무엇이 들었을지 몰라 저녁까지 바라만 봤다."], ["나흘째", "같은 바구니가 또 왔다. 이번 쪽지에는 '혹시 빵을 안 좋아하세요?'라고만 적혀 있었다. 미안해서 한 입 먹었다. 맛있었다."], ["이레째", "일요일. 결계석 때문에 안 나갈 수가 없었다. 리에르 다리에서 라넌큘러스라는 마녀를 만났다. 그 바구니는 메리골드가 보낸 거라고, 걔가 사흘 내내 이 문 앞을 서성였다고 했다. 인사도 안 받는 관리인은 처음 본다길래 고개를 숙였는데 다음 순간 세상이 확 커졌다. 다리 밑 물웅덩이에 비친 건 손바닥만 한 초록 개구리였다. 소리를 지르려 했는데 목에서 개굴 소리가 났다. 오 분이었다고 한다. 나한테는 그게 하루 같았다. 다시 사람이 되자 그 마녀가 이제 인사는 받을 거냐고 물었다."], ["여드레째", "목이 자꾸 간질거린다."], ["열아흐레째", "사표. 사유는 건강 악화. 꿀은 두고 간다. 메리골드라는 마녀에게 끝내 고맙다는 말을 못 했다."]]}, {"no": "0388", "t": "분홍색 제복", "y": "제도력 689년", "ten": "40일", "who": "왕국 기사", "why": "본국 귀환", "ws": ["lobelia", "hortensia", "gloxinia"], "left": "분홍색 제복 한 벌과 영수증. 제복은 입은 흔적이 없다.", "note": "복장 규정은 끝내 철회되지 않았다. 지키는 마녀는 없다.", "q": "착용하지 않았으나 대금은 지불함. 기사의 체면상.", "pen": "#30343c", "ent": [["부임 1일", "맑음. 부임. 관저 정비. 이상 없음."], ["부임 3일", "복장 규정 공포. 마녀는 제도 안에서 흑색 의복만 착용할 것. 공고문을 다섯 섬에 게시."], ["부임 4일", "살리코른 공고문 분실. 목격자 진술에 따르면 오르텐시아라는 마녀가 누운 채 손짓하자 공고문이 게시판에서 떨어져 그쪽으로 날아갔다고 함. 회수하러 감. 공고문은 그녀 얼굴 위에 덮여 있었음. 해 가리개로 쓰는 중이라 함. 회수 실패."], ["부임 7일", "이행률 저조. 리에르 재봉사 로벨리아가 협조를 자청함. 내 제복 치수를 재 감. 매우 친절함."], ["부임 10일", "정례 점검 중 훈시. 단추 하나 탈락. 이어서 소매와 옷깃의 봉제선이 차례로 풀림. 로벨리아가 '단추를 너무 꽉 채우셨길래요.'라고 함. 훈시는 끝까지 마침."], ["부임 11일", "글록시니아라는 상인 마녀가 새 제복을 가져옴. 로벨리아가 지었다고 함. 색은 분홍. 대금 청구서 동봉. 착용하지 않았으나 대금은 지불함. 기사의 체면상."], ["부임 40일", "귀환. 복장 규정 미철회. 준수자 없음."]]}, {"no": "0457", "t": "몇 번째", "y": "제도력 803년", "ten": "12일", "who": "항구 세관원", "why": "개인 사정", "ws": ["digitalis", "aconite"], "left": "바를 정(正) 자가 빼곡한 쪽지 석 장", "note": "그가 본 얼굴이 몇 명이었는지는 끝내 확인되지 않았다.", "q": "일곱 명인지 한 명을 일곱 번인지 불명.", "pen": "#3c3150", "ent": [["1일", "해 지기 전 입실. 등대 점등. 문 잠김 확인 3회."], ["3일", "노크. 열어 봄. 같은 얼굴 셋. 디기탈리스라고 함. 셋 다. 새 관리인 구경 왔다고 하나가 말하고 나머지 둘이 나도, 나도. 문 닫음. 창문에 넷째. 커튼 침."], ["5일", "에투알 다녀옴. 같은 얼굴 일곱 번. 일곱 명인지 한 명을 일곱 번인지 불명. 그중 하나가 본체는 집에서 낮잠 중이라고 알려 줌. 그게 몇 번째였는지 모름."], ["8일", "아코니트라는 마녀 방문. 이쪽은 하나뿐인 듯. 문을 반만 열자 그렇게 꽁꽁 잠그고 살 거면 등대는 누가 보냐고 함. 어젯밤 등대 불이 꺼져 있었다고. 몰랐음. 내가 기름을 다 채울 때까지 문 앞에 팔짱 끼고 서 있다가 갔음. 고맙다고 했는데 대답 없음."], ["12일", "귀환 신청. 사유는 개인 사정. 요즘 사람을 보면 세는 버릇이 들었다. 이 일지를 쓰는 동안 창밖으로 지나간 사람 둘. [s]아니 셋[/s]"]]}, {"no": "0502", "t": "웃음이 멈추지 않던 아침", "y": "제도력 870년", "ten": "3개월", "who": "대륙 심문관", "why": "본국 소환", "ws": ["impatiens", "azalea"], "left": "철회 도장이 찍힌 축제 금지령. 연단에 쓰려던 목재 영수증.", "note": "축제 금지령은 3주 만에 철회됐다. 사유란은 비어 있다.", "q": "위로인지 모욕인지 알 수 없다.", "pen": "#5a3a20", "ent": [["부임 첫날", "본관은 대륙 심문원의 명을 받아 이 섬의 기강을 바로잡고자 한다. 매일 아침 항구 광장에서 협약 전문을 낭독한다. 마녀는 전원 참석할 것."], ["2주째", "참석 저조. 살리코른 축제를 금한다. 노래와 춤은 사람의 경계를 흐린다."], ["2주째, 이튿날", "광장에 연단을 새로 세웠다. 임파티엔스라는 마녀가 지나가다 보기 흉하다며 손가락을 한 번 튕겼다. 연단이 톱밥이 되었다. 본관은 아직 그 위에 올라서지 않았으므로 다친 데는 없다. 그녀는 관리인이 서 있었으면 안 했다고, 그 정도 분별은 있다고 했다. 위로인지 모욕인지 알 수 없다."], ["3주째", "낭독 도중 웃음이 터졌다. 멈추지 않았다. 제5조도 제6조도 웃으면서 읽었다. 광장 구석에서 아잘레아라는 마녀가 한쪽 눈을 감고 이쪽을 보고 있었다. 웃으니까 보기 좋다아, 하고 말끝을 늘였다. 한 시간 뒤에야 그쳤다. 배가 아직도 아프다."], ["같은 날 밤", "축제 금지령을 거둔다. 사유란은 비워 둔다."], ["석 달째", "소환에 응한다. 떠나기 전날 모래톱 무대에서 축제가 열렸다. 본관은 감시차 끝까지 자리를 지켰다. 감시였다."]]}, {"no": "0613", "t": "다음 사람에게", "y": "제도력 1190년", "ten": "8개월", "who": "기록 없음", "why": "사임", "ws": ["iris", "cineraria"], "left": "사표 한 장. 뒷장에 다음 사람에게 쓴 메모가 있다.", "note": "마지막 관리인. 이 뒤로 10년 동안 자리가 비었다.", "q": "빵 바구니가 오면 받으시오.", "pen": "#2d3c6e", "ent": [["다섯 달째", "아이리스가 바람에서 들었다며 대륙 소식을 전해 줬다. 내가 곧 떠날 거라는 말이 벌써 섬에 돌고 있단다. 나는 아직 아무한테도 말 안 했는데."], ["여섯 달째", "시네라리아가 모닥불에 구운 감자를 들고 왔다. 받다가 손을 데었다. 그녀는 웃으면서 자기도 처음엔 그랬다고 했다. 감자는 맛있었다."], ["사표 뒷장", "다음 사람에게. 해가 지면 등대 불부터 켜시오. 결계석은 일요일 전에. 청구서 답장은 늦어도 되니 꼭 쓰시오. 빵 바구니가 오면 받으시오. 문은 너무 잠그지 마시오. 장난은 좀 칠 거요. 그래도 해치지는 않소."]]}];
+  var stack=document.getElementById('kjStack');if(!stack)return;
+  var dlg=document.createElement('dialog');dlg.className='rec kjrec';dlg.id='kjRec';dlg.setAttribute('aria-labelledby','kjName');document.body.appendChild(dlg);
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function wName(k){var w=(window.WITCHES||[]).filter(function(x){return x.k===k})[0];return w?w.ep+(/[한진]$/.test(w.ep)?'':'의')+' '+w.nm:k}
+  var cur=-1,pulled=null;
+  function render(i){
+    var e=KJ[i];cur=i;dlg.style.setProperty('--kp',e.pen);
+    var prev=KJ[(i+KJ.length-1)%KJ.length],next=KJ[(i+1)%KJ.length];
+    dlg.innerHTML='<button class="x" type="button" aria-label="닫기">×</button><div class="doc">'+
+      '<div class="dh"><span>전임 관리인 기록 제 '+e.no+' 호</span><span>샹델 관저 보관</span><span>관리인 열람용</span></div>'+
+      '<div class="kj-top"><div class="kj-id"><small>No. '+e.no+'</small><h3 id="kjName">'+esc(e.t)+'</h3><span class="stamp">'+esc(e.why)+'</span>'+
+        '<p class="kj-q">“'+esc(e.q)+'”</p></div>'+
+      '<div class="fields">'+
+        '<div class="f"><span>부임</span><div>'+esc(e.y)+'</div></div>'+
+        '<div class="f"><span>재임</span><div>'+esc(e.ten)+'</div></div>'+
+        '<div class="f"><span>출신</span><div>'+esc(e.who)+'</div></div>'+
+        '<div class="f"><span>공식 사유</span><div>'+esc(e.why)+'</div></div>'+
+        (e.ws.length?'<div class="f"><span>얽힌 마녀</span><div class="wts">'+e.ws.map(function(k){return '<button type="button" class="wt" data-k="'+k+'"><img src="img/face/'+k+'.webp?v=3" alt="">'+esc(wName(k))+'</button>'}).join('')+'</div></div>':'')+
+        '<div class="f"><span>남긴 것</span><div>'+esc(e.left)+'</div></div>'+
+        '<div class="f nt"><span>비고</span><div>'+esc(e.note)+'</div></div>'+
+      '</div></div>'+
+      '<h4>일지</h4><ol class="log">'+e.ent.map(function(x){return '<li><time>'+esc(x[0])+'</time><p>'+esc(x[1]).replace(/\[s\]/g,'<s>').replace(/\[\/s\]/g,'</s>')+'</p></li>'}).join('')+'</ol>'+
+      '<div class="foot"><button type="button" data-go="'+((i+KJ.length-1)%KJ.length)+'">← No. '+prev.no+'</button><button type="button" data-go="'+((i+1)%KJ.length)+'">No. '+next.no+' →</button></div>'+
+    '</div>';
+    var d=dlg.querySelector('.doc');if(d)d.scrollTop=0;
+  }
+  function putBack(){if(pulled){var p=pulled;pulled=null;p.classList.remove('pull')}}
+  function open(i,sh){
+    if(sh){putBack();pulled=sh;sh.classList.add('pull');setTimeout(function(){render(i);if(!dlg.open)dlg.showModal()},420)}
+    else{render(i);if(!dlg.open)dlg.showModal()}
+  }
+  stack.addEventListener('click',function(e){var b=e.target.closest('.kj-sh');if(b)open(+b.dataset.i,b)});
+  dlg.addEventListener('click',function(e){
+    if(e.target===dlg||e.target.closest('.x')){dlg.close();return}
+    var g=e.target.closest('[data-go]');if(g){render(+g.dataset.go);return}
+    var w=e.target.closest('.wt');if(w&&window.openRec){dlg.close();openRec(w.dataset.k)}
+  });
+  dlg.addEventListener('close',function(){setTimeout(putBack,60)});
 })();
 </script>
 <script>

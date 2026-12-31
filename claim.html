@@ -195,11 +195,12 @@ button{font:inherit;cursor:pointer}
   .say{width:clamp(180px,calc(50% - 288px),380px)}
 }
 @media(max-width:900px){
-  .stage{padding:18px 12px 280px;min-height:0}
+  .stage{padding:18px 12px 60px;min-height:0}
   .hm{display:none}
   .hud{gap:12px}
-  .says{position:fixed;left:12px;right:12px;bottom:14px;z-index:15;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-  .says .say{position:static;width:auto;gap:10px}
+  .says{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .says .say{position:static;width:auto;gap:10px;scroll-margin-bottom:16px}
+  .ctl{scroll-margin-bottom:20px}
   .say .f,.say.mini .f{width:56px;height:56px}
   .say .b{font-size:14.5px}
   .hud .rel{padding:0 10px}
@@ -413,15 +414,18 @@ function decide(r,mi){
   later(function(){
     var ctl=$('ctl');ctl.innerHTML='<button type="button" class="next">'+(idx<deck.length-1?'다음 청구서 →':'오늘 업무 끝내기 →')+'</button>';
     ctl.querySelector('.next').onclick=next;
+    if(innerWidth<=900)ctl.scrollIntoView({behavior:'smooth',block:'nearest'});
   },dur);
 }
 function bubble(k,side,text,d,mini,up){
   var w=W[k],el=document.createElement('div'),host=stage;
   el.className='say '+side+(mini?' mini':'');el.style.setProperty('--c',color(k));
   if(innerWidth>900)el.style.setProperty('--y',(mini?240:40)+'px');
-  else{host=document.querySelector('.says');if(!host){host=document.createElement('div');host.className='says';stage.appendChild(host)}}
+  else{host=document.querySelector('.says');if(!host){host=document.createElement('div');host.className='says';var cl=$('ctl');cl.parentNode.insertBefore(host,cl)}}
   el.innerHTML='<div class="f"><img src="'+face(k)+'" alt="">'+(S.lover[k]?RING:'')+'</div><div class="b"><small><em>'+esc(w.ep)+'</em> '+esc(w.nm)+(up?' · <em>'+esc(ro(up))+'</em>':'')+'</small><div class="tx"></div>'+(d?'<span class="heart'+(d<0?' m':'')+'">'+(d>0?'♥ +'+d:'♡ '+d)+'</span>':'')+'</div>';
   host.appendChild(el);
+  /* 좁은 화면: 말풍선은 청구서와 단추 사이에 쌓인다. 새 말풍선이 화면 밖이면 보이게 내린다 */
+  if(innerWidth<=900)el.scrollIntoView({behavior:'smooth',block:'nearest'});
   var tx=el.querySelector('.tx'),i=0;
   (function type(){tx.textContent=text.slice(0,++i);if(i<text.length)later(type,text[i-1]==='\n'?260:30)})();
 }
